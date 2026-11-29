@@ -7,10 +7,22 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def b64(p, mime): return f"data:{mime};base64," + base64.b64encode(open(os.path.join(ROOT, p), 'rb').read()).decode()
 COND = b64("tools/fonts/IBMPlexSansCondensed-Bold.woff2", "font/woff2")
 LOGO = open(os.path.join(ROOT, "brand/logo-kit/svg/nps-survey-logo-white.svg")).read().replace("<svg", "<svg style='height:46px;width:auto;display:block'", 1)
-THUMBS = {  # slug: (line1, line2, screen, pill)
- "poor-review-automate": ("POOR REVIEW?", "AUTOMATE IT", "case-focus.webp", "100% native to Salesforce"),
- "every-account": ("EVERY ACCOUNT", "TOTAL VISIBILITY", "account-focus.webp", "100% native to Salesforce"),
- "auto-send-nps": ("AUTO-SEND", "NPS", "auto-focus.webp", "100% native to Salesforce"),
+THUMBS = {  # slug: (line1, line2, screen, pill); slugs start with the channel order number
+ "01-saved-customer": ("UNHAPPY?", "SAVED.", "act-focus.webp", "100% native to Salesforce"),
+ "02-next-step": ("EVERY ANSWER", "NEXT STEP", "inbox-focus.webp", "100% native to Salesforce"),
+ "03-every-deal": ("EVERY DEAL", "HEARD", "report-renewal.webp", "100% native to Salesforce"),
+ "04-poor-review": ("POOR REVIEW?", "AUTOMATE IT", "case-focus.webp", "100% native to Salesforce"),
+ "05-question-types": ("15+ QUESTION", "TYPES", "resp-focus.webp", "100% native to Salesforce"),
+ "06-every-account": ("EVERY ACCOUNT", "SEEN", "account-focus.webp", "100% native to Salesforce"),
+ "07-your-brand": ("YOUR BRAND", "EVERY SURVEY", "brandkit-focus.webp", "100% native to Salesforce"),
+ "08-account-nps": ("ACCOUNT NPS", "FOR MAKERS", "contact-focus.webp", "100% native to Salesforce"),
+ "10-win-loss": ("WIN OR LOSE", "KNOW WHY", "opportunity-focus.webp", "100% native to Salesforce"),
+ "11-act-themselves": ("SURVEYS", "THAT ACT", "auto-focus.webp", "100% native to Salesforce"),
+ "12-churn-champions": ("FROM CHURN", "TO CHAMPIONS", "reviews-focus.webp", "100% native to Salesforce"),
+ "14-full-demo": ("FULL DEMO", "START TO END", "dash-focus.webp", "100% native to Salesforce"),
+ "15-stop-losing": ("STOP LOSING", "CUSTOMERS", "csat-focus.webp", "100% native to Salesforce"),
+ "16-cx-salesforce": ("CX INSIDE", "SALESFORCE", "listen-focus.webp", "100% native to Salesforce"),
+ "17-nps-automated": ("NPS FEEDBACK", "AUTOMATED", "desk-focus.webp", "100% native to Salesforce"),
 }
 def html(l1, l2, screen, pill):
     img = b64("assets/product/" + screen, "image/webp")
@@ -18,10 +30,10 @@ def html(l1, l2, screen, pill):
     return f"""<div id=t style="width:1280px;height:720px;position:relative;overflow:hidden;color:#fff;font-family:'IBM Plex Sans';
 background:radial-gradient(60% 70% at 85% 30%,#3D6BF0 0%,transparent 65%),radial-gradient(70% 70% at 0% 100%,#050C2A 0%,transparent 70%),linear-gradient(135deg,#071338 0%,#002FA7 80%)">
 <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.10) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(90deg,transparent 30%,#000 90%)"></div>
-<img src="{img}" style="position:absolute;right:-110px;top:150px;width:620px;border-radius:18px;border:3px solid rgba(255,255,255,.9);
-transform:perspective(1600px) rotateY(-18deg) rotateX(5deg);box-shadow:0 40px 90px -20px rgba(0,0,0,.65),0 0 0 10px rgba(143,176,255,.12)">
+<div style="position:absolute;right:-120px;top:120px;width:640px;height:500px;border-radius:18px;border:3px solid rgba(255,255,255,.9);overflow:hidden;background:#fff;
+transform:perspective(1600px) rotateY(-18deg) rotateX(5deg);box-shadow:0 40px 90px -20px rgba(0,0,0,.65),0 0 0 10px rgba(143,176,255,.12)"><img src="{img}" style="width:100%;height:100%;object-fit:cover;object-position:left top;display:block"></div>
 <div style="position:absolute;left:64px;top:58px;border:2px solid rgba(255,255,255,.6);border-radius:99px;padding:9px 22px;font-size:24px;font-weight:600;background:rgba(7,19,56,.35)">{pill}</div>
-<div style="position:absolute;left:60px;top:190px;width:700px;font-family:'Cond';font-weight:700;font-size:{size}px;line-height:.92;letter-spacing:-.01em;text-shadow:0 6px 24px rgba(0,0,0,.45)">
+<div style="position:absolute;left:60px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;width:700px;font-family:'Cond';font-weight:700;font-size:{size}px;line-height:.92;letter-spacing:-.01em;text-shadow:0 6px 24px rgba(0,0,0,.45)">
 <div class=ln style="white-space:nowrap;width:max-content">{l1}</div><div class=ln style="color:#9DB8FF;white-space:nowrap;width:max-content">{l2}</div></div>
 <div style="position:absolute;left:64px;bottom:52px">{LOGO}</div></div>"""
 if __name__ == "__main__":
