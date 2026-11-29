@@ -1,5 +1,5 @@
 """Branded YouTube thumbnails (1280x720): bold Plex Sans Condensed headline, real product screen, Klein depth, Loop logo.
-Usage: python3 tools/yt_thumbs.py [slug ...]  -> social/youtube/thumbs/<slug>.jpg"""
+Usage: python3 tools/yt_thumbs.py [slug ...]  -> social/youtube/thumbs/<slug>.jpg at 3840x2160 (4K), under YouTube's 2 MB limit"""
 import os, sys, base64, json
 sys.path.insert(0, os.path.dirname(__file__)); import plexfont
 from playwright.sync_api import sync_playwright
@@ -29,8 +29,12 @@ if __name__ == "__main__":
     slugs = sys.argv[1:] or list(THUMBS)
     css = plexfont.css() + f"@font-face{{font-family:'Cond';src:url({COND}) format('woff2');font-weight:700}}*{{margin:0;box-sizing:border-box}}"
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path="/usr/bin/google-chrome"); pg = b.new_page(viewport={"width": 1280, "height": 720})
+        b = p.chromium.launch(executable_path="/usr/bin/google-chrome"); pg = b.new_page(viewport={"width": 1280, "height": 720}, device_scale_factor=3)
         for s in slugs:
             pg.set_content(f"<html><head><style>{css}</style></head><body>{html(*THUMBS[s])}</body></html>"); pg.evaluate("async()=>{await document.fonts.load(\"700 100px Cond\"); await document.fonts.ready}"); pg.evaluate("()=>{const box=document.querySelector('.ln').parentElement;let f=parseFloat(getComputedStyle(box).fontSize);while([...box.querySelectorAll('.ln')].some(l=>l.scrollWidth>690)&&f>60){f-=4;box.style.fontSize=f+'px'}}"); pg.wait_for_timeout(200)
-            pg.locator("#t").screenshot(path=f"{out}/{s}.jpg", type="jpeg", quality=92); print(s)
+            pg.locator("#t").screenshot(path=f"{out}/{s}.jpg", type="jpeg", quality=90)
+            sz = os.path.getsize(f"{out}/{s}.jpg"); q = 86
+            while sz > 1_900_000 and q > 70:
+                pg.locator("#t").screenshot(path=f"{out}/{s}.jpg", type="jpeg", quality=q); sz = os.path.getsize(f"{out}/{s}.jpg"); q -= 4
+            print(s, sz // 1024, "KB")
         b.close()
