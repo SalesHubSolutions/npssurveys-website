@@ -35,6 +35,18 @@ META-->
 </ul>
 {{FIG:closed-loop-dashboard|What to put on the dashboard: the score, follow-up coverage and speed, the trend, and every open detractor case with an owner. Sample data.}}
 
+<h2>Building it yourself with Flow</h2>
+<p>If you run standard Salesforce Surveys, you can get most of the way with one record-triggered flow:</p>
+<ol>
+<li>Trigger on Survey Response when the response is completed.</li>
+<li>Get the score from Survey Question Response and the related Case or Contact from Survey Subject.</li>
+<li>If the score is 6 or below, create a Case (or Task) for the account owner, due in 24 hours, with the customer's comment in the description. Make scores of 0-3 on large accounts high priority.</li>
+<li>Add a list view of open detractor follow-ups sorted by age, and a dashboard tile for overdue ones.</li>
+</ol>
+<p>Agree on what "closed" means before you build: the customer was reached, the cause was logged and a next step was booked. Without that, follow-ups get closed without a conversation.</p>
+<h3>A three-line call script</h3>
+<p><em>"Thanks for telling us how we did. I saw your note about [their words], and I'm sorry. What would make this right for you?"</em> Then log the cause on the follow-up record and book the next step before you hang up.</p>
+
 <h2>Doing it with NPS Survey CX OS</h2>
 <p>NPS Survey CX OS by SalesHub does all five steps natively in Salesforce. Surveys fire from Salesforce events, answers land on the record, detractors open a P1 case with an owner, passives get a 30-day nurture, promoters get a review request, and CX OS dashboards show the whole program. Want to see what it's worth before you start? Run your own numbers in the ROI calculator.</p>
 {{CTA}}

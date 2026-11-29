@@ -1,12 +1,12 @@
 <!--META
-{"slug": "replace-getfeedback-salesforce", "title": "How to replace GetFeedback before December 31, 2026: a checklist for Salesforce teams", "description": "GetFeedback Direct shuts down on December 31, 2026. Here is a week-by-week plan to move your NPS, CSAT and CES surveys without losing history or follow-up.", "date": "2026-10-19", "author": "SalesHub", "tags": ["Switching", "Salesforce admins"], "read": "7 min", "cta": "switch", "photo": "https://images.pexels.com/photos/7693692/pexels-photo-7693692.jpeg", "photo_alt": "A team planning at a table"}
+{"slug": "replace-getfeedback-salesforce", "title": "GetFeedback ends December 31, 2026: a 30-day plan to move your Salesforce surveys", "description": "GetFeedback Direct shuts down on December 31, 2026. If you have not moved yet, here is a 30-day plan to export, choose, rebuild and cut over your Salesforce NPS, CSAT and CES surveys.", "date": "2026-11-29", "author": "SalesHub", "tags": ["Switching", "Salesforce admins"], "read": "7 min", "cta": "switch", "photo": "https://images.pexels.com/photos/7693692/pexels-photo-7693692.jpeg", "photo_alt": "A team planning at a table"}
 META-->
-<p><strong>GetFeedback Direct is scheduled to shut down on December 31, 2026.</strong> Its owner is pointing customers to SurveyMonkey Enterprise. If your team sends surveys from Salesforce today, you have about ten weeks to pick a replacement, rebuild your surveys and switch over without a gap in feedback. Delighted, another popular NPS tool, already shut down on June 30, 2026 and deleted customer data after its end date. Don't leave exporting to the last week.</p>
+<p><strong>GetFeedback Direct is scheduled to shut down on December 31, 2026.</strong> Its owner is pointing customers to SurveyMonkey Enterprise. If your team still sends surveys through it, you have about a month to export your history, pick a replacement, rebuild your surveys and switch over without a gap in feedback. That is tight but doable if you start this week. Delighted, another popular NPS tool, already shut down on June 30, 2026 and deleted customer data after its end date. Don't leave exporting to the last week.</p>
 
-<p>This checklist is written for Salesforce admins and CX leads who own the move. It works whichever tool you choose.</p>
-{{FIG:switch-timeline|A working timeline: six milestones that finish a week before GetFeedback Direct's December 31, 2026 sunset.}}
+<p>This plan is written for Salesforce admins and CX leads who own the move. It works whichever tool you choose. On January 1, surveys stop collecting answers, your Salesforce triggers stop firing and the record mappings that feed your reports stop updating.</p>
+{{FIG:switch-timeline|The last 30 days: six milestones that finish a week before GetFeedback Direct's December 31, 2026 sunset, ahead of most teams' holiday change freeze.}}
 
-<h2>1. Inventory every survey you run (this week)</h2>
+<h2>1. Inventory every survey you run (by December 3)</h2>
 <p>Before you compare tools, write down what you actually have. For each survey, capture:</p>
 <div class="tw"><table>
 <tr><th>Field</th><th>Example</th></tr>
@@ -21,7 +21,7 @@ META-->
 </table></div>
 <p>Most teams find a few surveys nobody uses. Retire those now rather than rebuild them.</p>
 
-<h2>2. Export your data while you still have access</h2>
+<h2>2. Export your data now, before anything else</h2>
 <p>Export survey definitions, response history and any contact-level data you're allowed to keep. Check your contract for the exact access end date and export options, and keep the files somewhere your security team approves. Decide now whether old responses must live in Salesforce, so trends continue, or can stay archived as files.</p>
 
 <h2>3. Decide what the replacement must do</h2>
@@ -36,28 +36,33 @@ META-->
 </ul>
 {{FIG:native-vs-boltOn|Where the data lives decides most of the work: a connector to maintain, or a loop that stays inside Salesforce.}}
 
-<h2>4. Rebuild in a sandbox (weeks 2-5)</h2>
+<h2>4. Rebuild in a sandbox (December 7-12)</h2>
 <ol>
 <li>Install the new tool in a sandbox.</li>
-<li>Rebuild your highest-volume survey first, usually case-close CSAT or relationship NPS.</li>
+<li>Rebuild your top three surveys first, usually case-close CSAT, relationship NPS and win/loss. Leave the long tail for January.</li>
 <li>Recreate the trigger on the same Salesforce event, and map answers to the same fields so existing reports keep working.</li>
 <li>Set the follow-up rules: detractors (0-6) open a case with an owner, passives (7-8) get a nurture, promoters (9-10) get a review or referral ask.</li>
 <li>Test with internal users, then a small group of real customers.</li>
 </ol>
 
-<h2>5. Run both in parallel, then cut over (weeks 6-9)</h2>
+<h2>5. Run both in parallel, then cut over (December 15-22)</h2>
 <p>Go live in production for one survey and watch response rates and follow-up for a week. Then move the rest. Keep the old tool read-only until your final export is done.</p>
 
-<h2>A working timeline to December 31</h2>
+<h2>Your last 30 days, by date</h2>
 <div class="tw"><table>
 <tr><th>By</th><th>Milestone</th></tr>
-<tr><td>Oct 31</td><td>Survey inventory done; first export taken</td></tr>
-<tr><td>Nov 14</td><td>Replacement chosen; installed in a sandbox</td></tr>
-<tr><td>Nov 26</td><td>Top two surveys rebuilt and tested</td></tr>
-<tr><td>Dec 8</td><td>First survey live in production</td></tr>
-<tr><td>Dec 15</td><td>All surveys live; old tool read-only</td></tr>
-<tr><td>Dec 22</td><td>Final export archived; old tool retired</td></tr>
+<tr><td>Dec 3</td><td>Full export taken; survey, trigger and report inventory done</td></tr>
+<tr><td>Dec 7</td><td>Replacement chosen; installed in a sandbox</td></tr>
+<tr><td>Dec 12</td><td>Top three surveys rebuilt and tested</td></tr>
+<tr><td>Dec 15</td><td>First survey live in production</td></tr>
+<tr><td>Dec 19</td><td>All priority surveys live; old tool read-only; dashboards repointed</td></tr>
+<tr><td>Dec 22</td><td>Final export archived; old tool retired before the holiday freeze</td></tr>
 </table></div>
+
+<h2>Questions we hear most this month</h2>
+<p><strong>Can we just move to SurveyMonkey Enterprise?</strong> You can. Check that your Salesforce triggers and record mappings carry over, because SurveyMonkey connects to Salesforce from the outside rather than running in your org.</p>
+<p><strong>Will our history come with us?</strong> Only if you export it. Keep the files even if you don't load them anywhere yet; you can decide later whether old scores belong in Salesforce.</p>
+<p><strong>What if we can't finish by December 31?</strong> Prioritize the surveys that create follow-up work, like case CSAT and detractor alerts. A month without relationship NPS is survivable; a month of unhappy customers nobody calls back is not.</p>
 
 <h2>Where NPS Survey CX OS fits</h2>
 <p>NPS Survey CX OS by SalesHub is a Salesforce-native NPS, CSAT and CES app on AppExchange. Surveys are sent from Salesforce events, answers are written to your records, and low scores open an owned case automatically. It has 131 ready-made templates and industry blueprints to rebuild from, and it's priced per org: CX Lite $3,500, CX Pro $8,500 and CX OS Insights from $16,000 a year. Every edition has a 15-day free trial. Rated 5.0 on AppExchange.</p>

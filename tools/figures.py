@@ -14,15 +14,15 @@ MK={AMB:"aha",RED:"ahr",GRN:"ahg"}
 def svg(w,h,body,label): return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="{label}">{DEFS}<rect width="{w}" height="{h}" rx="18" fill="{TINT}"/>{body}</svg>'
 
 def timeline():
-    W_,H=1000,300; b=t(40,50,"Your switch timeline to December 31, 2026",22,NAVY,800)
-    ms=[("Oct 31","Inventory done","first export taken"),("Nov 14","Tool chosen","installed in sandbox"),("Nov 26","Top 2 surveys","rebuilt and tested"),("Dec 8","First survey","live in production"),("Dec 15","All surveys live","old tool read-only"),("Dec 22","Final export","old tool retired")]
+    W_,H=1000,300; b=t(40,50,"Your last 30 days before December 31, 2026",22,NAVY,800)
+    ms=[("Dec 3","Export done","inventory taken"),("Dec 7","Tool chosen","installed in sandbox"),("Dec 12","Top 3 surveys","rebuilt and tested"),("Dec 15","First survey","live in production"),("Dec 19","All surveys live","old tool read-only"),("Dec 22","Final export","old tool retired")]
     x0,x1,y=70,880,150; b+=f'<line x1="{x0}" y1="{y}" x2="{x1}" y2="{y}" stroke="{SKY}" stroke-width="10" stroke-linecap="round"/>'
     for i,(d,a,c) in enumerate(ms):
         x=x0+i*(x1-x0-40)/(len(ms)-1)
         b+=f'<circle cx="{x}" cy="{y}" r="15" fill="{BLUE}" stroke="{W}" stroke-width="4"/>'+t(x,y+5,str(i+1),13,W,800,"middle")
         b+=t(x,y-32,d,16,BLUE,800,"middle")+t(x,y+46,a,15,NAVY,700,"middle")+t(x,y+68,c,13,MUTE,500,"middle")
     xe=950; b+=f'<circle cx="{xe}" cy="{y}" r="20" fill="{RED}"/>'+t(xe,y+6,"!",20,W,800,"middle")+t(xe,y-36,"Dec 31",16,RED,800,"middle")+t(xe,y+108,"GetFeedback",13,RED,700,"middle")+t(xe,y+126,"Direct sunsets",13,RED,700,"middle")
-    return svg(W_+20,H,b,"Timeline: six milestones from October 31 to December 22, before GetFeedback Direct sunsets on December 31, 2026")
+    return svg(W_+20,H,b,"Timeline: six milestones from December 3 to December 22, before GetFeedback Direct sunsets on December 31, 2026")
 
 def architecture():
     Wd,H=1000,420; b=t(40,50,"Bolt-on survey tool vs. native app",22,NAVY,800)

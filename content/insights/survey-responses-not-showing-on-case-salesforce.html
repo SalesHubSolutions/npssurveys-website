@@ -1,0 +1,51 @@
+<!--META
+{"slug": "survey-responses-not-showing-on-case-salesforce", "title": "Salesforce survey responses not showing on the Case or Account? 3 causes and the fix for each", "description": "Your customers answered, but the score isn't on the Case, the Account report is empty, or only admins can see responses. Here are the three usual causes in Salesforce Surveys and how to fix each one.", "date": "2026-11-29", "author": "SalesHub", "tags": ["How-to", "Salesforce admins"], "read": "6 min", "cta": "trial", "photo": "/assets/product/case-16x9.webp", "photo_alt": "A Salesforce Case record with the customer's survey score and comment shown on the record"}
+META-->
+<p><strong>It is one of the most asked questions in the Salesforce Surveys community:</strong> the survey went out, customers answered, and the answer is nowhere useful. It isn't on the Case, it doesn't show up when you report by Account or agent, or only admins can see it. Almost every case comes down to one of three causes.</p>
+
+<p>This guide is for admins running standard Salesforce Surveys. Test each change in a sandbox first.</p>
+
+<h2>Cause 1: the invitation isn't tied to the record</h2>
+<p>A survey response only knows which Case it belongs to if the invitation was linked to that Case when it was sent. If invitations go out as one shared link, every response arrives with no record attached.</p>
+<p><strong>The fix:</strong> create one invitation per Case and link it to the record.</p>
+<ul>
+<li><strong>Survey Subject.</strong> When you send with the Send Survey Invitation action from a Case-triggered flow, Salesforce creates a Survey Subject record that ties the invitation to the Case. Responses then appear in the Case's related lists.</li>
+<li><strong>A lookup on Survey Invitation.</strong> If you need the link for reporting, add a custom lookup to Case on Survey Invitation and populate it in the same flow that creates the invitation.</li>
+</ul>
+<p>Send once per Case, not on every edit: trigger on the status change to Closed, not on every update to a closed Case.</p>
+
+<h2>Cause 2: the answers live on Survey Question Response, not the Case</h2>
+<p>Even when the link is right, the score sits several objects away: Survey, Survey Invitation, Survey Response, then Survey Question Response. That is why the related list works but a Case list view or an Account report shows nothing.</p>
+<p><strong>The fix:</strong> copy the few answers people actually use onto the record.</p>
+<ol>
+<li>Add fields to Case for the score, the comment and the response date (for example, CSAT Score, CSAT Comment, CSAT Date).</li>
+<li>Build a record-triggered flow on Survey Response that runs when the response is completed.</li>
+<li>Get the Survey Question Response records for the score and comment questions, and the Survey Subject or invitation lookup for the Case.</li>
+<li>Update the Case fields. Optionally roll the latest score up to the Account and Contact the same way.</li>
+<li>For deeper analysis, build a custom report type from Surveys through Invitations, Responses and Question Responses, so you can report by Account, owner or product.</li>
+</ol>
+<p>Copy only the answers you report on. Copying every question creates fields nobody reads.</p>
+
+<h2>Cause 3: users don't have permission to see responses</h2>
+<p>If admins see responses and everyone else sees blank columns, it's permissions, not data.</p>
+<p><strong>The fix:</strong> check, for the profiles or permission sets of the people who need to see answers:</p>
+<ul>
+<li>Read access to Surveys, Survey Invitations, Survey Responses, Survey Question Responses and Survey Subjects.</li>
+<li>Field-level security on the answer fields of Survey Question Response.</li>
+<li>Field-level security on any Case or Account fields your flow writes to.</li>
+<li>The survey permission set or license your edition requires for users who view results.</li>
+</ul>
+
+<h2>A quick diagnostic</h2>
+<div class="tw"><table>
+<tr><th>What you see</th><th>Most likely cause</th><th>Where to look first</th></tr>
+<tr><td>Responses arrive, but with no Case or Contact</td><td>Shared link, no invitation per record</td><td>How invitations are created</td></tr>
+<tr><td>Related list shows the response, Case fields are empty</td><td>Answers not copied to the record</td><td>The flow on Survey Response</td></tr>
+<tr><td>Can't report by Account, agent or product</td><td>No report type spanning the survey objects</td><td>Custom report types</td></tr>
+<tr><td>Admins see answers, users see blanks</td><td>Object access or field-level security</td><td>Permission sets</td></tr>
+</table></div>
+
+<h2>Doing it without the flows: NPS Survey CX OS</h2>
+<p>NPS Survey CX OS by SalesHub is a Salesforce-native survey app on AppExchange. Surveys are sent from Salesforce events like Case closed or Opportunity won, and field mapping writes each answer straight to the Account, Contact, Case or Opportunity, with no flows to maintain. The CX panel shows the score and comment on the record, and a low score opens a follow-up with an owner and a due date. Rated 5.0 on AppExchange, with a 15-day free trial.</p>
+{{CTA}}
+<p class="src">Based on recurring questions in the Salesforce Surveys group of the Trailblazer Community, for example <a href="https://trailhead.salesforce.com/trailblazer-community/feed/0D53A00004Ql2mESAR" target="_blank" rel="noopener">mapping responses onto the Case record</a> and <a href="https://trailhead.salesforce.com/trailblazer-community/feed/0D53A00004uup2VSAQ" target="_blank" rel="noopener">reporting on responses by Account and agent</a>. Object and permission names follow Salesforce's standard Surveys data model; check your edition's documentation.</p>
