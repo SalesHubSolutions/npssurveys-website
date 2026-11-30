@@ -44,6 +44,13 @@ def page(kick, h1, card, top, url, note):
 <div class="kick">{kick}</div><h1>{h1}</h1><div class="card" style="top:{top}px">{card}</div>
 <div class="foot"><div class="pill">{url}</div><div class="note">{note}</div></div></body></html>"""
 CARDS = {
+"health-score": page("New on the blog","Know how every account feels before the call.","""
+<div class="row" style="justify-content:space-between"><span class="lab">Account · Harbor Logistics</span><span class="chip red">Act now</span></div>
+<div style="margin-top:8px">
+<div class="li"><div><div class="n" style="font-size:25px">Latest score</div><div class="m">Operations lead · last month</div></div><span class="chip red">4, down from 8</span></div>
+<div class="li"><div><div class="n" style="font-size:25px">Open follow-ups</div><div class="m">Low-score case with an owner</div></div><span class="chip amb">1 open</span></div>
+<div class="li"><div><div class="n" style="font-size:25px">Renewal</div><div class="m">From the renewal Opportunity</div></div><span class="chip">In 41 days</span></div>
+</div><div class="hr" style="margin:16px 0 22px"></div><div class="row" style="justify-content:space-between"><span class="n" style="font-size:24px">Next step: owner calls this week</span><span class="btn p">Start save play</span></div>""",560,"npssurveys.com/insights","Five feedback signals and four health bands on the Salesforce Account."),
 "translations": page("New on the blog","Every customer gets the survey in their language.","""
 <div class="row"><span class="lab">Survey languages</span></div>
 <div class="row" style="margin-top:14px"><span class="chip">English</span><span class="chip on">Español</span><span class="chip">Français</span><span class="chip">Deutsch</span></div>
