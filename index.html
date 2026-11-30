@@ -2497,7 +2497,7 @@ V.reviews = () => `${hero("", "Rated <em>5.0</em> on Salesforce AppExchange", "S
  <div class="grid4" style="margin-top:22px">${[["The challenge","What wasn't working, in the customer's words."],["The setup","The moment they measured first and how it was configured."],["The results","Three measures: response rate, follow-up time, score trend."],["What's next","Where they are taking the program."]].map(([a,b])=>`<div class="card"><h3>${a}</h3><p>${b}</p></div>`).join("")}</div>
 </div></section>${finalCTA("reviews_final")}`;
 
-V.pricing = () => `${hero("", "Per-org pricing, <em>start free</em>", "Every edition starts with a 15-day free trial on Salesforce AppExchange. No credit card needed to install. Nonprofit discounts are available.", "")}
+V.pricing = () => `${hero("", "Per-org pricing, <em>start free</em>", "Every edition starts with a 15-day free trial on Salesforce AppExchange. No credit card needed to install. Nonprofit discounts are available.", `<div class="ctas">${trial("price_hero")}<a class="btn ghost" href="${DEMO}?utm_source=npssurveys.com&utm_medium=website&utm_campaign=cxos_site&utm_content=price_hero_call" target="_blank" rel="noopener">Book a 30-minute call</a></div><p style="margin-top:14px;color:#fff;opacity:.92">Need sign-off first? <a href="#roi" style="color:#fff;text-decoration:underline">Build the business case in 60 seconds</a> or get the <a href="/close-the-loop/" style="color:#fff;text-decoration:underline">CFO business case PDF</a>.</p>`)}
 <section class="band"><div class="wrap"><div class="plans">
     <div class="plan"><div class="tagline">Start closing the loop</div><h3>CX Lite</h3><div class="price">$3,500<small> /year</small></div><p>For teams launching NPS and CSAT inside Salesforce with closed-loop follow-up.</p><ul class="nx-inc"><li>NPS and CSAT surveys by email and link</li><li>Close the loop: owner and due date on every low score</li><li>Standard dashboards</li><li>3 active surveys</li></ul><a class="btn dark" href="https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3A00000FtRTKUA3&tab=e&utm_source=npssurveys.com&utm_medium=website&utm_campaign=cxos_site&utm_content=price_lite" target="_blank" rel="noopener">Try CX Lite free</a></div>
     <div class="plan"><div class="tagline">For growing CX teams</div><h3>CX Pro</h3><div class="price">$8,500<small> /year</small></div><p>For CX, service and success teams running surveys across channels and departments.</p><ul class="nx-inc"><li class="e">Everything in CX Lite</li><li>CES, voice of the customer, custom forms and branching</li><li>Review requests and passive nurture</li><li>Translations, events and QR check-in</li><li>AI comment summaries</li><li>15 active surveys</li></ul><a class="btn dark" href="https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3A00000FtRTKUA3&tab=e&utm_source=npssurveys.com&utm_medium=website&utm_campaign=cxos_site&utm_content=price_pro" target="_blank" rel="noopener">Try CX Pro free</a></div>
@@ -2515,7 +2515,7 @@ V.demo = () => `${hero("", "Book a <em>30-minute</em> demo", "See your own indus
 
 V.learn = () => `${hero("", "Learning Center", "Role-based learning paths, setup guides, best practices and reference for running a world-class feedback program on Salesforce.", `<div class="ctas"><a class="btn primary" href="#learn" data-jump="start">Start the setup guide</a><a class="btn ghost" href="#learn" data-jump="paths">Choose a learning path</a></div>`)}
 <section class="band"><div class="wrap learn">
- <nav class="toc" aria-label="Learning Center sections">${[["paths","Learning paths"],["start","Getting started"],["howto","How-to guides"],["channels","Survey channels"],["reminders","Scheduler and reminders"],["design","Survey design"],["loop","Closing the loop"],["p1","Detractor case guide"],["migrate","Migration projects"],["admin","Admin guide"],["nps","NPS calculator"],["faq","FAQ"],["glossary","Glossary"]].map(([a,b])=>`<a href="#learn" data-jump="${a}">${b}</a>`).join("")}</nav>
+ <nav class="toc" aria-label="Learning Center sections">${[["paths","Learning paths"],["start","Getting started"],["howto","How-to guides"],["channels","Survey channels"],["reminders","Scheduler and reminders"],["design","Survey design"],["loop","Closing the loop"],["p1","Detractor case guide"],["panel","Customer Experience panel"],["migrate","Migration projects"],["admin","Admin guide"],["nps","NPS calculator"],["faq","FAQ"],["glossary","Glossary"]].map(([a,b])=>`<a href="#learn" data-jump="${a}">${b}</a>`).join("")}</nav>
  <article class="doc"><h2 id="paths">Learning paths</h2>
 <p>Pick the path for your role. Tick units as you finish them; your progress is saved in this browser.</p>
 <div class="grid2" style="margin-top:18px">
@@ -2620,6 +2620,18 @@ V.learn = () => `${hero("", "Learning Center", "Role-based learning paths, setup
 <li><b>Record and close.</b> Write down what you did and what you learned, then close the case. If something changed because of their feedback, tell them.</li>
 </ol>
 <div class="callout"><b>For managers:</b> track the share of detractor cases contacted on time. It's fully in your team's control, and it often moves before the score does.</div>
+
+<h2 id="panel">Reading the Customer Experience panel</h2>
+<p>For account managers and customer success. The Customer Experience panel sits on the Account and Contact pages, so you see how a customer feels before you call them. It's part of CX OS Insights.</p>
+<figure style="margin:18px 0;max-width:100%"><img src="/content/figures/cx-panel-routine.svg" alt="Four steps before a customer call: open the Account or Contact, check health, weighted NPS, renewal date and trajectory, read the AI summary, then pick a next best action" style="width:100%;max-width:100%;height:auto;display:block"></figure>
+<ol>
+<li><b>Open the record.</b> Go to the Account, or the Contact you're about to speak with. The panel is on the page, next to the details you already use.</li>
+<li><b>Check the numbers.</b> Look at health, weighted NPS, the renewal date and the trajectory. A falling trend matters as much as a low score.</li>
+<li><b>Read the AI summary.</b> It explains in plain English what this customer said across their answers. Read it before the call, not during it.</li>
+<li><b>Pick one next best action.</b> Win back an unhappy customer, review an open case, or start a save play before renewal. One clear step beats a long list.</li>
+<li><b>Close the loop.</b> After the call, log what you did on the follow-up so the next person sees it.</li>
+</ol>
+<div class="callout"><b>Go deeper:</b> see the panel in the <a href="/tour/#customer-experience-panel">product tour</a>, and read <a href="/insights/customer-health-score-salesforce-account/">how to build a customer health score on the Account</a> for the signals behind it.</div>
 
 <h2 id="migrate">Migration projects: moving surveys into Salesforce</h2>
 <p>Moving off GetFeedback, Delighted or another survey tool? Run it as a small project in five phases. It works whether your own admin team does the work or a Salesforce partner does it for you.</p>

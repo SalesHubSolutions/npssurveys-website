@@ -234,6 +234,34 @@ def reminder_modes():
                 cx=x+316+d*38; b+=f'<circle cx="{cx}" cy="{y+4}" r="13" fill="{BLUE if d<allowed else W}" stroke="{BLUE}" stroke-width="2"/>'
     return svg(Wd,H,b,"Live mode versus Snapshot mode after the limit is raised from 1 to 3. Live: events A, B and C can all get up to 3 reminders. Snapshot: event A keeps 1, event B keeps 2, event C gets 3.")
 
-FIGS={"migration-phases":migration_phases,"sow-scope":sow_scope,"resident-311-flow":resident_311_flow,"city-311-dashboard":city_311_dashboard,"metric-compare":metric_compare,"moment-map":moment_map,"detractor-case":detractor_case,"case-close-flow":case_close_flow,"case-close-checklist":case_close_checklist,"business-case-flow":business_case,"partner-tracks":partner_tracks,"switch-timeline":timeline,"native-vs-boltOn":architecture,"service-loop":loop,"score-routing":routing,"closed-loop-dashboard":dashboard,"reminder-wizard":reminder_wizard,"reminder-timeline":reminder_timeline,"reminder-modes":reminder_modes}
+def health_flow():
+    return flow("From survey answer to account health on the Account page","How a feedback-based health signal is built in Salesforce",
+        [("Answer","A contact scores|you after a case,|a renewal or a QBR",""),("Save","The response is|saved on the|Contact and Account",""),("Roll up","Latest score, trend,|open follow-ups,|time since last reply",""),("Band","Act now, Watch,|Healthy or|Not heard from",""),("Act","The owner sees it|on the Account|before the next call","")],
+        "Five steps: a contact answers, the response is saved on the Contact and Account, signals roll up, the account gets a health band, and the owner acts from the Account page")
+
+def health_bands():
+    Wd,H=1000,470; b=t(40,50,"Four health bands and the next step for each",22,NAVY,800)+t(40,78,"A starting rule set. Tune the thresholds to your own renewal cycle.",15,MUTE,500)
+    bands=[("Act now",RED,"Latest score 0 to 6, or|a low-score follow-up|still open","Owner calls this week.|Start a save play|before renewal."),
+           ("Watch",AMB,"Score 7 or 8, or|dropped 2+ points|since last time","Review open cases.|Ask what changed|at the next touch."),
+           ("Healthy",GRN,"Score 9 or 10 and|no open follow-ups","Ask for a review,|a reference or|a referral."),
+           ("Not heard from",MUTE,"No answer in the|last 180 days","Send a short survey|or book a check-in.|Silence is a risk.")]
+    n=4; gap=24; bw=(920-gap*(n-1))/n
+    for i,(h,c,rule,act) in enumerate(bands):
+        x=40+i*(bw+gap)
+        b+=r(x,104,bw,330,16,W,LINE,1.5)+f'<rect x="{x}" y="104" width="{bw}" height="10" rx="5" fill="{c}"/>'
+        b+=f'<circle cx="{x+30}" cy="148" r="9" fill="{c}"/>'+t(x+46,154,h,18,NAVY,800)
+        b+=t(x+20,196,"RULE",12,BLUE,800)
+        for j,l in enumerate(rule.split("|")): b+=t(x+20,222+j*21,l,14,SOFT,500)
+        b+=f'<line x1="{x+20}" y1="296" x2="{x+bw-20}" y2="296" stroke="{LINE}" stroke-width="1.5"/>'
+        b+=t(x+20,326,"NEXT STEP",12,BLUE,800)
+        for j,l in enumerate(act.split("|")): b+=t(x+20,352+j*21,l,14,NAVY,600)
+    return svg(Wd,H,b,"Four health bands. Act now: latest score 0 to 6 or an open low-score follow-up; owner calls this week. Watch: score 7 or 8 or a 2-point drop; review cases. Healthy: 9 or 10 with no open follow-ups; ask for a review or referral. Not heard from: no answer in 180 days; send a short survey or book a check-in.")
+
+def cx_panel_routine():
+    return flow("Before every customer call: read the Customer Experience panel","A two-minute routine for account managers and customer success",
+        [("Open","Open the Account|or Contact record|in Salesforce",""),("Check","Health, weighted|NPS, renewal date|and trajectory",""),("Read","The AI summary|of what this|customer said",""),("Act","Pick a next best|action: win back,|case review, save","")],
+        "Four steps before a customer call: open the Account or Contact, check health, weighted NPS, renewal date and trajectory, read the AI summary, then pick a next best action")
+
+FIGS={"cx-panel-routine":cx_panel_routine,"health-flow":health_flow,"health-bands":health_bands,"migration-phases":migration_phases,"sow-scope":sow_scope,"resident-311-flow":resident_311_flow,"city-311-dashboard":city_311_dashboard,"metric-compare":metric_compare,"moment-map":moment_map,"detractor-case":detractor_case,"case-close-flow":case_close_flow,"case-close-checklist":case_close_checklist,"business-case-flow":business_case,"partner-tracks":partner_tracks,"switch-timeline":timeline,"native-vs-boltOn":architecture,"service-loop":loop,"score-routing":routing,"closed-loop-dashboard":dashboard,"reminder-wizard":reminder_wizard,"reminder-timeline":reminder_timeline,"reminder-modes":reminder_modes}
 if __name__=="__main__":
     for k,f in FIGS.items(): open(os.path.join(OUT,k+".svg"),"w").write(f()); print(k)

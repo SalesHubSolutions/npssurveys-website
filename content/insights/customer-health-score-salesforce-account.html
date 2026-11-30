@@ -1,0 +1,74 @@
+<!--META
+{"slug": "customer-health-score-salesforce-account", "title": "Customer health score in Salesforce: show how every account feels on the Account page", "description": "Build a feedback-based health signal on the Salesforce Account: the latest score, the trend, open follow-ups and silence, sorted into four bands with a next step for each.", "date": "2026-11-30", "author": "SalesHub", "tags": ["CX playbook", "Customer success"], "read": "7 min", "cta": "trial",
+"photo": "https://images.pexels.com/photos/17724731/pexels-photo-17724731.jpeg",
+"photo_alt": "A customer success manager talking a client through their account"}
+META-->
+<p><strong>A useful customer health score on a Salesforce Account combines four feedback signals: the latest score, the trend, whether low scores are being followed up, and how long since the customer last answered. Show it on the Account page, next to the renewal date, so the account owner sees it before every call.</strong> This guide explains which signals to use, how to sort accounts into four bands, how to build it yourself in Salesforce, and how the Customer Experience panel in NPS Survey CX OS does it for you.</p>
+
+<h2>Why one NPS number is not account health</h2>
+<p>NPS is a good relationship question. Bain defines the score as the percentage of promoters (9 or 10) minus the percentage of detractors (0 to 6). But a single number on a dashboard does not tell an account manager what to do on Tuesday morning.</p>
+<p>Three gaps show up in most orgs:</p>
+<ul>
+<li><b>Scores live on the person, not the account.</b> A buyer gives you a 9 while the admin who uses the product every day gives you a 4. Averaging them hides the problem.</li>
+<li><b>Nobody sees the trend.</b> A customer who moved from 9 to 7 is a different conversation from a customer who has always been a 7.</li>
+<li><b>Silence looks like health.</b> An account that never answers has no low score, so it never shows up on a risk report. That is often the account that leaves quietly.</li>
+</ul>
+<p>A health signal fixes these by looking at more than the last number, and by putting the result where the account owner already works.</p>
+
+<h2>The five signals worth tracking</h2>
+<div class="tw"><table>
+<tr><th>Signal</th><th>What it tells you</th><th>Where it comes from</th></tr>
+<tr><td>Latest score per contact</td><td>How each person feels right now</td><td>The most recent survey response on each Contact</td></tr>
+<tr><td>Trend</td><td>Whether the account is getting better or worse</td><td>The latest score compared with the one before</td></tr>
+<tr><td>Open low-score follow-ups</td><td>Whether a known problem is still unresolved</td><td>Cases or tasks created from detractor answers</td></tr>
+<tr><td>Time since last answer</td><td>Whether you are still hearing from them</td><td>Date of the most recent response on the Account</td></tr>
+<tr><td>Renewal date and value</td><td>How much is at stake, and how soon</td><td>The renewal Opportunity or contract fields you already keep</td></tr>
+</table></div>
+<p>Keep the list short. Every extra input makes the score harder to explain, and a score nobody can explain gets ignored.</p>
+
+{{FIG:health-flow|From survey answer to account health: the answer is saved on the Contact and Account, the signals roll up, and the owner sees a band on the Account page.}}
+
+<h2>Sort accounts into four bands, not a 0 to 100 score</h2>
+<p>Teams act on categories faster than on decimals. Four bands cover most cases, and each one comes with a clear next step.</p>
+
+{{FIG:health-bands|A starting rule set for four health bands. Adjust the thresholds and the 180-day window to your own renewal cycle.}}
+
+<p>Two rules make the bands work in practice:</p>
+<ul>
+<li><b>The worst signal wins.</b> If one contact on the account is a detractor with an open follow-up, the account is in Act now, even if the buyer gave you a 10.</li>
+<li><b>Not heard from is its own band.</b> Don't fold silence into Healthy. Treat it as a reason to reach out.</li>
+</ul>
+<p>The weekly list that matters is Act now and Not heard from, sorted by renewal date and contract value. Our guide to <a href="/insights/renewals-at-risk-customer-feedback/">finding renewals at risk in your feedback</a> shows how to keep that list short enough to work.</p>
+
+<h2>How to build it yourself in Salesforce</h2>
+<p>If your survey responses are already Salesforce records, you can build a basic version with standard tools. Plan for these steps:</p>
+<ol>
+<li><b>Relate every response to a Contact and an Account.</b> Without both links, nothing rolls up.</li>
+<li><b>Add summary fields to the Account:</b> latest score, previous score, last response date, open low-score follow-ups and a health band picklist.</li>
+<li><b>Fill them with a record-triggered flow.</b> Roll-up summary fields only work on the master side of a master-detail relationship, and survey responses usually link to the Account by lookup. A record-triggered flow that runs when a response is created or updated, optimized for "Actions and Related Records," can update the Account instead.</li>
+<li><b>Schedule a nightly check for silence.</b> A flow that only runs when a response arrives will never mark an account as Not heard from. A scheduled flow can compare the last response date with today.</li>
+<li><b>Put it on the page.</b> Add the fields, or a small component, to the Account Lightning record page with Lightning App Builder, near the renewal date.</li>
+</ol>
+<p>Test in a sandbox with a few accounts you know well. If the band surprises the account owner, the rule is wrong, not the owner.</p>
+<div class="callout" style="background:#F4F7FF;border:1px solid #DCE4F7;border-radius:14px;padding:16px 18px;margin:18px 0"><b>Not sure where your program stands?</b> The 2-minute <a href="/cx-health/">CX health check</a> scores how fast your team acts on feedback today and lists your top three gaps.</div>
+
+<h2>Doing it with NPS Survey CX OS</h2>
+<p>NPS Survey CX OS by SalesHub runs 100% inside Salesforce and stores responses on the Account, Contact, Case and Opportunity. Its <b>Customer Experience panel</b> sits on the Account and Contact pages and shows, according to the AppExchange listing:</p>
+<ul>
+<li>Health and weighted NPS for the account</li>
+<li>An AI summary in plain English of what customers said</li>
+<li>Next best actions, such as a win-back, a case review or a save play</li>
+</ul>
+<p>Low scores open a follow-up with an owner and a due time automatically, so the "open follow-ups" signal is always current. In CX OS Insights, Revenue CX adds renewal dates and contract value and sorts accounts into Act now, Watch, Healthy and Not heard from. The <a href="/tour/#customer-experience-panel">product tour</a> shows the panel step by step, and the <a href="/tour/#revenue-cx">Revenue CX section</a> shows the ranked renewal list. Numbers on product screens are examples, not customer results.</p>
+<p>If you need to make the case to finance first, <a href="/close-the-loop/">Close the Loop Issue 01</a> includes a one-page business case you can copy.</p>
+
+<h2>A 15-minute weekly routine</h2>
+<ul>
+<li><b>Monday:</b> open the Act now list. Every account gets an owner and a call date.</li>
+<li><b>Mid-week:</b> check Not heard from accounts that renew in the next 120 days. Send a short survey or book a check-in.</li>
+<li><b>Friday:</b> review what moved. Which accounts left Act now, and what did the team do?</li>
+</ul>
+<p>Track one number next to the score: the share of Act now accounts with a follow-up completed on time. It is the part of customer health your team fully controls.</p>
+
+<p class="src">Sources: <a href="https://nps.bain.com/about/measuring-your-net-promoter-score/" target="_blank" rel="noopener">Bain &amp; Company, "Measuring Your Net Promoter Score"</a>; <a href="https://help.salesforce.com/s/articleView?id=sf.fields_about_roll_up_summary_fields.htm&amp;type=5" target="_blank" rel="noopener">Salesforce Help, "Roll-Up Summary Field"</a>; <a href="https://trailhead.salesforce.com/content/learn/modules/record-triggered-flows/build-a-record-triggered-flow" target="_blank" rel="noopener">Trailhead, "Build a Record-Triggered Flow"</a>; <a href="https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3A00000FtRTKUA3&amp;tab=e&amp;utm_source=npssurveys.com&amp;utm_medium=website&amp;utm_campaign=cxos_blog&amp;utm_content=health_score_source" target="_blank" rel="noopener">NPS Survey CX OS AppExchange listing</a>; <a href="/files/docs/NPS-Survey-CX-OS-Data-Sheet.pdf">SalesHub, NPS Survey CX OS Data Sheet</a>. Net Promoter, Net Promoter Score and NPS are registered trademarks of Bain &amp; Company, Inc., Fred Reichheld and NICE Systems, Inc.</p>
+{{CTA}}
