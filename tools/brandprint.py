@@ -29,3 +29,16 @@ CHECK = """() => { const s=new Set(); document.querySelectorAll('body *').forEac
   if([...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())) s.add(Math.round(parseFloat(getComputedStyle(e).fontSize)*0.75*10)/10+'pt'); });
   const o=[]; document.querySelectorAll('.pg').forEach((p,i)=>{ const r=p.getBoundingClientRect(); const f=p.querySelector('.ft'); const ft=f?f.getBoundingClientRect().top:r.bottom; p.querySelectorAll('*').forEach(e=>{ if(f&&f.contains(e)) return; if(!(['IMG','TR','LI'].includes(e.tagName)||[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))) return; const q=e.getBoundingClientRect(); if(q.height&&q.width&&(q.bottom>r.bottom+1||(q.bottom>ft-4&&q.top<ft+200))) o.push('p'+(i+1)+' hits footer: '+(e.textContent||'').trim().slice(0,30)); }); });
   return {sizes:[...s], overflow:o.slice(0,5)}; }"""
+
+
+def cover_band(audience, edition, site, listing, qr_px=64, first_label="This guide"):
+    """Premium cover footer: one hairline, three aligned columns, QR with its label beside it. Plain text links, one size."""
+    lbl = "font-size:7pt;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9FB4EA;margin-bottom:5pt"
+    txt = "font-size:9pt;line-height:1.55;color:#fff;text-decoration:none"
+    return (f'<div style="border-top:.75pt solid rgba(255,255,255,.35);padding-top:18pt;display:grid;grid-template-columns:1fr 1fr auto;gap:24pt;align-items:center">'
+            f'<div><div style="{lbl}">{first_label}</div><div style="{txt}">{audience}<br>{edition}</div></div>'
+            f'<div><div style="{lbl}">Help</div><div style="{txt}">support@saleshub.info<br>1 (833) 733-2468</div></div>'
+            f'<div style="display:flex;gap:14pt;align-items:center;justify-content:flex-end">'
+            f'<div><div style="{lbl}">Try it free</div><div style="{txt}"><a href="{site}" style="{txt}">npssurveys.com</a><br>'
+            f'<a href="{listing}" style="{txt}">Salesforce AppExchange</a></div></div>'
+            f'<a href="{listing}" style="display:block;background:#fff;border-radius:8pt;padding:7pt">{qr(listing, qr_px)}</a></div></div>')
