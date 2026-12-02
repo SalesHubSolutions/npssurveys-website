@@ -14,7 +14,7 @@
 body{margin:0;font-family:'IBM Plex Sans',Arial,sans-serif;color:var(--ink);background:var(--mist);line-height:1.5}
 a{color:var(--klein)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-header.top{background:var(--klein);color:#fff}
+header.top{background:#002FA7;color:#fff}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
 .brand b{display:block;font-size:18px;line-height:1.1}
@@ -104,7 +104,6 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:13px}
 .vb .btn-pri{background:#6F0A4B}
 .vb .scale button{background:#fff}
 .vb label{color:#3A0A2A}
-.brand .x{font-size:20px;opacity:.6;margin:0 4px}
 .photo{border-radius:14px;overflow:hidden;margin:0 0 18px;aspect-ratio:16/9;background:var(--pale)}
 .photo img{width:100%;height:100%;object-fit:cover;display:block}
 @media (max-width:560px){.brand small{display:none}.brand b{font-size:15px}}
@@ -125,6 +124,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:13px}
 .ro-big{margin-bottom:12px}.ro-big span{display:block;font-size:14px;opacity:.85}
 .ro-big b{display:block;font-family:'IBM Plex Serif',Georgia,serif;font-size:44px;line-height:1.1;color:#F1DFC0}
 @media (max-width:860px){.note-grid,.roi-in{grid-template-columns:1fr}}
+.vlock{display:flex;align-items:center;gap:12px;margin:0 0 22px}.vlock span{font-size:26px;font-weight:600;letter-spacing:-.01em;color:#F6E9F0}
 .pulse{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
 .pulse .kpi .v{font-size:24px}
 @media (max-width:860px){.pulse{grid-template-columns:1fr}}
@@ -132,17 +132,15 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:13px}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <span class="brand" aria-label="Vastian and NPS Survey CX OS">
-    <img src="https://cdn.prod.website-files.com/6686659ff92769c10c0f3320/669f84fefff2f2987b2fa451_vastian-logo-icon-smaller.svg" alt="" width="34" height="34" style="display:block" onerror="this.style.display='none'">
-    <span><b>Vastian</b><small>Customer experience, closed loop</small></span>
-    <span class="x" aria-hidden="true">×</span>
-    <svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true"><path d="M31.07 77.03 A33 33 0 1 1 68.93 77.03" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/><circle cx="50" cy="83" r="7.5" fill="#fff"/></svg>
+  <a class="brand" href="https://www.npssurveys.com/?utm_source=vastian_demo&amp;utm_medium=demo_page&amp;utm_campaign=vastian_winback" aria-label="NPS Survey CX OS by SalesHub">
+    <svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><path d="M31.07 77.03 A33 33 0 1 1 68.93 77.03" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/><circle cx="50" cy="83" r="7.5" fill="#fff"/></svg>
     <span><b>NPS Survey</b><small>CX OS by SalesHub</small></span>
-  </span>
-  <span class="tag">Prepared for Vastian by SalesHub</span>
+  </a>
+  <span class="tag">Prepared for Vastian</span>
 </div></header>
 
 <section class="hero"><div class="wrap">
+  <div class="vlock"><img src="https://cdn.prod.website-files.com/6686659ff92769c10c0f3320/669f84fefff2f2987b2fa451_vastian-logo-icon-smaller.svg" alt="" width="40" height="40" onerror="this.style.display='none'"><span>Vastian</span></div>
   <h1>Vastian helps hospitals prove every standard is met. This shows how to prove every customer is heard, too.</h1>
   <p>More than 9,200 facilities run on Vastian. NPS Survey CX OS asks every hospital and lab how it's going at the moments that matter, turns every unhappy answer into a follow-up with an owner, and shows leadership the result live, all inside your Salesforce.</p>
   <a class="btn btn-cta" href="https://calendly.com/npssurvey/demo?utm_source=vastian_demo&amp;utm_medium=demo_page&amp;utm_campaign=vastian_winback&amp;utm_content=hero">Book a 30-minute walkthrough</a>
