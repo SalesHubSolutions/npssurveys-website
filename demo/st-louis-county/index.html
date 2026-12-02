@@ -9,18 +9,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--deep:#00227A;--klein:#002FA7;--mid:#5A78C8;--light:#C9D5F2;--pale:#E6ECF9;--mist:#F4F7FD;--ink:#0F1A3D;--muted:#5A6787;--det:#EB6665;--pas:#E7E7E7;--pro:#267A72;--needle:#687385;--cta:#FFD60A;--line:#DCE3F5}
+:root{--deep:#0B1A36;--klein:#14284B;--mid:#4F6283;--light:#C8D0DE;--pale:#E9EDF4;--mist:#F6F7FA;--ink:#0F1A2E;--muted:#5B6578;--rose:#B3263B;--det:#EB6665;--pas:#E7E7E7;--pro:#267A72;--needle:#687385;--cta:#FFFFFF;--line:#DEE3EC}
 *{box-sizing:border-box}
 body{margin:0;font-family:'IBM Plex Sans',Arial,sans-serif;color:var(--ink);background:var(--mist);line-height:1.5}
 a{color:var(--klein)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-header.top{background:var(--klein);color:#fff}
+header.top{background:#002FA7;color:#fff}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
 .brand b{display:block;font-size:18px;line-height:1.1}
 .brand small{display:block;font-size:12px;opacity:.85}
 .tag{font-size:13px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:6px 12px;border-radius:999px}
-.hero{background:linear-gradient(180deg,var(--klein) 0%,var(--deep) 100%);color:#fff;padding:56px 0 88px}
+.hero{background:linear-gradient(100deg,rgba(11,26,54,.96) 0%,rgba(20,40,75,.9) 50%,rgba(20,40,75,.5) 100%),url('https://images.unsplash.com/photo-1566791092273-e410cf8b62e2?fm=jpg&q=70&w=2000&auto=format&fit=crop') center/cover no-repeat;color:#fff;padding:56px 0 88px;border-bottom:6px solid var(--rose)}
 .hero h1{font-family:'IBM Plex Serif',Georgia,serif;font-weight:500;font-size:clamp(30px,4.2vw,48px);line-height:1.15;margin:0 0 18px;max-width:820px}
 .hero p{font-size:18px;max-width:700px;margin:0 0 28px;color:#E6ECF9}
 .facts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
@@ -32,7 +32,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .btn-sec{background:#fff;color:var(--klein);border:1px solid var(--light)}
 .btn:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
 main{margin-top:-56px}
-.card{background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(0,34,122,.06),0 8px 28px rgba(0,34,122,.08);border:1px solid var(--line)}
+.card{background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(11,26,54,.06),0 8px 28px rgba(11,26,54,.08);border:1px solid var(--line)}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-bottom:1px solid var(--line)}
 .steps button{background:none;border:0;padding:18px 16px;text-align:left;font:500 15px 'IBM Plex Sans',Arial,sans-serif;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;display:flex;gap:10px;align-items:center}
 .steps button .n{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--pale);color:var(--klein);font-weight:700;font-size:14px;flex:none}
@@ -92,6 +92,30 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:13px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--deep);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;transition:all .3s;display:flex;gap:10px;align-items:center;z-index:9}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast .chk{width:20px;height:20px;border-radius:50%;background:var(--pale);color:var(--klein);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+.vlock{display:flex;align-items:center;gap:14px;margin:0 0 24px}
+.vlock .fl{width:6px;height:44px;background:var(--rose);border-radius:3px}
+.vlock b{display:block;font-family:'IBM Plex Serif',Georgia,serif;font-weight:600;font-size:26px;line-height:1.1;color:#fff}
+.vlock small{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#C8D0DE}
+.btn-cta{border:1px solid #fff}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--rose);margin:0 0 8px}
+.note-card{margin-bottom:24px}
+.note-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;padding:32px}
+.note-card h2,.roi-card h2{font-family:'IBM Plex Serif',Georgia,serif;font-weight:500;font-size:28px;line-height:1.2;margin:0 0 14px}
+.note-card p{margin:0 0 12px}
+.note-side{display:grid;gap:12px;align-content:start}
+.ns{background:var(--pale);border-radius:14px;padding:16px 18px;border-left:4px solid var(--rose)}
+.ns b{display:block;font-family:'IBM Plex Serif',Georgia,serif;font-size:32px;color:var(--klein);line-height:1.1}
+.ns span{font-size:14px;color:var(--muted)}
+.roi-card{margin-top:40px}
+.roi-in{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.roi-out{background:var(--deep);color:#fff;border-radius:14px;padding:24px;align-self:start}
+.roi-out .row{border-bottom-color:rgba(255,255,255,.18)}
+.roi-out .note{color:#C8D0DE}
+.ro-big{margin-bottom:12px}.ro-big span{display:block;font-size:14px;opacity:.85}
+.ro-big b{display:block;font-family:'IBM Plex Serif',Georgia,serif;font-size:44px;line-height:1.1;color:#fff}
+.photo{border-radius:14px;overflow:hidden;margin:0 0 18px;aspect-ratio:16/9;background:var(--pale)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:860px){.note-grid,.roi-in{grid-template-columns:1fr}}
 @media (max-width:860px){.grid2,.offer-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.bar-row{grid-template-columns:130px 1fr 44px}.tag{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -102,10 +126,11 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:13px}
     <svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><path d="M31.07 77.03 A33 33 0 1 1 68.93 77.03" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/><circle cx="50" cy="83" r="7.5" fill="#fff"/></svg>
     <span><b>NPS Survey</b><small>CX OS by SalesHub</small></span>
   </a>
-  <span class="tag">Working demo prepared for St. Louis County, MO · sample data</span>
+  <span class="tag">Prepared for St. Louis County</span>
 </div></header>
 
 <section class="hero"><div class="wrap">
+  <div class="vlock"><span class="fl" aria-hidden="true"></span><span><b>Saint Louis County</b><small>Missouri</small></span></div>
   <h1>Hear from every St. Louis County resident after every request, and reach the unhappy ones before they call back.</h1>
   <p>St. Louis County already runs Salesforce. NPS Survey CX OS adds resident feedback, automatic follow-up and a live service scorecard inside it, with nothing new for staff to learn.</p>
   <a class="btn btn-cta" href="https://www.npssurveys.com/?utm_source=stlco_demo&amp;utm_medium=demo_page&amp;utm_campaign=st_louis_county&amp;utm_content=hero#demo">Book a 20-minute walkthrough</a>
@@ -117,6 +142,22 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:13px}
 </div></section>
 
 <main class="wrap">
+  <section class="card note-card">
+    <div class="note-grid">
+      <div>
+        <p class="kicker">A note for Nathaniel and Thomas</p>
+        <h2>One million residents. One countywide promise: every request gets heard, and every unhappy answer gets a call back.</h2>
+        <p><b>Nathaniel,</b> you know the limits of Survey Force firsthand: a free Salesforce Labs app with no one to call when it breaks. NPS Survey CX OS is a supported, security-reviewed product with a real team behind it, and it runs in the Salesforce org you already look after.</p>
+        <p><b>Thomas,</b> modernizing a county means showing residents the difference, not just shipping systems. This gives you one experience score for every department, measured the same way, from day one of the new administration.</p>
+        <p>Everything below uses the County's own channels, departments and council districts. Take two minutes and click through it.</p>
+      </div>
+      <div class="note-side">
+        <div class="ns"><b>~1M</b><span>residents across 7 council districts</span></div>
+        <div class="ns"><b>1 score</b><span>for every department, updated live</span></div>
+        <div class="ns"><b>2 days</b><span>to reach every unhappy resident</span></div>
+      </div>
+    </div>
+  </section>
   <div class="card">
     <div class="steps" role="tablist" aria-label="Demo steps">
       <button role="tab" id="t1" aria-selected="true" aria-controls="p1" data-step="1"><span class="n">1</span>A resident asks for help</button>
@@ -235,8 +276,8 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:13px}
           <div class="why" style="margin-top:20px">
             <h3>A trust baseline for 2027</h3>
             <p style="margin:0 0 8px;font-size:14px">A new County administration takes office in January. Starting the score now gives a clear before-and-after: residents' experience in the first 100 days, measured the same way in every department and district.</p>
-            <div class="row"><span>Baseline (Q4 2026, sample)</span><b>+31</b></div>
-            <div class="row"><span>Target after 100 days (sample)</span><b>+40</b></div>
+            <div class="row"><span>Baseline (Q4 2026)</span><b>+31</b></div>
+            <div class="row"><span>Target after 100 days</span><b>+40</b></div>
             <div class="row"><span>Surveys offered in Spanish</span><b>On by default</b></div>
           </div>
           <div class="actions"><button class="btn btn-sec" type="button" id="restart">Run the demo again</button></div>
@@ -244,6 +285,29 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:13px}
       </div>
     </div>
   </div>
+
+  <section class="card roi-card">
+    <div class="offer-grid">
+      <div>
+        <p class="kicker">What closing the loop is worth to the County</p>
+        <h2>Fewer repeat calls, more staff time for residents</h2>
+        <p class="lead" style="margin-bottom:18px">An unhappy resident who never hears back calls again, or calls a council member. Put in your own numbers; nothing leaves this page.</p>
+        <div class="roi-in">
+          <div><label for="rReq">Resident requests per year</label><input id="rReq" type="number" min="0" value="250000"></div>
+          <div><label for="rUnh">Requests that end unhappy (%)</label><input id="rUnh" type="number" min="0" max="100" step="0.5" value="15"></div>
+          <div><label for="rCb">Repeat calls prevented by a follow-up (%)</label><input id="rCb" type="number" min="0" max="100" step="1" value="40"></div>
+          <div><label for="rCost">Staff cost per repeat contact ($)</label><input id="rCost" type="number" min="0" step="0.5" value="9"></div>
+        </div>
+      </div>
+      <div class="roi-out">
+        <div class="ro-big"><span>Staff time saved each year</span><b id="rTot">$0</b></div>
+        <div class="row"><span>Unhappy residents reached proactively</span><b id="rReach">0</b></div>
+        <div class="row"><span>Repeat calls avoided</span><b id="rAv">0</b></div>
+        <div class="row"><span>Staff hours freed (8 min per call)</span><b id="rHrs">0</b></div>
+        <p class="note" style="margin-top:12px">Based only on the numbers you enter. CX OS Insights is a fixed price per Salesforce org, not per user.</p>
+      </div>
+    </div>
+  </section>
 
   <section class="offer card">
     <div class="offer-grid">
@@ -258,7 +322,9 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:13px}
         <p>Good first candidates: the General Information line at (314) 615-5000, or Transportation and Public Works requests.</p>
         <a class="btn btn-cta" href="https://www.npssurveys.com/?utm_source=stlco_demo&amp;utm_medium=demo_page&amp;utm_campaign=st_louis_county&amp;utm_content=pilot#demo">Talk about a pilot</a>
       </div>
-      <div class="why">
+      <div>
+        <div class="photo"><img src="https://images.pexels.com/photos/6098051/pexels-photo-6098051.jpeg?auto=compress&w=1200" alt="Public health nurse using a tablet" loading="lazy" onerror="this.parentNode.style.display='none'"></div>
+        <div class="why">
         <h3>Why this fits St. Louis County</h3>
         <ul>
           <li>No new system: it runs in the Salesforce you already license.</li>
@@ -268,11 +334,12 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:13px}
           <li>SalesHub is a certified minority business (NMSDC, USPAACC).</li>
         </ul>
       </div>
+      </div>
     </div>
   </section>
 
   <footer>
-    Working demo prepared by SalesHub, LLC for St. Louis County, Missouri. It is not affiliated with or endorsed by St. Louis County. All names, cases and scores shown are sample data. Questions: <a href="mailto:support@saleshub.info">support@saleshub.info</a> · 1 (833) 733-2468 · <a href="https://www.npssurveys.com">npssurveys.com</a>
+    Working demo prepared by SalesHub, LLC for St. Louis County, Missouri. It is not affiliated with or endorsed by St. Louis County. Names, cases and scores in this demo are fictional. Questions: <a href="mailto:support@saleshub.info">support@saleshub.info</a> · 1 (833) 733-2468 · <a href="https://www.npssurveys.com">npssurveys.com</a>
   </footer>
 </main>
 <div class="toast" id="toast" role="status"><span class="chk">✓</span><span id="toastMsg"></span></div>
@@ -349,10 +416,14 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:13px}
     steps.forEach(function(x,i){setTimeout(function(){x.classList.add('on')},250+i*450)});
     document.getElementById('markDone').addEventListener('click',function(){updateDash(s);tabs[2].classList.add('done');go(4);toast(low?'Loop closed. The resident heard back within 2 days.':'Scorecard updated');});
   });
-  function rows(list,id,lab){var h='';list.slice().sort(function(a,b){return b[1]-a[1]}).forEach(function(d){var w=Math.max(4,(d[1]+20)/90*100);h+='<div class="bar-row"><span>'+lab(d[0])+'</span><div class="track"><div class="fill" style="width:'+w+'%;background:'+(d[1]<20?'#EB6665':(d[1]<35?'#5A78C8':'#002FA7'))+'"></div></div><b>+'+d[1]+'</b></div>'});document.getElementById(id).innerHTML=h;}
+  function rows(list,id,lab){var h='';list.slice().sort(function(a,b){return b[1]-a[1]}).forEach(function(d){var w=Math.max(4,(d[1]+20)/90*100);h+='<div class="bar-row"><span>'+lab(d[0])+'</span><div class="track"><div class="fill" style="width:'+w+'%;background:'+(d[1]<20?'#EB6665':(d[1]<35?'#4F6283':'#14284B'))+'"></div></div><b>+'+d[1]+'</b></div>'});document.getElementById(id).innerHTML=h;}
   function bars(){rows(depts,'bars',function(x){return x});rows(dists,'dbars',function(x){return 'District '+x});rows(chans,'cbars',function(x){return x});}
   function updateDash(s){var dl=(s>=9?2:(s<=6?-1:0));var d=depts.filter(function(x){return x[0]===state.dept})[0];if(d){d[1]+=dl;}var di=dists.filter(function(x){return x[0]===state.dist})[0];if(di){di[1]+=dl;}bars();
     document.getElementById('kResp').textContent='1,285';if(s<=6){document.getElementById('kLoop').textContent='94%';}}
+  function roi(){var g=function(id){return +document.getElementById(id).value||0};var r=g('rReq'),u=g('rUnh'),c=g('rCb'),k=g('rCost');
+    var reach=Math.round(r*u/100),av=Math.round(reach*c/100),hrs=Math.round(av*8/60),f=function(n){return Math.round(n).toLocaleString('en-US')};
+    document.getElementById('rReach').textContent=f(reach);document.getElementById('rAv').textContent=f(av);document.getElementById('rHrs').textContent=f(hrs);document.getElementById('rTot').textContent='$'+f(av*k);}
+  ['rReq','rUnh','rCb','rCost'].forEach(function(id){document.getElementById(id).addEventListener('input',roi)});roi();
   bars();
   document.getElementById('restart').addEventListener('click',function(){location.reload()});
 })();
