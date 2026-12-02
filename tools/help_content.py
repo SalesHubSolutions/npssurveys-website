@@ -86,7 +86,8 @@ dict(slug="survey-link-not-opening", topic="surveys", kind="fix", minutes=4, img
  body="""
 <div class="sym"><b>You see</b><p>A customer clicks the survey link and gets an error, a login page or “page not found”.</p></div>
 <h2 id="checks">Work through these in order</h2>
-<p>Change one thing at a time, then test the link again from a private browser window, where you are not signed in.</p>
+<p><b>Fastest fix:</b> in the app, open <b>Setup &gt; Settings &gt; Public site</b> and press <b>Connect</b> (or <b>Check again</b>). CX OS gives the site guest user access to the survey pages and saves the address for every survey link. A new site can take a minute to publish.</p>
+<p>Still not opening? Check these in order, changing one thing at a time, and test the link from a private browser window where you are not signed in.</p>
 <ol class="steps">
 <li><b>The survey site is active.</b> In Setup, open <b>Digital Experiences &gt; All Sites</b> and confirm your survey site is published and active.</li>
 <li><b>The survey page address is right.</b> In Setup, open <b>Custom Settings &gt; SurveyFormPage &gt; Manage</b>. FormPageURL and ThankYouPageURL must match your site’s published address exactly.</li>
