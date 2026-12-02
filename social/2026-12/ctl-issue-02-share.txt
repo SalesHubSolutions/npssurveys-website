@@ -1,0 +1,14 @@
+Most customer journeys don't break at a stage. They break at the handoff.
+
+Sales hands a new customer to onboarding. Onboarding hands them to service. Context drops, and the customer quietly decides whether you're worth the trouble. One annual survey can't tell you which handoff failed. One short question at each stage can.
+
+In issue 02 of Close the Loop:
+• The six stages and the one question to ask at each
+• Why every low answer needs an owner before you hit send
+• How to run it on the Case, Opportunity and Account records you already have in Salesforce
+
+Free for readers: the journey question bank. One page, six questions, with the trigger that sends each one and who acts on a low score.
+
+Which handoff loses the most context in your business? Tell us in the comments.
+
+#CustomerExperience #NPS #Salesforce #SalesforceAdmin #CX
