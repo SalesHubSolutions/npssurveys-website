@@ -26,8 +26,13 @@ a{color:var(--k)}img{max-width:100%}
 h1,h2,h3{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
 .kick{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--k2);margin:0}
 /* hero + search */
-.hh{background:var(--k);color:#fff;padding:56px 0 64px;position:relative;overflow:hidden}
-.hh::after{content:"";position:absolute;right:-140px;top:-140px;width:420px;height:420px;border:44px solid rgba(255,255,255,.06);border-radius:50%}
+.hh{color:#fff;padding:64px 0 76px;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(900px 600px at 85% -10%,rgba(61,107,240,.55),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(4,11,38,.6),transparent 60%),linear-gradient(135deg,#00227A 0%,#002FA7 55%,#0A3BC2 100%)}
+.hh::before{content:"";position:absolute;z-index:-1;right:-180px;top:-200px;width:720px;height:720px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='80' fill='none' stroke='%23ffffff' stroke-width='22' stroke-dasharray='442 61' transform='rotate(111.7 100 100)'/%3E%3Ccircle cx='100' cy='180' r='11' fill='%23ffffff'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.07}
+.hh::after{content:"";position:absolute;z-index:-1;right:220px;bottom:-260px;width:440px;height:440px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='80' fill='none' stroke='%233D6BF0' stroke-width='22' stroke-dasharray='442 61' transform='rotate(111.7 100 100)'/%3E%3Ccircle cx='100' cy='180' r='11' fill='%233D6BF0'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.35}
+.hh .dots{position:absolute;inset:0;z-index:-1;background:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.4px) 0 0/22px 22px;-webkit-mask:linear-gradient(100deg,transparent 35%,#000 100%);mask:linear-gradient(100deg,transparent 35%,#000 100%)}
+.hh.photo{background:linear-gradient(100deg,rgba(0,34,122,.98) 0%,rgba(0,47,167,.93) 45%,rgba(0,47,167,.55) 100%),url('https://images.pexels.com/photos/7709141/pexels-photo-7709141.jpeg?auto=compress&cs=tinysrgb&w=2400') 70% 30%/cover no-repeat}
+.hh.photo::after{right:-120px;bottom:-300px;opacity:.25}
+@media(max-width:640px){.hh::before{width:420px;height:420px;right:-200px;top:-120px}.hh::after{display:none}.hh.photo{background:linear-gradient(180deg,rgba(0,34,122,.96),rgba(0,47,167,.9)),url('https://images.pexels.com/photos/7709141/pexels-photo-7709141.jpeg?auto=compress&cs=tinysrgb&w=1200') center/cover}}
 .hh h1{color:#fff;font-size:clamp(36px,5.4vw,60px);line-height:1.05;margin:10px 0 12px}
 .hh p.lead{color:#D6E2FF;font-size:19px;margin:0 0 28px;max-width:60ch}
 .hh.sm{padding:40px 0 44px}.hh.sm h1{font-size:clamp(28px,4.2vw,42px);max-width:22ch}
@@ -49,7 +54,7 @@ h1,h2,h3{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;letter-spaci
 .chips a{color:#fff;text-decoration:none;font-size:15px;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:6px 14px;background:rgba(255,255,255,.08)}
 .chips a:hover{background:rgba(255,255,255,.18)}
 /* sections */
-.sec{padding:56px 0}.sec.t{background:var(--k05)}
+.sec{padding:64px 0;position:relative}.sec.t{background:radial-gradient(700px 420px at 100% 0,rgba(61,107,240,.10),transparent 70%),radial-gradient(600px 400px at 0 100%,rgba(0,47,167,.07),transparent 70%),linear-gradient(180deg,#F4F7FF,#EEF3FF)}
 .sec h2{font-size:clamp(28px,3.4vw,40px);margin:0 0 6px}.sec .sub{color:var(--mut);margin:0 0 28px}
 .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:8px;transition:transform .18s,box-shadow .18s,border-color .18s}
@@ -66,10 +71,15 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(0,47,167,.12
 .rel .v{font:600 22px "IBM Plex Serif"}.rel .pill{background:var(--k);color:#fff;border-radius:99px;font-size:13px;font-weight:600;padding:3px 12px}
 .rel p{margin:0;color:var(--soft);flex:1 1 320px;font-size:16px}
 /* contact + CTA */
+.human{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border-radius:24px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,47,167,.10);margin-bottom:8px}
+.human .ph{min-height:320px;background:linear-gradient(0deg,rgba(0,34,122,.35),transparent 50%),url('https://images.pexels.com/photos/5453920/pexels-photo-5453920.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover}
+.human .tx{padding:40px}.human h2{margin:0 0 8px}.human p{color:var(--soft);margin:0 0 18px}
+@media(max-width:800px){.human{grid-template-columns:1fr}.human .ph{min-height:220px}.human .tx{padding:28px}}
 .help{margin-top:24px;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .help a{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;color:var(--ink)}
 .help a:hover{border-color:var(--k2)}.help b{display:block;font-size:17px}.help span{font-size:15px;color:var(--mut)}
-.cta{background:var(--k9);color:#fff;border-radius:24px;padding:40px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:40px}
+.cta{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(600px 400px at 100% 0,rgba(61,107,240,.45),transparent 65%),linear-gradient(135deg,#040B26,#071338 60%,#00227A);color:#fff;border-radius:24px;padding:44px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:40px}
+.cta::before{content:"";position:absolute;z-index:-1;right:-90px;top:-110px;width:380px;height:380px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='80' fill='none' stroke='%23ffffff' stroke-width='22' stroke-dasharray='442 61' transform='rotate(111.7 100 100)'/%3E%3Ccircle cx='100' cy='180' r='11' fill='%23ffffff'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.08}
 .cta h2{color:#fff;margin:0 0 6px;font-size:clamp(26px,3vw,34px)}.cta p{margin:0;color:#C9D6FF;max-width:52ch}
 .btn{display:inline-flex;align-items:center;font-weight:600;font-size:17px;border-radius:12px;padding:15px 24px;text-decoration:none}
 .btn.y{background:var(--y);color:var(--ink)}.btn.w{border:2px solid #fff;color:#fff}.btn.b{border:2px solid var(--k);color:var(--k)}
@@ -182,7 +192,7 @@ def build_hub():
     out = head("Help Center | NPS Survey CX OS for Salesforce",
                "Answers, fixes, guides and videos for NPS Survey CX OS on Salesforce: install, surveys, automation, dashboards, Close the Loop and admin.", "/help/", ld=ld)
     out += f'''<main>
-<section class="hh"><div class="hw"><p class="kick">Help Center</p><h1>How can we help?</h1>
+<section class="hh photo"><span class="dots" aria-hidden="true"></span><div class="hw"><p class="kick">Help Center</p><h1>How can we help?</h1>
 <p class="lead">Search fixes, step-by-step guides, videos and release notes for NPS Survey CX OS. Most answers take under five minutes.</p>
 {searchbox()}<div class="chips"><span style="color:#C9D5F2;font-size:15px;padding:6px 0">Popular:</span>{pop}</div></div></section>
 
@@ -201,7 +211,7 @@ def build_hub():
 <section class="sec"><div class="hw"><h2>What’s new</h2><p class="sub">Every release, newest first, kept as a public history.</p>
 <div class="rel"><span class="v">Version 2.6</span><span class="pill">Current</span><p>Guided setup, an upgraded Close the Loop, six ready-made roles, brand tone of voice and one package for every plan.</p><a class="btn b" href="/whats-new/">What’s new</a><a class="btn b" href="/release-notes/">All release notes</a></div></div></section>
 
-<section class="sec t"><div class="hw"><h2>Still stuck?</h2><p class="sub">A person on our team will help. Ask Iris in the chat any time, too.</p>{contact_and_cta("hub")}</div></section>
+<section class="sec t"><div class="hw"><div class="human"><div class="ph" role="img" aria-label="A support specialist with a headset"></div><div class="tx"><p class="kick" style="color:var(--k)">Real people, real answers</p><h2>Still stuck? We’ll fix it with you.</h2><p>Our team answers within one business day, and we’ll get on a call in your own org if that’s faster. Ask Iris in the chat any time, too.</p><a class="btn b" href="mailto:support@saleshub.info">Email support@saleshub.info</a></div></div>{contact_and_cta("hub")}</div></section>
 </main>'''
     out += tail()
     return out
@@ -226,7 +236,7 @@ def build_article(a):
     out = head(f'{re.sub(r"[“”]", "", a["title"])} | NPS Survey CX OS Help', a["summary"], f'/help/{a["slug"]}/', ld=ld)
     tag = "Fix" if a["kind"] == "fix" else "How-to"
     out += f'''<main>
-<section class="hh sm"><div class="hw"><p class="crumb"><a href="/help/">Help Center</a> · <a href="/help/#t-{t[0]}">{t[1]}</a></p>
+<section class="hh sm"><span class="dots" aria-hidden="true"></span><div class="hw"><p class="crumb"><a href="/help/">Help Center</a> · <a href="/help/#t-{t[0]}">{t[1]}</a></p>
 <h1>{esc(a["title"])}</h1><div style="margin:18px 0 0">{searchbox(False)}</div>
 <div class="meta"><span>{tag}</span><span>{a["minutes"]} min read</span><span>Applies to version 2.6</span><span>Updated December 2026</span></div></div></section>
 <div class="hw"><div class="art"><article class="body">
