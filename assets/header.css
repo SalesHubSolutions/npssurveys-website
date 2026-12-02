@@ -82,3 +82,6 @@
 .sh .nav{margin-top:-1px}
 .sh+*{position:relative;margin-top:-2px}
 .sh{z-index:60}
+
+/* Dec 2026: keep logo and header buttons on one line on phones */
+.sh .logo span,.sh .btn{white-space:nowrap}@media (max-width:420px){.sh .logo small{font-size:.62rem}.sh .nav .btn{padding:8px 14px}}
