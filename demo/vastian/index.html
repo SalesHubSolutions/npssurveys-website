@@ -96,6 +96,14 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:13px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <style>
+.vb{border-color:#E8D9C4}
+.vb .bar{background:#6F0A4B;display:block;padding:14px 18px}
+.vb .vname{display:block;font-size:20px;font-weight:600;letter-spacing:-.01em}
+.vb .vsub{display:block;font-size:13px;font-weight:400;opacity:.85}
+.vb .body{background:#FBF5EC}
+.vb .btn-pri{background:#6F0A4B}
+.vb .scale button{background:#fff}
+.vb label{color:#3A0A2A}
 .pulse{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
 .pulse .kpi .v{font-size:24px}
 @media (max-width:860px){.pulse{grid-template-columns:1fr}}
@@ -172,10 +180,10 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:13px}
 
     <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
       <h2>The customer answers</h2>
-      <p class="lead">One short question by email, branded as Vastian, sent automatically. No login and no long form.</p>
+      <p class="lead">One short question by email, sent automatically in Vastian's own colours. Brand Kit reads your website and applies your brand to every survey and email in one click. No login and no long form for your customers.</p>
       <div class="grid2">
-        <div class="email">
-          <div class="bar"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path d="M31.07 77.03 A33 33 0 1 1 68.93 77.03" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/><circle cx="50" cy="83" r="7.5" fill="#fff"/></svg>A quick question from Vastian</div>
+        <div class="email vb">
+          <div class="bar"><span class="vname">Vastian</span><span class="vsub">A quick question about your experience</span></div>
           <div class="body">
             <p style="margin:0 0 6px" id="eHi">Hi Dana, thanks for working with us.</p>
             <p style="margin:0 0 4px"><b id="eQ">How likely are you to recommend Vastian to a colleague?</b></p>
@@ -194,7 +202,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:13px}
             <line id="needle" x1="140" y1="150" x2="140" y2="58" stroke="#687385" stroke-width="5" stroke-linecap="round" style="transform-origin:140px 150px;transition:transform .6s"/>
             <circle cx="140" cy="150" r="9" fill="#687385"/>
           </svg>
-          <p class="note" style="text-align:center">0 to 6 detractor, 7 to 8 passive, 9 to 10 promoter.</p>
+          <p class="note" style="text-align:center">Your brand on the survey, our standard NPS dial on the scorecard. 0 to 6 detractor, 7 to 8 passive, 9 to 10 promoter.</p>
           <div class="case" style="margin-top:12px"><p class="note" style="margin:0">Try a low score first. That's the customer you can still save before renewal.</p></div>
         </div>
       </div>
