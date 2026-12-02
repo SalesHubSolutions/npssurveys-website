@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.ico">
+<title>Customer Experience for Vastian: NPS Survey CX OS working demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#00227A;--klein:#002FA7;--mid:#5A78C8;--light:#C9D5F2;--pale:#E6ECF9;--mist:#F4F7FD;--ink:#0F1A3D;--muted:#5A6787;--det:#EB6665;--pas:#E7E7E7;--pro:#267A72;--needle:#687385;--cta:#FFD60A;--line:#DCE3F5}
+*{box-sizing:border-box}
+body{margin:0;font-family:'IBM Plex Sans',Arial,sans-serif;color:var(--ink);background:var(--mist);line-height:1.5}
+a{color:var(--klein)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header.top{background:var(--klein);color:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.brand b{display:block;font-size:18px;line-height:1.1}
+.brand small{display:block;font-size:12px;opacity:.85}
+.tag{font-size:13px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:6px 12px;border-radius:999px}
+.hero{background:linear-gradient(180deg,var(--klein) 0%,var(--deep) 100%);color:#fff;padding:56px 0 88px}
+.hero h1{font-family:'IBM Plex Serif',Georgia,serif;font-weight:500;font-size:clamp(30px,4.2vw,48px);line-height:1.15;margin:0 0 18px;max-width:820px}
+.hero p{font-size:18px;max-width:700px;margin:0 0 28px;color:#E6ECF9}
+.facts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.fact{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:12px 16px;font-size:14px;max-width:340px}
+.fact b{display:block;font-size:15px}
+.btn{display:inline-block;border:0;border-radius:10px;padding:13px 20px;font:600 16px 'IBM Plex Sans',Arial,sans-serif;cursor:pointer;text-decoration:none}
+.btn-cta{background:var(--cta);color:var(--ink)}
+.btn-pri{background:var(--klein);color:#fff}
+.btn-sec{background:#fff;color:var(--klein);border:1px solid var(--light)}
+.btn:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
+main{margin-top:-56px}
+.card{background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(0,34,122,.06),0 8px 28px rgba(0,34,122,.08);border:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-bottom:1px solid var(--line)}
+.steps button{background:none;border:0;padding:18px 16px;text-align:left;font:500 15px 'IBM Plex Sans',Arial,sans-serif;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;display:flex;gap:10px;align-items:center}
+.steps button .n{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--pale);color:var(--klein);font-weight:700;font-size:14px;flex:none}
+.steps button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--klein)}
+.steps button[aria-selected=true] .n{background:var(--klein);color:#fff}
+.steps button.done .n{background:var(--pale);color:var(--klein)}
+.panel{padding:32px}
+.panel h2{font-family:'IBM Plex Serif',Georgia,serif;font-weight:500;font-size:26px;margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 24px;max-width:720px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+select,input,textarea{width:100%;font:16px 'IBM Plex Sans',Arial,sans-serif;padding:11px 12px;border:1px solid var(--light);border-radius:10px;background:#fff;color:var(--ink);margin-bottom:16px}
+textarea{min-height:84px;resize:vertical}
+.case{background:var(--mist);border:1px solid var(--line);border-radius:14px;padding:20px}
+.case h3{margin:0 0 4px;font-size:16px}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.row:last-child{border-bottom:0}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--pale);color:var(--klein)}
+.pill.det{background:#FDECEC;color:#B03A39}.pill.pro{background:#E3F1EF;color:var(--pro)}.pill.pas{background:#F1F1F1;color:#4A4F5C}
+.email{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.email .bar{background:var(--klein);color:#fff;padding:14px 18px;font-weight:600;display:flex;gap:10px;align-items:center}
+.email .body{padding:20px}
+.scale{display:grid;grid-template-columns:repeat(11,1fr);gap:6px;margin:12px 0 6px}
+.scale button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px 0;font:600 15px 'IBM Plex Sans',Arial,sans-serif;cursor:pointer;color:var(--ink)}
+.scale button.d{border-color:#F5B5B4}.scale button.p{border-color:#D3D3D3}.scale button.g{border-color:#9CC8C2}
+.scale button.sel.d{background:var(--det);color:#fff}.scale button.sel.p{background:#B9BBC2;color:var(--ink)}.scale button.sel.g{background:var(--pro);color:#fff}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.flow{display:grid;gap:14px}
+.fstep{display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:14px;background:#fff;opacity:.35;transition:opacity .4s}
+.fstep.on{opacity:1}
+.ico{width:38px;height:38px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:var(--pale);color:var(--klein);font-weight:700}
+.fstep.on .ico{background:var(--klein);color:#fff}
+.fstep.on.ok .ico{background:var(--pale);color:var(--klein)}
+.fstep h4{margin:0 0 2px;font-size:15px}.fstep p{margin:0;font-size:14px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.kpi{background:var(--mist);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi .v{font-size:30px;font-weight:700;color:var(--deep)}
+.kpi .l{font-size:13px;color:var(--muted)}
+.bars{display:grid;gap:12px}
+.bar-row{display:grid;grid-template-columns:230px 1fr 54px;gap:12px;align-items:center;font-size:14px}
+.track{height:14px;background:var(--pale);border-radius:999px;overflow:hidden;position:relative}
+.fill{height:100%;border-radius:999px;background:var(--klein);transition:width .6s}
+.themes{display:flex;flex-wrap:wrap;gap:8px}
+.theme{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px}
+.theme b{color:var(--klein)}
+.dial{display:block;margin:0 auto}
+.note{font-size:13px;color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+section.offer{margin:40px 0}
+.offer-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;padding:32px}
+.offer h2{font-family:'IBM Plex Serif',Georgia,serif;font-weight:500;font-size:28px;margin:0 0 10px}
+.offer ul{padding-left:20px;margin:0 0 16px}.offer li{margin:6px 0}
+.why{background:var(--pale);border-radius:14px;padding:22px}
+.why h3{margin:0 0 10px;font-size:16px}
+footer{padding:28px 0 48px;color:var(--muted);font-size:13px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--deep);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;transition:all .3s;display:flex;gap:10px;align-items:center;z-index:9}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast .chk{width:20px;height:20px;border-radius:50%;background:var(--pale);color:var(--klein);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+@media (max-width:860px){.grid2,.offer-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.bar-row{grid-template-columns:130px 1fr 44px}.tag{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+.pulse{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.pulse .kpi .v{font-size:24px}
+@media (max-width:860px){.pulse{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://www.npssurveys.com/?utm_source=vastian_demo&amp;utm_medium=demo_page&amp;utm_campaign=vastian_winback" aria-label="NPS Survey CX OS by SalesHub">
+    <svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><path d="M31.07 77.03 A33 33 0 1 1 68.93 77.03" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/><circle cx="50" cy="83" r="7.5" fill="#fff"/></svg>
+    <span><b>NPS Survey</b><small>CX OS by SalesHub</small></span>
+  </a>
+  <span class="tag">Working demo prepared for Vastian · Lawrenceville, GA</span>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <h1>Vastian helps hospitals prove every standard is met. This shows how to prove every customer is heard, too.</h1>
+  <p>More than 9,200 facilities run on Vastian. NPS Survey CX OS asks every hospital and lab how it's going at the moments that matter, turns every unhappy answer into a follow-up with an owner, and shows leadership the result live, all inside your Salesforce.</p>
+  <a class="btn btn-cta" href="https://calendly.com/npssurvey/demo?utm_source=vastian_demo&amp;utm_medium=demo_page&amp;utm_campaign=vastian_winback&amp;utm_content=hero">Book a 30-minute walkthrough</a>
+  <div class="facts">
+    <div class="fact"><b>Closed loop, like a corrective action</b>Every low score gets an owner, a due date and a recorded outcome.</div>
+    <div class="fact"><b>Native to Salesforce</b>Security reviewed on AppExchange. Customer data never leaves your org.</div>
+    <div class="fact"><b>Your neighbors in Marietta</b>SalesHub is a Georgia team, 40 minutes from your office.</div>
+  </div>
+</div></section>
+
+<main class="wrap">
+  <div class="card">
+    <div class="steps" role="tablist" aria-label="Demo steps">
+      <button role="tab" id="t1" aria-selected="true" aria-controls="p1" data-step="1"><span class="n">1</span>A key moment happens</button>
+      <button role="tab" id="t2" aria-selected="false" aria-controls="p2" data-step="2"><span class="n">2</span>The customer answers</button>
+      <button role="tab" id="t3" aria-selected="false" aria-controls="p3" data-step="3"><span class="n">3</span>The loop gets closed</button>
+      <button role="tab" id="t4" aria-selected="false" aria-controls="p4" data-step="4"><span class="n">4</span>Leadership sees it live</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+      <h2>A key moment happens</h2>
+      <p class="lead">Feedback is asked for at the moments that decide a renewal: a go-live, a closed support case, a quarterly check-in, or one of your CE webinars. Pick one to start.</p>
+      <div class="grid2">
+        <form id="reqForm">
+          <label for="moment">Moment</label>
+          <select id="moment">
+            <option value="support">Support case closed</option>
+            <option value="golive">Implementation go-live</option>
+            <option value="qbr">Quarterly relationship check-in</option>
+            <option value="webinar">CE webinar attended</option>
+          </select>
+          <label for="acct">Customer</label>
+          <select id="acct">
+            <option>Riverbend Health System</option>
+            <option>Lakeshore Regional Medical Center</option>
+            <option>Summit Clinical Laboratories</option>
+            <option>Pinecrest Children's Hospital</option>
+          </select>
+          <label for="prod">Vastian product</label>
+          <select id="prod">
+            <option>Readiness</option>
+            <option>Policies</option>
+            <option>Competency</option>
+            <option>Incident reporting</option>
+            <option>Lab quality management</option>
+          </select>
+          <div class="grid2" style="gap:16px">
+            <div><label for="rname">Contact</label><input id="rname" value="Dana Brooks" autocomplete="off"></div>
+            <div><label for="role">Role</label><select id="role"><option>Director of Quality</option><option>Lab Manager</option><option>Accreditation Coordinator</option><option>Chief Nursing Officer</option></select></div>
+          </div>
+          <button class="btn btn-pri" type="submit">Trigger the survey</button>
+        </form>
+        <div class="case" id="caseCard" aria-live="polite">
+          <h3>Nothing triggered yet</h3>
+          <p class="note">Submit the form to see the record Salesforce creates.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+      <h2>The customer answers</h2>
+      <p class="lead">One short question by email, branded as Vastian, sent automatically. No login and no long form.</p>
+      <div class="grid2">
+        <div class="email">
+          <div class="bar"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path d="M31.07 77.03 A33 33 0 1 1 68.93 77.03" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/><circle cx="50" cy="83" r="7.5" fill="#fff"/></svg>A quick question from Vastian</div>
+          <div class="body">
+            <p style="margin:0 0 6px" id="eHi">Hi Dana, thanks for working with us.</p>
+            <p style="margin:0 0 4px"><b id="eQ">How likely are you to recommend Vastian to a colleague?</b></p>
+            <div class="scale" id="scale" role="group" aria-label="Score from 0 to 10"></div>
+            <div class="ends"><span>Not likely</span><span>Very likely</span></div>
+            <label for="cmt" style="margin-top:16px">What's the main reason for your score? (optional)</label>
+            <textarea id="cmt">The binder automation is great, but our support ticket took a week and we have a Joint Commission visit coming.</textarea>
+            <button class="btn btn-pri" id="sendScore" type="button" disabled>Send feedback</button>
+          </div>
+        </div>
+        <div>
+          <svg class="dial" id="dial" width="280" height="170" viewBox="0 0 280 170" role="img" aria-label="Score dial">
+            <path d="M30 150 A110 110 0 0 1 177.1 46.6" stroke="#EB6665" stroke-width="22" fill="none"/>
+            <path d="M177.1 46.6 A110 110 0 0 1 224.9 82.4" stroke="#E7E7E7" stroke-width="22" fill="none"/>
+            <path d="M224.9 82.4 A110 110 0 0 1 250 150" stroke="#267A72" stroke-width="22" fill="none"/>
+            <line id="needle" x1="140" y1="150" x2="140" y2="58" stroke="#687385" stroke-width="5" stroke-linecap="round" style="transform-origin:140px 150px;transition:transform .6s"/>
+            <circle cx="140" cy="150" r="9" fill="#687385"/>
+          </svg>
+          <p class="note" style="text-align:center">0 to 6 detractor, 7 to 8 passive, 9 to 10 promoter.</p>
+          <div class="case" style="margin-top:12px"><p class="note" style="margin:0">Try a low score first. That's the customer you can still save before renewal.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+      <h2>The loop gets closed</h2>
+      <p class="lead" id="loopLead">An unhappy answer doesn't sit in a report. It becomes work, with an owner and a deadline.</p>
+      <div class="grid2">
+        <div class="flow" id="flow">
+          <div class="fstep" data-i="0"><div class="ico">1</div><div><h4>Response saved on the account</h4><p id="f0">Score and comment, linked to the customer, product and moment.</p></div></div>
+          <div class="fstep" data-i="1"><div class="ico">2</div><div><h4 id="f1h">Follow-up opened</h4><p id="f1">Assigned to the customer success manager, due in 2 business days.</p></div></div>
+          <div class="fstep" data-i="2"><div class="ico">3</div><div><h4 id="f2h">Team alerted in Slack</h4><p id="f2">Posted to the escalation channel with the comment.</p></div></div>
+          <div class="fstep" data-i="3"><div class="ico">4</div><div><h4 id="f3h">AI suggests the reply</h4><p id="f3">Drafts a call script from the comment and case history.</p></div></div>
+        </div>
+        <div class="case" id="followCase">
+          <h3>Waiting for a response</h3>
+          <p class="note">Send a score in step 2.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+      <h2>Leadership sees it live</h2>
+      <p class="lead">One customer experience score across every hospital and lab, by product, segment and moment. Your response is already counted.</p>
+      <div class="kpis">
+        <div class="kpi"><div class="v" id="kNps">+41</div><div class="l">Customer NPS, all accounts</div></div>
+        <div class="kpi"><div class="v" id="kResp">2,316</div><div class="l">Responses this quarter</div></div>
+        <div class="kpi"><div class="v">93%</div><div class="l">Detractors contacted within 2 days</div></div>
+        <div class="kpi"><div class="v" id="kRisk">11</div><div class="l">Accounts flagged at renewal risk</div></div>
+      </div>
+      <div class="grid2">
+        <div>
+          <h3 style="margin:0 0 12px;font-size:16px">NPS by product</h3>
+          <div class="bars" id="bars"></div>
+          <h3 style="margin:24px 0 12px;font-size:16px">By segment</h3>
+          <div class="bars" id="dbars"></div>
+          <h3 style="margin:24px 0 12px;font-size:16px">By moment</h3>
+          <div class="bars" id="cbars"></div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 12px;font-size:16px">What customers mention most (AI themes)</h3>
+          <div class="themes">
+            <span class="theme"><b>Survey readiness</b> · 27%</span><span class="theme"><b>Support response time</b> · 21%</span>
+            <span class="theme"><b>Implementation timeline</b> · 16%</span><span class="theme"><b>Easy policy search</b> · 14%</span>
+            <span class="theme"><b>Training content</b> · 12%</span><span class="theme"><b>Reporting</b> · 10%</span>
+          </div>
+          <p class="note" style="margin-top:16px">Example insight: accounts with an accreditation visit in the next 90 days score lower when a support case runs past 3 days. Prioritizing those tickets protects both the survey and the renewal.</p>
+          <div class="why" style="margin-top:20px">
+            <h3>Speaking up is only one step</h3>
+            <p style="margin:0 0 8px;font-size:14px">The same loop works for your own people. A short pulse asks employees whether it's safe to raise a concern and whether anything happened when they did, then tracks every idea to an answer.</p>
+            <div class="pulse">
+              <div class="kpi"><div class="v">+34</div><div class="l">Employee NPS</div></div>
+              <div class="kpi"><div class="v">86%</div><div class="l">"I feel safe speaking up"</div></div>
+              <div class="kpi"><div class="v">78%</div><div class="l">Ideas answered within 2 weeks</div></div>
+            </div>
+          </div>
+          <div class="actions"><button class="btn btn-sec" type="button" id="restart">Run the demo again</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="offer card">
+    <div class="offer-grid">
+      <div>
+        <h2>Let us make the install right this time</h2>
+        <p>Vastian tried NPS Survey in March 2025 and the install failed. That shouldn't have happened, and we didn't stay with it until it worked. Here's what we'd do now.</p>
+        <ul>
+          <li><b>Before the call:</b> we check your Salesforce org's settings so the install goes through the first time.</li>
+          <li><b>30-minute call:</b> we install it with you and send your first survey together.</li>
+          <li><b>60 days free</b> on CX OS Insights, our top plan, starting with one program you choose: support cases, go-lives, quarterly check-ins or webinars.</li>
+          <li><b>Day 60:</b> a short readout with your customer NPS, follow-up rate and the top fixes customers asked for.</li>
+        </ul>
+        <a class="btn btn-cta" href="https://calendly.com/npssurvey/demo?utm_source=vastian_demo&amp;utm_medium=demo_page&amp;utm_campaign=vastian_winback&amp;utm_content=offer">Book the install call</a>
+      </div>
+      <div class="why">
+        <h3>Why this fits Vastian</h3>
+        <ul>
+          <li>Built around closing the loop, the same way quality teams close a finding.</li>
+          <li>Runs inside the Salesforce you already use. No new system to secure or review.</li>
+          <li>Listed and security reviewed on <a href="https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3A00000FtRTKUA3">Salesforce AppExchange</a>.</li>
+          <li>NPS, CSAT and effort scores by account, product and moment, with no reports to build.</li>
+          <li>Promoters can be invited to leave a review or join a customer story automatically.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Working demo prepared by SalesHub, LLC for Vastian. Not affiliated with or endorsed by Vastian. Customer names, people and scores in this demo are fictional. Questions: <a href="mailto:support@saleshub.info">support@saleshub.info</a> · 1 (833) 733-2468 · <a href="https://www.npssurveys.com">npssurveys.com</a>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status"><span class="chk">✓</span><span id="toastMsg"></span></div>
+
+<script>
+(function(){
+  var state={moment:'support',acct:'Riverbend Health System',prod:'Readiness',name:'Dana Brooks',role:'Director of Quality',rec:null,score:null};
+  var prods=[['Readiness',52],['Policies',47],['Competency',39],['Incident reporting',31],['Lab quality management',44]];
+  var segs=[['Hospitals and health systems',38],['Clinical laboratories',46],['Academic medical centers',33]];
+  var moms=[['Quarterly check-in',43],['Go-live',35],['Support case closed',29],['CE webinar',61]];
+  var M={
+    support:{label:'Support case closed',rec:'Support case',q:function(){return 'How easy did Vastian make it to resolve your issue? Would you recommend our support to a colleague?'},owner:'Support team lead',bar:'Support case closed'},
+    golive:{label:'Implementation go-live',rec:'Implementation project',q:function(){return 'How likely are you to recommend Vastian '+state.prod+' to a colleague, based on your implementation?'},owner:'Customer success manager',bar:'Go-live'},
+    qbr:{label:'Quarterly relationship check-in',rec:'Account review',q:function(){return 'How likely are you to recommend Vastian to a colleague at another hospital?'},owner:'Customer success manager',bar:'Quarterly check-in'},
+    webinar:{label:'CE webinar attended',rec:'Webinar attendance',q:function(){return 'How likely are you to recommend this Vastian webinar to a colleague?'},owner:'Education and marketing team',bar:'CE webinar'}
+  };
+  var tabs=[].slice.call(document.querySelectorAll('.steps button'));
+  function go(n){tabs.forEach(function(t,i){var on=i===n-1;t.setAttribute('aria-selected',on);document.getElementById('p'+(i+1)).hidden=!on;});}
+  tabs.forEach(function(t){t.addEventListener('click',function(){go(+t.dataset.step)});});
+  function toast(m){var t=document.getElementById('toast');document.getElementById('toastMsg').textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},2600);}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
+  var cmts={support:'The binder automation is great, but our support ticket took a week and we have a Joint Commission visit coming.',golive:'Go-live went fine, but our managers still are not sure how to assign competencies.',qbr:'Readiness saves us hours. I would like better reporting for our board.',webinar:'Practical and useful. I would like to see how this works in our own system.'};
+  document.getElementById('moment').addEventListener('change',function(){document.getElementById('cmt').value=cmts[this.value];});
+  document.getElementById('reqForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    state.moment=document.getElementById('moment').value;state.acct=document.getElementById('acct').value;state.prod=document.getElementById('prod').value;state.name=document.getElementById('rname').value||'Customer';state.role=document.getElementById('role').value;
+    var m=M[state.moment];state.rec=(state.moment==='webinar'?'WEB-':'CS-')+(41000+Math.floor(Math.random()*900));
+    document.getElementById('caseCard').innerHTML='<h3>'+m.rec+' '+state.rec+' <span class="pill">Survey queued</span></h3><p class="mono">Created in Salesforce just now</p>'+
+      '<div class="row"><span>Customer</span><b>'+esc(state.acct)+'</b></div><div class="row"><span>Contact</span><b>'+esc(state.name)+', '+esc(state.role)+'</b></div>'+
+      '<div class="row"><span>Moment</span><b>'+m.label+'</b></div><div class="row"><span>Product</span><b>'+esc(state.prod)+'</b></div><div class="row"><span>Survey sends</span><b>Right away (fast-forwarded for the demo)</b></div>'+
+      '<div class="actions" style="margin-top:14px"><button class="btn btn-pri" type="button" id="toStep2">Next: see the survey</button></div>';
+    tabs[0].classList.add('done');
+    document.getElementById('eHi').textContent='Hi '+state.name.split(' ')[0]+', thanks for working with us.';
+    document.getElementById('eQ').textContent=m.q();
+    document.getElementById('toStep2').addEventListener('click',function(){go(2)});
+    toast(m.rec+' '+state.rec+' created, survey queued');
+  });
+  var scale=document.getElementById('scale');
+  for(var i=0;i<=10;i++){(function(v){var b=document.createElement('button');b.type='button';b.textContent=v;b.className=v<=6?'d':(v<=8?'p':'g');b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(){[].forEach.call(scale.children,function(c){c.classList.remove('sel');c.setAttribute('aria-pressed','false')});b.classList.add('sel');b.setAttribute('aria-pressed','true');state.score=v;
+      document.getElementById('needle').style.transform='rotate('+(-90+v*18)+'deg)';document.getElementById('sendScore').disabled=false;});scale.appendChild(b);})(i);}
+  document.getElementById('needle').style.transform='rotate(-90deg)';
+  function set(id,t){document.getElementById(id).textContent=t;}
+  document.getElementById('sendScore').addEventListener('click',function(){
+    if(!state.rec){state.rec='CS-41287';}
+    var m=M[state.moment],s=state.score,cmt=document.getElementById('cmt').value,low=s<=6,mid=s>=7&&s<=8,web=state.moment==='webinar';
+    var cls=low?'det':(mid?'pas':'pro'),lab=low?'Detractor':(mid?'Passive':'Promoter');
+    set('f0','Score '+s+' ('+lab.toLowerCase()+') saved on '+state.acct+', '+state.prod+', '+m.label.toLowerCase()+'.');
+    if(low){
+      set('loopLead','An unhappy answer doesn\'t sit in a report. It becomes work, with an owner and a deadline, like any corrective action.');
+      set('f1h','Follow-up opened');set('f1','Assigned to the '+m.owner.toLowerCase()+', due in 2 business days.');
+      set('f2h',web?'Education team alerted in Slack':'Account flagged at renewal risk');set('f2',web?'Posted to #webinar-feedback with the comment.':'Renewal in 94 days. The account owner and CSM are alerted in Slack.');
+      set('f3h','AI suggests the reply');set('f3',web?'"Thank them, ask which part missed the mark, offer the recording and slides."':'"Apologize for the delay, confirm the fix before the survey visit, offer a direct line until it\'s done."');
+    }else if(mid){
+      set('loopLead','A passive answer is a chance to learn what would have made it a 9 or 10.');
+      set('f1h','Added to the improvement list');set('f1','Grouped with similar comments for the monthly product and service review.');
+      set('f2h','Theme tagged by AI');set('f2','Tagged so product leadership sees what keeps customers from a 9 or 10.');
+      set('f3h','No follow-up needed');set('f3','Team time goes to the customers who need it most.');
+    }else{
+      set('loopLead',web?'A delighted attendee is a warm lead. Sales hears about it the same day.':'A delighted customer is a reference waiting to be asked.');
+      set('f1h',web?'Demo request created':'Thank-you sent');set('f1',web?'A lead is created for sales with the comment and webinar topic.':'A short thank-you from the account team goes out automatically.');
+      set('f2h',web?'Sales alerted in Slack':'Review invitation');set('f2',web?'Posted to #new-leads so someone follows up within a day.':'Invited to share the experience in a G2 review or a customer story.');
+      set('f3h','Counted on the scorecard');set('f3','Raises the product and segment score in real time.');
+    }
+    document.getElementById('followCase').innerHTML=low?
+      '<h3>Follow-up <span class="pill det">Due in 2 days</span></h3><p class="mono">Opened automatically</p><div class="row"><span>Customer</span><b>'+esc(state.acct)+'</b></div><div class="row"><span>Contact</span><b>'+esc(state.name)+'</b></div><div class="row"><span>Source</span><b>'+state.rec+'</b></div><div class="row"><span>Owner</span><b>'+m.owner+'</b></div><div class="row"><span>Comment</span><b style="text-align:right;max-width:60%">'+esc(cmt||'(none)')+'</b></div><div class="actions" style="margin-top:14px"><button class="btn btn-pri" type="button" id="markDone">Call made, mark resolved</button></div>':
+      '<h3>Response <span class="pill '+cls+'">'+lab+'</span></h3><div class="row"><span>Score</span><b>'+s+'</b></div><div class="row"><span>Customer</span><b>'+esc(state.acct)+'</b></div><div class="row"><span>Product</span><b>'+esc(state.prod)+'</b></div><div class="actions" style="margin-top:14px"><button class="btn btn-pri" type="button" id="markDone">See the scorecard</button></div>';
+    tabs[1].classList.add('done');go(3);
+    var steps=[].slice.call(document.querySelectorAll('.fstep'));steps.forEach(function(x){x.classList.remove('on')});
+    steps.forEach(function(x,i){setTimeout(function(){x.classList.add('on')},250+i*450)});
+    document.getElementById('markDone').addEventListener('click',function(){updateDash(s);tabs[2].classList.add('done');go(4);toast(low?'Loop closed. The customer heard back within 2 days.':'Scorecard updated');});
+  });
+  function rows(list,id){var h='';list.slice().sort(function(a,b){return b[1]-a[1]}).forEach(function(d){var w=Math.max(4,(d[1]+20)/90*100);h+='<div class="bar-row"><span>'+d[0]+'</span><div class="track"><div class="fill" style="width:'+w+'%;background:'+(d[1]<25?'#EB6665':(d[1]<40?'#5A78C8':'#002FA7'))+'"></div></div><b>+'+d[1]+'</b></div>'});document.getElementById(id).innerHTML=h;}
+  function bars(){rows(prods,'bars');rows(segs,'dbars');rows(moms,'cbars');}
+  function updateDash(s){var dl=(s>=9?2:(s<=6?-1:0));var p=prods.filter(function(x){return x[0]===state.prod})[0];if(p){p[1]+=dl;}var mm=moms.filter(function(x){return x[0]===M[state.moment].bar})[0];if(mm){mm[1]+=dl;}bars();
+    set('kResp','2,317');if(s<=6&&state.moment!=='webinar'){set('kRisk','12');}}
+  bars();
+  document.getElementById('restart').addEventListener('click',function(){location.reload()});
+})();
+</script>
+</body>
+</html>
