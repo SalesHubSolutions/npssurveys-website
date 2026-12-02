@@ -202,16 +202,22 @@ def build_hub():
 <section class="sec t"><div class="hw"><h2>Browse by topic</h2><p class="sub">Everything for each part of the platform in one place.</p>
 <div class="grid">{topics}</div></div></section>
 
-<section class="sec"><div class="hw"><h2>Guides and playbooks</h2><p class="sub">Branded PDF guides for admins, CX leaders and your review team. One link each, always the latest version.</p>
+<section class="sec" id="guides"><div class="hw"><h2>Guides and playbooks</h2><p class="sub">Branded PDF guides for admins, CX leaders and your review team. One link each, always the latest version.</p>
 <div class="grid">{guides}</div></div></section>
 
-<section class="sec t"><div class="hw"><h2>Watch and learn</h2><p class="sub">See it working in the real app, in 4K.</p><div class="grid">{vids}</div>
+<section class="sec t" id="videos"><div class="hw"><h2>Watch and learn</h2><p class="sub">See it working in the real app, in 4K.</p><div class="grid">{vids}</div>
 <p style="margin-top:22px;font-size:16px"><a href="https://www.youtube.com/@saleshubllc" target="_blank" rel="noopener">More videos on YouTube →</a></p></div></section>
 
-<section class="sec"><div class="hw"><h2>What’s new</h2><p class="sub">Every release, newest first, kept as a public history.</p>
+<section class="sec" id="learn"><div class="hw"><h2>Learn at your own pace</h2><p class="sub">Role-based learning paths and reference, for admins, CX leads and executives.</p>
+<div class="grid">
+<a class="card" href="/#learn"><span class="tag">Learning paths</span><h3>Pick the path for your role</h3><p>Admin, CX lead, service manager or executive. Tick off units as you go.</p><span class="more">Start learning →</span></a>
+<a class="card" href="/#learn"><span class="tag">Reference</span><h3>Glossary and FAQ</h3><p>NPS, CSAT, CES, closing the loop and every term in the app, in plain English.</p><span class="more">Open the glossary →</span></a>
+<a class="card" href="/#learn"><span class="tag">Tool</span><h3>NPS calculator</h3><p>Work out your score from promoters, passives and detractors.</p><span class="more">Calculate →</span></a>
+</div></div></section>
+<section class="sec t" id="whats-new"><div class="hw"><h2>What’s new</h2><p class="sub">Every release, newest first, kept as a public history.</p>
 <div class="rel"><span class="v">Version 2.6</span><span class="pill">Current</span><p>Guided setup, an upgraded Close the Loop, six ready-made roles, brand tone of voice and one package for every plan.</p><a class="btn b" href="/whats-new/">What’s new</a><a class="btn b" href="/release-notes/">All release notes</a></div></div></section>
 
-<section class="sec t"><div class="hw"><div class="human"><div class="ph" role="img" aria-label="A support specialist with a headset"></div><div class="tx"><p class="kick" style="color:var(--k)">Real people, real answers</p><h2>Still stuck? We’ll fix it with you.</h2><p>Our team answers within one business day, and we’ll get on a call in your own org if that’s faster. Ask Iris in the chat any time, too.</p><a class="btn b" href="mailto:support@saleshub.info">Email support@saleshub.info</a></div></div>{contact_and_cta("hub")}</div></section>
+<section class="sec" id="contact"><div class="hw"><div class="human"><div class="ph" role="img" aria-label="A support specialist with a headset"></div><div class="tx"><p class="kick" style="color:var(--k)">Real people, real answers</p><h2>Still stuck? We’ll fix it with you.</h2><p>Our team answers within one business day, and we’ll get on a call in your own org if that’s faster. Ask Iris in the chat any time, too.</p><a class="btn b" href="mailto:support@saleshub.info">Email support@saleshub.info</a></div></div>{contact_and_cta("hub")}</div></section>
 </main>'''
     out += tail()
     return out
