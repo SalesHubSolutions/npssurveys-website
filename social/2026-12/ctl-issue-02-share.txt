@@ -1,14 +1,14 @@
-Most customer journeys don't break at a stage. They break at the handoff.
+GetFeedback Direct retires on December 31. If your surveys run on it, they go quiet that day.
 
-Sales hands a new customer to onboarding. Onboarding hands them to service. Context drops, and the customer quietly decides whether you're worth the trouble. One annual survey can't tell you which handoff failed. One short question at each stage can.
+Renewal check-ins, post-case CSAT, onboarding pulses: all of them stop collecting answers, and the Salesforce mappings stop with them.
 
 In issue 02 of Close the Loop:
-• The six stages and the one question to ask at each
-• Why every low answer needs an owner before you hit send
-• How to run it on the Case, Opportunity and Account records you already have in Salesforce
+• Why native to Salesforce matters more than which tool you pick
+• A three-week switch plan: take stock, rebuild and test, go live
+• The one rule that keeps your before and after scores comparable
 
-Free for readers: the journey question bank. One page, six questions, with the trigger that sends each one and who acts on a low score.
+Free for readers: the GetFeedback switch checklist. Twelve checks on one page.
 
-Which handoff loses the most context in your business? Tell us in the comments.
+Which survey would your team miss most if it stopped tomorrow? Tell us in the comments.
 
-#CustomerExperience #NPS #Salesforce #SalesforceAdmin #CX
+#Salesforce #SalesforceAdmin #CustomerExperience #NPS #AppExchange
