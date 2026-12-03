@@ -716,6 +716,8 @@ a.card:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 .quote .stars{color:#F5B301}
 .quote blockquote{margin:10px 0 14px;font-size:17px;line-height:1.5;font-weight:600;color:var(--fg)}
 .quote figcaption{font-size:14px;color:var(--fg-mute)}
+.quotes.q4{grid-template-columns:repeat(4,1fr)}@media(max-width:1100px){.quotes.q4{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.quotes.q4{grid-template-columns:1fr}}
+.quote .qt{display:block;margin-top:8px;font-weight:400;font-size:15.5px;color:var(--fg-mute)}
 .lm h3{margin-top:14px}
 .faqlist{margin-top:24px;display:grid;gap:10px;max-width:900px}
 .qa{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
@@ -1627,9 +1629,19 @@ const rcov = r => { const [w,k] = RCOV[r.type]||["Read","g"]; return `<div class
 const resRow = r => `<div class="res">${rcov(r)}<div><h4>${r.t}</h4><p>${r.d}</p></div><a class="btn dark" href="${r.u||"files/"+r.f}"${r.u&&r.u[0]==="/"?"":` target="_blank" rel="noopener"`}>${r.type==="Video"?"Watch":"Open"}</a></div>`;
 
 const V = {};
-// Real AppExchange review quotes go here ONLY after each reviewer's written OK, e.g.
-// {text:"…", name:"Rich G.", role:"Salesforce Admin, Company"}
-const TESTIMONIALS = [];
+// Public, verbatim excerpts of reviews posted on the NPS Survey CX OS AppExchange listing.
+const TESTIMONIALS = [
+ {h:"A great tool with the flexibility we needed", text:"We have sent one annual survey manually and now have 3 separate surveys set to trigger on Salesforce events tied to our client journey.", name:"M. Chris Dorn", role:"Profi2020"},
+ {h:"A tremendous amount of flexibility and customization", text:"The NPS Survey module is robust and offers a tremendous amount of flexibility and customization. It is easy to use.", name:"Ken Gertler", role:"Med Metrix"},
+ {h:"A must-have NPS Survey app for seamless feedback in Salesforce", text:"It’s super easy to set up and works perfectly within Salesforce, letting us send surveys and track responses directly in the platform.", name:"Don Morton", role:""},
+ {h:"This app has transformed how we collect customer feedback", text:"The automation, real-time insights, and Salesforce integration make it seamless. Highly recommended for any org looking to improve CX!", name:"Rich Grandy", role:""}
+];
+const REVIEWS_URL = "https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3A00000FtRTKUA3&tab=r&utm_source=npssurveys.com&utm_medium=website&utm_campaign=cxos_site&utm_content=reviews_section";
+const XREVIEWS = (hd=true) => `<section class="band" id="customer-reviews" aria-labelledby="revH"><div class="wrap">
+ ${hd?`<div class="eyebrow">Customer reviews</div><h2 class="h2" id="revH">Rated 5.0 on Salesforce AppExchange.</h2><p class="sub">In their own words, from reviews posted on our AppExchange listing.</p>`:`<div class="eyebrow" id="revH">In their own words</div>`}
+ <div class="quotes q4">${TESTIMONIALS.map(q=>`<figure class="quote"><div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>${q.h}<span class="qt">“${q.text}”</span></blockquote><figcaption>${q.name}${q.role?", "+q.role:""} · Review on Salesforce AppExchange</figcaption></figure>`).join("")}</div>
+ <div class="nx-tcta" style="margin-top:26px">${trial("reviews","Start your free 15-day trial →")}<a class="nx-tl" href="${REVIEWS_URL}" target="_blank" rel="noopener">Read every review on AppExchange →</a></div>
+</div></section>`;
 
 
 // ===== Product family: edition chooser =====
@@ -2161,7 +2173,8 @@ ${XVS()}
 ${XTRUST()}
 ${XLEADERS("home_leaders")}
 <section class="proof" aria-label="At a glance"><div class="wrap"><div><b>5.0</b> on AppExchange <em class="st5" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</em></div><div><b>131</b> survey templates</div><div><b>67</b> question types</div><div><b>10</b> industry blueprints</div><div><b>3</b> integrations <span class="pints"><span class="pint" title="Slack"><svg viewBox="0 0 54 54" width="16" height="16" aria-hidden="true"><path fill="#36C5F0" d="M19.712.133a5.381 5.381 0 0 0-5.376 5.387 5.381 5.381 0 0 0 5.376 5.386h5.376V5.52A5.381 5.381 0 0 0 19.712.133m0 14.365H5.376A5.381 5.381 0 0 0 0 19.884a5.381 5.381 0 0 0 5.376 5.387h14.336a5.381 5.381 0 0 0 5.376-5.387 5.381 5.381 0 0 0-5.376-5.386"/><path fill="#2EB67D" d="M53.76 19.884a5.381 5.381 0 0 0-5.376-5.386 5.381 5.381 0 0 0-5.376 5.386v5.387h5.376a5.381 5.381 0 0 0 5.376-5.387m-14.336 0V5.52A5.381 5.381 0 0 0 34.048.133a5.381 5.381 0 0 0-5.376 5.387v14.364a5.381 5.381 0 0 0 5.376 5.387 5.381 5.381 0 0 0 5.376-5.387"/><path fill="#ECB22E" d="M34.048 54a5.381 5.381 0 0 0 5.376-5.387 5.381 5.381 0 0 0-5.376-5.386h-5.376v5.386A5.381 5.381 0 0 0 34.048 54m0-14.365h14.336a5.381 5.381 0 0 0 5.376-5.386 5.381 5.381 0 0 0-5.376-5.387H34.048a5.381 5.381 0 0 0-5.376 5.387 5.381 5.381 0 0 0 5.376 5.386"/><path fill="#E01E5A" d="M0 34.249a5.381 5.381 0 0 0 5.376 5.386 5.381 5.381 0 0 0 5.376-5.386v-5.387H5.376A5.381 5.381 0 0 0 0 34.249m14.336 0v14.364A5.381 5.381 0 0 0 19.712 54a5.381 5.381 0 0 0 5.376-5.387V34.249a5.381 5.381 0 0 0-5.376-5.387 5.381 5.381 0 0 0-5.376 5.387"/></svg>Slack</span><span class="pint" title="Teams"><svg viewBox="0 0 32 32" width="17" height="17" aria-hidden="true"><circle cx="24.5" cy="8.5" r="3.5" fill="#5059C9"/><path fill="#5059C9" d="M20 13.5h9a2 2 0 0 1 2 2v6.5a5 5 0 0 1-5 5h-.4A5 5 0 0 1 20 22z"/><circle cx="15.5" cy="6.8" r="4.6" fill="#7B83EB"/><path fill="#7B83EB" d="M9 13.5h13a1.8 1.8 0 0 1 1.8 1.8v7.4A7.8 7.8 0 0 1 16 30.5a7.8 7.8 0 0 1-7.8-7.8v-7.4A1.8 1.8 0 0 1 9 13.5z"/><rect x="1" y="9" width="15" height="15" rx="2" fill="#4B53BC"/><path fill="#fff" d="M4.6 12.6h7.8v1.9h-2.9v7.2H7.5v-7.2H4.6z"/></svg>Teams</span><span class="pint" title="Google reviews"><svg viewBox="0 0 48 48" width="16" height="16" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Google reviews</span></span></div></div></section>
-<section class="band nx-suites"><div class="wrap">
+${XREVIEWS()}
+ <section class="band nx-suites"><div class="wrap">
  <div class="eyebrow">One platform</div><h2 class="h2">Six suites. One platform. One price per org, per year.</h2>
  <p class="sub">Brand Kit, Marketing, Service, Sales, Customer Journey and CX Intelligence, all native to Salesforce and all included. No add-ons, no per-seat surprises.</p>
  <div class="nx-stg"><a class="nx-ste" href="#brand-kit"><span>${ic("brief",20)}</span><b>Brand Kit</b><p>Your logo, colours, fonts and social links on every survey, email, form and thank-you page.</p><ul><li>Brand Kit from your website</li><li>Theme Studio</li><li>Multi-brand</li></ul><i class="nx-stmore">Explore →</i></a><a class="nx-ste" href="#brand-kit"><span>${ic("mail",20)}</span><b>Marketing</b><p>Win advocates and referrals from the customers who already love you.</p><ul><li>97 ready-made emails</li><li>Review and referral asks</li><li>Event feedback</li></ul><i class="nx-stmore">Explore →</i></a><a class="nx-ste" href="#service"><span>${ic("users",20)}</span><b>Service</b><p>Triage, first reply and solve, then close the loop on every unhappy answer.</p><ul><li>Service Desk</li><li>Close the Loop</li><li>Feedback Inbox</li></ul><i class="nx-stmore">Explore →</i></a><a class="nx-ste" href="#revenue"><span>${ic("chart",20)}</span><b>Sales</b><p>Protect revenue at risk and grow the revenue that is happy.</p><ul><li>Revenue CX</li><li>Win and loss surveys</li><li>Deal feedback</li></ul><i class="nx-stmore">Explore →</i></a><a class="nx-ste" href="#journeys"><span>${ic("route",20)}</span><b>Customer Journey</b><p>18 ready-made journeys from first purchase to renewal and advocacy.</p><ul><li>Journeys</li><li>Approvals and hand-offs</li><li>Programs</li></ul><i class="nx-stmore">Explore →</i></a><a class="nx-ste" href="#intelligence"><span>${ic("bolt",20)}</span><b>CX Intelligence</b><p>AI reads every answer and conversation, and shows leaders what to fix first.</p><ul><li>Executive NPS dashboard</li><li>Insights & XM</li><li>9 AI digital workers</li></ul><i class="nx-stmore">Explore →</i></a></div>
@@ -2490,6 +2503,7 @@ V.resources = () => `${hero("", "Resources, videos and <em>downloads</em>", "Gui
 </div></section>${finalCTA("res_final")}`;
 
 V.reviews = () => `${hero("", "Rated <em>5.0</em> on Salesforce AppExchange", "Seven reviews from Salesforce customers, published on the AppExchange listing.", `<div class="ctas"><a class="btn primary" href="${LISTR}&utm_content=reviews" target="_blank" rel="noopener">Read the reviews on AppExchange</a>${demoBtn()}</div>`)}
+${XREVIEWS(false)}
 <section class="band"><div class="wrap">
  <div class="rating"><span class="big">5.0</span><div><div class="stars">${star(26).repeat(5)}</div><p class="sub" style="margin-top:6px">Average rating on Salesforce AppExchange</p></div></div>
  <div class="grid2" style="margin-top:36px">
