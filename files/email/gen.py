@@ -115,7 +115,7 @@ build(k, c, C, "Build a survey, send it, read the results and act, in one short 
 k = "ncx04"
 build(k, c, C, "Where does the feedback data go? Nowhere. It stays in Salesforce.", "SECURITY &amp; TRUST", "Your feedback data", "never leaves Salesforce.", "Hi {!Lead.FirstName},",
   txt(["A quick note on what IT and security teams usually ask first: where does the data go? With NPS Survey CX OS, it doesn't go anywhere. Unlike bolt-on survey tools that sync data in and out of Salesforce, it is built natively on the platform."])
-  + W(checks(["<b>Passed the Salesforce security review</b> for AppExchange", "<b>Rated 5.0</b> on AppExchange", "Uses your <b>existing security, sharing rules and reporting</b>, with no connectors to maintain", "Covered by the controls Salesforce is audited for: <b>SOC 2, ISO 27001</b> and more"]), "4px 32px 8px 32px")
+  + W(checks(["<b>Passed the Salesforce security review</b> for AppExchange", "<b>5-star reviews</b> on AgentExchange", "Uses your <b>existing security, sharing rules and reporting</b>, with no connectors to maintain", "Covered by the controls Salesforce is audited for: <b>SOC 2, ISO 27001</b> and more"]), "4px 32px 8px 32px")
   + W(img(f"{E}/account-cx.jpg", u(SITE + "/", c, k, "shot"), "Account CX inside Salesforce", "Scores, AI summary and next steps on the Account record, inside your org."), "6px 32px 0 32px")
   + cta("View the AppExchange listing", u(APPX, c, k, "cta"), ("Or book a 30-minute demo", u(CAL, c, k, "demo"))))
 

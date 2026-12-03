@@ -7,7 +7,7 @@ def ic(name, w, h, alt):
     return f'<img src="{SITE}/brand/proof/icon-{name}.png" width="{w}" height="{h}" alt="{alt}" style="display:inline-block;border:0;vertical-align:middle;">'
 def trust_row(gov=False):
     c1 = (ic("salesforce", 40, 28, "Salesforce"), "Salesforce AppExchange", '<span style="color:#002FA7;letter-spacing:1px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Rated 5.0')
-    c2 = (ic("check", 28, 28, ""), "Security reviewed", "100% native to Salesforce,<br>data stays in your org")
+    c2 = (ic("check", 28, 28, ""), "Security reviewed", "Built on the Salesforce Platform,<br>data stays in your org")
     if gov:
         c3 = (ic("contract", 28, 28, ""), "Buy through Carahsoft", "CoreTrust contract<br>24COR-018GR")
     else:

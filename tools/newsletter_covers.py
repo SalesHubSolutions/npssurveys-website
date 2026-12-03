@@ -39,7 +39,7 @@ def endcard(issue):
 <div class="glow" style="width:900px;height:900px;right:-150px;top:-200px;background:#4A78FF;opacity:.55"></div>
 <div class="hero" style="width:1100px;height:1100px;left:-420px;bottom:-560px">{MARKW}</div>
 <div class="t" style="top:200px;width:1050px"><div class="k">Close the Loop, {issue}</div><h1 style="font-size:84px">Close the loop on every customer, inside Salesforce.</h1>
-<p class="s">Rated 5.0 on Salesforce AppExchange. Security reviewed, 100% native, and it works with Slack, Teams and Google reviews.</p>
+<p class="s">5-star customer reviews on AgentExchange. Security reviewed, 100% native, and it works with Slack, Teams and Google reviews.</p>
 <div style="margin-top:46px"><span style="{btn};background:#FFD60A;color:#0F1A3D">Start your 15-day free trial</span><span style="{btn};background:#fff;color:#002FA7">npssurveys.com</span></div></div>
 <div style="position:absolute;right:150px;top:270px;width:440px;background:#fff;border-radius:30px;padding:34px 34px 24px;text-align:center;color:#0F1A3D;box-shadow:0 40px 90px rgba(0,10,60,.5)">{brandprint.qr(LIST, 372)}
 <div style="font-size:28px;font-weight:600;margin-top:14px">Scan to try it free</div><div style="font-size:22px;color:#5A6787;margin-top:4px">Salesforce AppExchange</div></div>

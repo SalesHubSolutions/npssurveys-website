@@ -40,7 +40,7 @@ td.n{{font-family:"IBM Plex Serif";font-weight:600;font-size:18pt;color:#9DB4F5;
 <div class="rules"><div class="r"><b>One question, then stop</b>Ask the core question and one open follow-up. Short surveys get answered.</div>
 <div class="r"><b>Answer on the record</b>Save every answer to the Account, Case or Opportunity that triggered it.</div>
 <div class="r"><b>Owner in 48 hours</b>A low answer opens a follow-up task with a named owner and a due date.</div></div>
-<div class="cta"><p><b>Run these six questions inside Salesforce</b>Ready-made templates, automatic sends and follow-up tasks, 100% native. Rated 5.0 on AppExchange.<br><a class="btn" href="{LIST}">Start your 15-day free trial</a></p>{brandprint.qr_card(LIST, 70)}</div>
+<div class="cta"><p><b>Run these six questions inside Salesforce</b>Ready-made templates, automatic sends and follow-up tasks, 100% native. 5-star customer reviews on AgentExchange.<br><a class="btn" href="{LIST}">Start your 15-day free trial</a></p>{brandprint.qr_card(LIST, 70)}</div>
 <div class="ft">{brandprint.signoff(SITE, LIST)}</div></div></body></html>"""
 if __name__ == "__main__":
     from playwright.sync_api import sync_playwright

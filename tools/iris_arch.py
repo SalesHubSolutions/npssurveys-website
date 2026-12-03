@@ -94,7 +94,7 @@ TEAM = 'Leads 8 digital workers: <b>Aria · Nova · Echo · Scout · Sage · Atl
 def foot(qr_px):
     return (f'<div class="lg">{LOGO_W}</div>'
             f'<div style="flex:1"></div>'
-            f'<div style="text-align:right;margin-right:28px"><div class="site">npssurveys.com</div><div class="tr">Rated 5.0 on Salesforce AppExchange</div></div>'
+            f'<div style="text-align:right;margin-right:28px"><div class="site">npssurveys.com</div><div class="tr">5-star customer reviews on AgentExchange</div></div>'
             f'<div class="btn" style="margin-right:28px">Start your free 15-day trial</div>'
             f'<div class="qrc">{brandprint.qr(LISTING, qr_px)}<div class="l">Scan for AppExchange</div></div>')
 
@@ -132,7 +132,7 @@ def tall():
  </div>
 </div>
 <div class="foot" style="left:44px;right:44px;bottom:28px;height:180px;flex-wrap:wrap">
- <div style="display:flex;flex-direction:column;gap:14px"><div class="lg">{LOGO_W}</div><div><div class="site" style="font-size:30px">npssurveys.com</div><div class="tr" style="font-size:16px">Rated 5.0 on Salesforce AppExchange</div></div></div>
+ <div style="display:flex;flex-direction:column;gap:14px"><div class="lg">{LOGO_W}</div><div><div class="site" style="font-size:30px">npssurveys.com</div><div class="tr" style="font-size:16px">5-star customer reviews on AgentExchange</div></div></div>
  <div style="flex:1"></div><div class="btn" style="margin-right:22px;font-size:20px;padding:16px 26px">Start your free 15-day trial</div>
  <div class="qrc">{brandprint.qr(LISTING, 124)}<div class="l">Scan for AppExchange</div></div></div>
 <style>.gap{{display:flex;flex-direction:column;gap:12px}}</style>"""
