@@ -1410,6 +1410,29 @@ footer h4{font-size:13px;font-weight:600;letter-spacing:.08em}
 footer .legal{font-size:13px}
 
 /* ===== Home: one AI human experience platform ===== */
+/* ===== Hero v2: product-first, the Loop as the story ===== */
+.xh2{position:relative;overflow:hidden;color:#fff;padding:72px 0 84px;background:radial-gradient(90% 80% at 85% 20%,#0F2E9E 0%,rgba(15,46,158,0) 60%),radial-gradient(70% 70% at 0% 100%,#06155A 0%,rgba(6,21,90,0) 70%),#040B26}
+.xh2::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(143,176,255,.10) 1px,transparent 1.2px);background-size:24px 24px;-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 85%);mask-image:linear-gradient(180deg,#000 0%,transparent 85%)}
+.xh2-g{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.08fr;gap:48px;align-items:center}
+.xh2-copy h1{font-size:60px;line-height:1.04;letter-spacing:-.015em;color:#fff;margin:0;text-wrap:balance}
+.xh2-copy h1 span{color:#B9CCFF}
+.xh2-copy p{font-size:19px;line-height:1.55;color:rgba(255,255,255,.84);margin:20px 0 28px;max-width:540px}
+.xh2 .xh-actions.xh2-act{justify-content:flex-start}
+.btn.xh2-cta{background:#FFD60A;color:#0F1A3D;font-weight:700}.btn.xh2-cta:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(255,214,10,.3)}
+.xh2 .xh-trust.xh2-trust{margin-left:0;margin-right:0;justify-content:flex-start;width:auto;max-width:100%}.xh2 .xh-trust.xh2-trust>:first-child{padding-left:0}
+.xh2-q{margin:26px 0 0;padding:14px 16px;border:1px solid rgba(143,176,255,.25);border-radius:14px;background:rgba(255,255,255,.04);max-width:470px}
+.xh2-q span{color:#FFFFFF;letter-spacing:2px;font-size:13px}
+.xh2-q blockquote{margin:6px 0 4px;font:500 17px/1.4 "IBM Plex Serif",Georgia,serif;color:#fff}
+.xh2-q figcaption{font-size:13px;color:rgba(255,255,255,.7)}.xh2-q a{color:#B9CCFF}
+.xh2-stage{position:relative;width:100%;max-width:640px;margin-left:auto}
+.xh2-svg{display:block;width:100%;height:auto;overflow:visible}
+.xh2-t{font:700 17px "IBM Plex Sans",Arial,sans-serif;letter-spacing:.04em;fill:#fff}
+.xh2-tc{fill:#FFD60A;font-size:14px;letter-spacing:.12em}
+.xh2-core{position:absolute;translate:-50% -50%;display:grid;justify-items:center;text-align:center;gap:2px}
+.xh2-core b{font:600 16px/1 "IBM Plex Serif",serif;color:#fff;margin-top:-4px}.xh2-core small{font:500 11px/1.2 "IBM Plex Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8FB0FF}
+@media (prefers-reduced-motion:no-preference){.xh2-n{animation:xh2in .5s both}.xh2-n:nth-of-type(2){animation-delay:.15s}.xh2-n:nth-of-type(3){animation-delay:.3s}.xh2-n:nth-of-type(4){animation-delay:.45s}.xh2-n:nth-of-type(5){animation-delay:.6s}.xh2-n:nth-of-type(6){animation-delay:.75s}@keyframes xh2in{from{opacity:0}to{opacity:1}}}
+@media (max-width:1020px){.xh2-g{grid-template-columns:1fr;gap:36px}.xh2-copy{text-align:left}.xh2-copy h1{font-size:46px}.xh2-stage{max-width:620px;width:100%;margin:0 auto}}
+@media (max-width:600px){.xh2{padding:48px 0 64px}.xh2-copy h1{font-size:38px}.xh2-copy p{font-size:17px}.xh2-trust{display:flex;flex-wrap:wrap;width:auto;gap:8px 0}.xh2-core [data-dial],.xh2-core .npsd svg{width:96px!important;height:auto}}
 .xh{--xn:#040B26;--xd:#071338;--xk:#002FA7;--xs:#3D6BF0;--xm:#8FB0FF;--xi:#0F1A3D}
 .xh-hero{position:relative;overflow:hidden;color:#fff;padding:96px 0 40px;
   background:radial-gradient(60% 55% at 50% 70%,rgba(61,107,240,.55) 0%,rgba(0,47,167,.35) 38%,rgba(7,19,56,0) 70%),radial-gradient(40% 40% at 85% 15%,rgba(143,176,255,.18),transparent 70%),radial-gradient(45% 45% at 10% 90%,rgba(61,107,240,.22),transparent 70%),linear-gradient(180deg,#040B26 0%,#071338 55%,#0A1F66 100%)}
@@ -2129,27 +2152,20 @@ const XLEADERS = (k="leaders") => `<section class="xh xh-band xh-dark"><div clas
  <div class="xh-actions xh-left">${trial(k,"Start your 15-day free trial")}<a class="btn xh-ghost" href="#industries">Find your industry</a></div>
 </div></section>`;
 V.home = () => `<div class="xh">
-<section class="xh-hero" aria-labelledby="xh-title">
- <div class="xh-core">
-  <div class="xh-kicker"><i></i>One AI human experience platform</div>
-  <h1 id="xh-title">Every human experience, connected in one place</h1>
-  <p>Customer, employee and brand experience, plus market research, layer by layer inside Salesforce. Move from insight to action on every answer.</p>
-  <div class="xh-actions">${trial("hero","Start your 15-day free trial")}<a class="btn xh-ghost" href="${DEMO}" target="_blank" rel="noopener">Book a demo</a></div>
-  <div class="xh-trust"><a href="${LIST}&utm_content=hero_trust" target="_blank" rel="noopener">&#9733; 5.0 on AppExchange</a><span>Security reviewed by Salesforce</span><span>100% native</span><span>Google reviews built in</span></div>
+<section class="xh2" aria-labelledby="xh-title"><div class="wrap xh2-g">
+ <div class="xh2-copy">
+  <div class="xh-kicker"><i></i>Customer experience, native to Salesforce</div>
+  <h1 id="xh-title">Hear every customer. <span>Close every loop.</span></h1>
+  <p>NPS, CSAT and CES surveys that run inside Salesforce. AI reads every answer, every low score opens a follow-up with an owner, and leaders see the result live.</p>
+  <div class="xh-actions xh2-act">${trial("hero","Start your 15-day free trial","xh2-cta")}<a class="btn xh-ghost" href="${DEMO}" target="_blank" rel="noopener">Book a demo</a></div>
+  <div class="xh-trust xh2-trust"><a href="${LIST}&utm_content=hero_trust" target="_blank" rel="noopener">&#9733; 5.0 on AppExchange</a><span>Security reviewed by Salesforce</span><span>100% native</span></div>
+  <figure class="xh2-q"><span aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>“A great tool with the flexibility we needed.”</blockquote><figcaption>M. Chris Dorn, Profi2020 · <a href="#reviews">AppExchange review</a></figcaption></figure>
  </div>
- <div class="xh-stage" role="img" aria-label="NPS Survey CX OS at the centre, connected to customer, employee and brand experience, plus market research, which drive loyalty, trust, lower risk, sales, lower costs and awareness for insights, marketing, digital, experience, people and operations leaders.">
-  <div class="xh-ring xh-r1"></div><div class="xh-ring xh-r2"></div><div class="xh-ring xh-r3"></div>
-  <div class="xh-hub"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M31.07 77.03 A33 33 0 1 1 68.93 77.03" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/><circle cx="50" cy="83" r="6.5" fill="#fff"/></svg><b>CX OS</b><small>AI core</small></div>
-  <div class="xh-orbit xh-spin"><span class="xh-pill xh-xp" style="left:0px;top:-170px">Customer experience</span><span class="xh-pill xh-xp" style="left:170px;top:0px">Employee experience</span><span class="xh-pill xh-xp" style="left:0px;top:170px">Brand experience</span><span class="xh-pill xh-xp" style="left:-170px;top:0px">Market research</span></div>
-  <div class="xh-orbit xh-spin xh-mid"><span class="xh-pill xh-out" style="left:341px;top:79px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.4-9.3-9A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg>Building loyalty</span><span class="xh-pill xh-out" style="left:102px;top:335px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Decreasing risk</span><span class="xh-pill xh-out" style="left:-239px;top:256px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l6-6 4 4 6-7M14 8h6v6"/></svg>Driving sales</span><span class="xh-pill xh-out" style="left:-341px;top:-79px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7l6 6 4-4 6 7M14 16h6v-6"/></svg>Reducing costs</span><span class="xh-pill xh-out" style="left:-102px;top:-335px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l14-6v14L3 13zM17 9h3v6h-3M7 13l1 6h3l-1-5"/></svg>Raising awareness</span><span class="xh-pill xh-out" style="left:239px;top:-256px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 11l3 3 7-7M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0"/></svg>Deepening trust</span></div>
-  <div class="xh-orbit xh-spin xh-out3"><figure class="xh-card xh-oc" style="left:379px;top:341px"><img class="xh-ph" alt="" loading="lazy" src="/assets/hero/leader-exp.webp"><figcaption class="xh-tag">Experience leaders</figcaption></figure><figure class="xh-card xh-oc" style="left:-106px;top:499px"><img class="xh-ph" alt="" loading="lazy" src="/assets/hero/leader-dig.webp"><figcaption class="xh-tag">Digital leaders</figcaption></figure><figure class="xh-card xh-oc" style="left:-485px;top:158px"><img class="xh-ph" alt="" loading="lazy" src="/assets/hero/leader-ppl.webp"><figcaption class="xh-tag">People leaders</figcaption></figure><figure class="xh-card xh-oc" style="left:-379px;top:-341px"><img class="xh-ph" alt="" loading="lazy" src="/assets/hero/leader-ops.webp"><figcaption class="xh-tag">Operations leaders</figcaption></figure><figure class="xh-card xh-oc" style="left:106px;top:-499px"><img class="xh-ph" alt="" loading="lazy" src="/assets/hero/leader-mkt.webp"><figcaption class="xh-tag">Marketing leaders</figcaption></figure><figure class="xh-card xh-oc" style="left:485px;top:-158px"><img class="xh-ph" alt="" loading="lazy" src="/assets/hero/leader-ins.webp"><figcaption class="xh-tag">Insights leaders</figcaption></figure></div>
- </div>
- <div class="xh-mobile">
-  <div class="xh-mhub"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M31.07 77.03 A33 33 0 1 1 68.93 77.03" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/><circle cx="50" cy="83" r="6.5" fill="#fff"/></svg><b>CX OS</b></div>
-  <span class="xh-pill xh-xp">Customer experience</span><span class="xh-pill xh-xp">Employee experience</span><span class="xh-pill xh-xp">Brand experience</span><span class="xh-pill xh-xp">Market research</span>
-  <span class="xh-pill xh-out">Building loyalty</span><span class="xh-pill xh-out">Decreasing risk</span><span class="xh-pill xh-out">Driving sales</span><span class="xh-pill xh-out">Reducing costs</span>
- </div>
-</section>
+ <div class="xh2-stage" role="img" aria-label="The NPS Survey loop: ask at the right moment, AI reads every answer, every low score gets an owner, win the customer back, promoters leave reviews, leaders see it live. Loop closed.">
+  <svg class="xh2-svg" viewBox="0 0 640 520" aria-hidden="true"><circle cx="200" cy="272" r="131" fill="rgba(0,47,167,.35)" stroke="rgba(143,176,255,.25)"/><path d="M105.4 407.2 A165 165 0 1 1 294.6 407.2" fill="none" stroke="#8FB0FF" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/><circle cx="200" cy="437" r="11" fill="#FFD60A"/><text x="200" y="475" text-anchor="middle" class="xh2-t xh2-tc">LOOP CLOSED</text><g class="xh2-n"><circle cx="171.3" cy="109.5" r="15" fill="#040B26" stroke="#8FB0FF" stroke-width="2.5"/><path d="M165.3 109.5 l4 4 l8 -8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="161.3" y="63.5" class="xh2-t"><tspan x="161.3" dy="0">ASK AT THE</tspan><tspan x="161.3" dy="22">RIGHT MOMENT</tspan></text><g class="xh2-n"><circle cx="261.8" cy="119.0" r="15" fill="#040B26" stroke="#8FB0FF" stroke-width="2.5"/><path d="M255.8 119.0 l4 4 l8 -8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="287.8" y="116.0" class="xh2-t"><tspan x="287.8" dy="0">AI READS</tspan><tspan x="287.8" dy="22">EVERY ANSWER</tspan></text><g class="xh2-n"><circle cx="333.5" cy="175.0" r="15" fill="#040B26" stroke="#8FB0FF" stroke-width="2.5"/><path d="M327.5 175.0 l4 4 l8 -8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="359.5" y="172.0" class="xh2-t"><tspan x="359.5" dy="0">EVERY LOW SCORE</tspan><tspan x="359.5" dy="22">GETS AN OWNER</tspan></text><g class="xh2-n"><circle cx="364.6" cy="260.5" r="15" fill="#040B26" stroke="#8FB0FF" stroke-width="2.5"/><path d="M358.6 260.5 l4 4 l8 -8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="390.6" y="257.5" class="xh2-t"><tspan x="390.6" dy="0">WIN THE</tspan><tspan x="390.6" dy="22">CUSTOMER BACK</tspan></text><g class="xh2-n"><circle cx="345.7" cy="349.5" r="15" fill="#040B26" stroke="#8FB0FF" stroke-width="2.5"/><path d="M339.7 349.5 l4 4 l8 -8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="371.7" y="346.5" class="xh2-t"><tspan x="371.7" dy="0">PROMOTERS</tspan><tspan x="371.7" dy="22">LEAVE REVIEWS</tspan></text><g class="xh2-n"><circle cx="294.6" cy="407.2" r="15" fill="#040B26" stroke="#8FB0FF" stroke-width="2.5"/><path d="M288.6 407.2 l4 4 l8 -8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="320.6" y="404.2" class="xh2-t"><tspan x="320.6" dy="0">LEADERS SEE</tspan><tspan x="320.6" dy="22">IT LIVE</tspan></text></svg>
+  <div class="xh2-core" style="left:31.25%;top:52.31%"><div data-dial="nps:42" data-size="150" data-dark></div><b>CX OS</b><small>Inside Salesforce</small></div>
+ </div></div>
+</div></section>
 <section class="xh-band"><div class="wrap">
  <div class="xh-eyebrow">How it works</div>
  <h2 class="xh-h2">Quickly move from insight to action, layer by layer</h2>
