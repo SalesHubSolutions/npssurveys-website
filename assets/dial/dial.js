@@ -10,7 +10,7 @@
     rate:{min:0,max:100,bands:[[0,20,"bad"],[20,30,"track"],[30,100,"good"]],fmt:function(v){return Math.round(v)+"%"},ends:["0","100"],mid:"50",cap:"Response rate"},
     health:{min:0,max:100,bands:[[0,40,"bad"],[40,70,"track"],[70,100,"good"]],fmt:function(v){return Math.round(v)+""},ends:["0","100"],mid:"50",cap:"Experience health"},
     score:{min:0,max:10,bands:[[0,7,"bad"],[7,9,"track"],[9,10,"good"]],fmt:function(v){return Math.round(v)+""},ends:["0","10"],mid:"5",cap:"Latest NPS answer"},
-    ces:{min:1,max:7,bands:[[1,4,"bad"],[4,5,"track"],[5,7,"good"]],fmt:function(v){return v.toFixed(1)},ends:["1","7"],mid:"4",cap:"CES, out of 7"}
+    ces:{min:1,max:7,bands:[[1,4,"bad"],[4,5,"track"],[5,7,"good"]],fmt:function(v){return v.toFixed(1)},ends:["1","7"],mid:"4",cap:"CES, out of 7"},rating5:{min:1,max:5,bands:[[1,3,"bad"],[3,4,"track"],[4,5,"good"]],fmt:function(v){return v.toFixed(2)},ends:["1","5"],mid:"3",cap:"Average rating, out of 5"}
   };
   var A0=225,SW=270; /* start angle (deg, clockwise from 3 o'clock is 0, we use math angles) */
   function ang(k,v){return A0-SW*(v-k.min)/(k.max-k.min)}
