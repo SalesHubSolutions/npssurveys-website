@@ -4,9 +4,10 @@ PRODID:-//SalesHub//NPS Survey CX OS//EN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:live-demo-20261203@npssurveys.com
-DTSTAMP:20261123T160000Z
-DTSTART:20261203T170000Z
-DTEND:20261203T173000Z
+SEQUENCE:1
+DTSTAMP:20261203T163000Z
+DTSTART:20261217T170000Z
+DTEND:20261217T173000Z
 SUMMARY:Live demo: NPS Survey CX OS inside Salesforce
 DESCRIPTION:Watch one unhappy customer get won back\, live inside Salesforce. Join at https://www.npssurveys.com/webinar/
 LOCATION:https://www.npssurveys.com/webinar/

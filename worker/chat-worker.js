@@ -30,7 +30,7 @@ INSTALL: turn on Feed Tracking for Case in Setup first (otherwise the install fa
 BUYING: pay by card (Stripe), license switched from trial to paid within one business day; invoice and order form, nonprofit or multi-year pricing by emailing support@saleshub.info. Government buyers can purchase through Carahsoft.
 SWITCHING: built-in import wizard brings past responses; team helps move them. GetFeedback retires December 31, 2026.
 NOT ON SALESFORCE: CX360 Standalone works with any CRM or none: https://app.npssurveys.com/
-CONTACT: support@saleshub.info (reply within one business day), phone 1 (833) 733-2468 (US business hours). Demo booking: https://calendly.com/npssurvey/demo (30 minutes). Recorded 3.5-minute demo: https://www.npssurveys.com/demo/ . Free live session Thursday, December 3, 2026, 12:00 PM ET: https://www.npssurveys.com/webinar/ . AppExchange listing: https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3A00000FtRTKUA3 . ROI calculator: https://www.npssurveys.com/roi/ . Government: https://www.npssurveys.com/public-sector/ .
+CONTACT: support@saleshub.info (reply within one business day), phone 1 (833) 733-2468 (US business hours). Demo booking: https://calendly.com/npssurvey/demo (30 minutes). Recorded 3.5-minute demo: https://www.npssurveys.com/demo/ . Free live session Thursday, December 17, 2026, 12:00 PM ET: https://www.npssurveys.com/webinar/ . AppExchange listing: https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3A00000FtRTKUA3 . ROI calculator: https://www.npssurveys.com/roi/ . Government: https://www.npssurveys.com/public-sector/ .
 COMPANY: SalesHub, LLC, 1853 Piedmont Rd NE, Suite 301, Marietta, GA 30066.
 `;
 

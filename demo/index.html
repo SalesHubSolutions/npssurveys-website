@@ -139,7 +139,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   </form><iframe name="w2l" title="" hidden></iframe>
   <div class="done" role="status">
    <div class="ok">✓</div><h2>Enjoy the demo.</h2><p class="sub">It's playing below. When you're ready to see it with your own customers:</p>
-   <div class="row"><a class="btn yel" id="cal" href="https://calendly.com/npssurvey/demo" target="_blank" rel="noopener">Book a 30-minute demo →</a><a class="btn line" href="/webinar/">Join the live demo on Dec 3</a></div>
+   <div class="row"><a class="btn yel" id="cal" href="https://www.npssurveys.com/#demo">Book a 30-minute demo →</a><a class="btn line" href="/webinar/">Join the live demo on Dec 17</a></div>
   </div>
  </div></div>
 </div></section>
@@ -194,14 +194,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   if(!ok){e.preventDefault();var b=f.querySelector(".bad input");b&&b.focus();return}
   f.querySelector('[name="description"]').value=["Interest: Watched on-demand demo video (live walkthrough)","Next step: send demo invite","Form: "+location.pathname,"UTM: "+utm,"Referrer: "+(document.referrer||"direct"),"Submitted: "+new Date().toISOString()].join("\n");
   var g=function(n){return (f.querySelector('[name="'+n+'"]').value||"").trim()};
-  document.getElementById("cal").href="https://calendly.com/npssurvey/demo?"+new URLSearchParams({name:g("first_name")+" "+g("last_name"),email:g("email"),utm_source:q.get("utm_source")||"npssurveys.com",utm_medium:"demo",utm_campaign:"live_demo_dec3"}).toString();
+  document.getElementById("cal").href="https://www.npssurveys.com/?"+new URLSearchParams({utm_source:q.get("utm_source")||"npssurveys.com",utm_medium:"demo",utm_campaign:"live_demo_dec17"}).toString()+"#demo";
   try{gtag("event","generate_lead",{form:"demo",interest:"demo"});gtag("event","ads_conversion_Contact_Us_1")}catch(_){}
   setTimeout(function(){box.classList.add("sent");unlock();v.scrollIntoView({behavior:"smooth",block:"center"});v.play().catch(function(){});},400);
  });
  f.querySelectorAll("[required]").forEach(function(i){i.addEventListener("input",function(){i.closest(".lf").classList.remove("bad")})});
  document.querySelectorAll(".chap a").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();if(lock.style.display!=="none"){document.getElementById("get").scrollIntoView({behavior:"smooth"});return}v.currentTime=+a.dataset.t;v.play();v.scrollIntoView({behavior:"smooth",block:"center"})})});
  v.addEventListener("play",function(){try{gtag("event","video_start",{video_title:"live_walkthrough",page:"demo"})}catch(_){}},{once:true});
- document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;try{if(/calendly/.test(a.href))gtag("event","cta_click",{cta_type:"demo",page:"demo"})}catch(_){}},true);
+ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;try{if(/#demo$/.test(a.href))gtag("event","cta_click",{cta_type:"demo",page:"demo"})}catch(_){}},true);
 })();
 </script>
 <script src="/assets/chat/chat.js" defer></script>

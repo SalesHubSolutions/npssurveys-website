@@ -81,7 +81,7 @@
       a: "You can reach the SalesHub team by email at " + link("mailto:support@saleshub.info", "support@saleshub.info") + " (answered within one business day) or by phone at " + link("tel:+18337332468", "1 (833) 733-2468") + " in US business hours. Or leave your details here and we'll reply.",
       chips: ["Talk to a person", "Book a demo"] },
     { id: "demo", k: "demo demonstration see it show me watch video walkthrough meeting webinar recording",
-      a: "Two ways to see it: watch the 3½-minute recorded demo (" + site("/demo/", "watch now") + "), or book a 30-minute live demo with our team, shown on your own use case. There is also a free live session on Thursday, December 3, 2026 at 12:00 PM ET: " + site("/webinar/", "save a seat") + ".",
+      a: "Two ways to see it: watch the 3½-minute recorded demo (" + site("/demo/", "watch now") + "), or book a 30-minute live demo with our team, shown on your own use case. There is also a free live session on Thursday, December 17, 2026 at 12:00 PM ET: " + site("/webinar/", "save a seat") + ".",
       chips: ["Book a demo", "Watch the demo"] },
     { id: "reviews", k: "reviews rating rated customers who uses references case study trust",
       a: "NPS Survey CX OS is rated 5.0 on Salesforce AppExchange, and it is made by SalesHub, LLC in Marietta, Georgia. You can read the reviews on our " + link(LIST, "AppExchange listing") + ".",
