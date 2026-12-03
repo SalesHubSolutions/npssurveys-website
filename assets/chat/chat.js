@@ -84,7 +84,7 @@
       a: "Two ways to see it: watch the 3½-minute recorded demo (" + site("/demo/", "watch now") + "), or book a 30-minute live demo with our team, shown on your own use case. There is also a free live session on Thursday, December 17, 2026 at 12:00 PM ET: " + site("/webinar/", "save a seat") + ".",
       chips: ["Book a demo", "Watch the demo"] },
     { id: "reviews", k: "reviews rating rated customers who uses references case study trust",
-      a: "NPS Survey CX OS has 5-star customer reviews on AgentExchange (formerly AppExchange), and it is made by SalesHub, LLC in Marietta, Georgia. You can read the reviews on our " + link(LIST, "AppExchange listing") + ".",
+      a: "NPS Survey CX OS is rated 5 stars on Salesforce AppExchange, and it is made by SalesHub, LLC in Marietta, Georgia. You can read the reviews on our " + link(LIST, "AppExchange listing") + ".",
       chips: ["Start free trial", "Book a demo"] },
     { id: "roi", k: "roi return value business case cfo justify savings churn revenue worth",
       a: "Build your business case in about a minute with the " + site("/roi/", "ROI calculator") + ", or grab the free CFO business case PDF from our resources.",
