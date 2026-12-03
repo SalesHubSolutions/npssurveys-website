@@ -19,7 +19,8 @@ NEW = [
 ]
 FIXED = ["The survey name shows on every follow-up, including older ones", "Survey types read as people say them (NPS, not nps)",
          "“Times the team’s usual time” only shows once there is enough history", "Card colours follow the score, not their position",
-         "Closing from the response screen records the outcome and time to close", "Sample data loads every part, including NPS answers"]
+         "Closing from the response screen records the outcome and time to close", "Sample data loads every part, including NPS answers",
+         "New report type: Close the Loop with Responses"]
 
 def page():
     new = "".join(f'<div class="bx"><b>{t}</b><p>{d}</p></div>' for t, d in NEW)
