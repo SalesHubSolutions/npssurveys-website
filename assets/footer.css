@@ -14,3 +14,4 @@ footer.sf .fsoci{display:flex;gap:10px}footer.sf .fsoci a{display:grid;place-ite
 footer.sf .flegal{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:#8E9CC9;line-height:1.5}
 footer.sf .flegal a{color:#C9D6FF}footer.sf .flegal span{flex-basis:100%;margin-top:4px}
 @media (max-width:860px){footer.sf .fcols{grid-template-columns:1fr 1fr}}
+@media (min-width:861px){.ftop{display:grid!important;grid-template-columns:repeat(4,1fr);gap:16px 32px!important;align-items:center!important}.ftop .ftag{grid-column:2/4}.ftop .fbadges{grid-column:4;justify-self:start;margin-top:0!important}}
