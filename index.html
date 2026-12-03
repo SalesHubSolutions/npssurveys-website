@@ -111,7 +111,8 @@
 .tchip{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 18px;color:#0F1A3D;font-weight:600;font-size:.9rem;text-decoration:none}
 .tchip img{display:block;height:34px;width:auto}
 .xbd-off{background:none!important;border:0!important;padding:0!important;justify-content:center}.xbd-off img{height:58px;width:auto;display:block}
-.tchip img.pb{height:48px;width:auto}
+.tchip img.pb{height:44px;width:auto}
+@media (min-width:1024px){.tbar{flex-wrap:nowrap!important}.tbar .tchip{flex:1 1 0;min-width:0}}
 .fbadges{display:flex;gap:16px;align-items:center;margin-top:18px}
 @media (min-width:861px){.ftop{display:grid!important;grid-template-columns:repeat(4,1fr);gap:16px 32px!important;align-items:center!important}.ftop .ftag{grid-column:2/4}.ftop .fbadges{grid-column:4;justify-self:start;margin-top:0!important}}.fbadges img{height:56px;width:auto;display:block}
 .rv-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}.rv-badge img{height:72px;width:auto;display:block}
@@ -3011,9 +3012,9 @@ return `${hero("", "GetFeedback Direct retires on <em>December 31, 2026.</em> Ke
 
 // ---------- Trust bar ----------
 const trustBar = () => `<div class="tbar" aria-label="Platform and purchasing partners">
- <a class="tchip" href="${LIST}&utm_content=trustbar" target="_blank" rel="noopener"><img class="pb" src="/brand/partners/badges/agentexchange-h-480.png" alt="Available on AgentExchange" width="111" height="48"><span>Built on the <b>Salesforce Platform</b> · 100% native</span></a>
+ <a class="tchip" href="${LIST}&utm_content=trustbar" target="_blank" rel="noopener"><img class="pb" src="/brand/partners/badges/agentexchange-h-480.png" alt="Available on AgentExchange" width="111" height="48"><span>Salesforce Platform<br><b>100% native</b></span></a>
  <a class="tchip" href="https://www.carahsoft.com/saleshub/solutions" target="_blank" rel="noopener"><img class="cs" src="brand/partners/carahsoft.svg" alt="Carahsoft" width="123" height="24"><span>Public sector purchasing <b>through Carahsoft</b></span></a>
- <a class="tchip" href="${LISTR}&utm_content=trustbar_reviews" target="_blank" rel="noopener"><em class="st5" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</em><span><b>Customer reviews on AgentExchange</b></span></a>
+ <a class="tchip" href="${LISTR}&utm_content=trustbar_reviews" target="_blank" rel="noopener"><em class="st5" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</em><span><b>AgentExchange reviews</b></span></a>
 </div>`;
 
 // ---------- Partner program ----------
