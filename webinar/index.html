@@ -123,16 +123,16 @@ background:radial-gradient(70% 90% at 85% 15%,rgba(61,107,240,.9),transparent 60
 <section class="band" id="live" hidden style="background:#002FA7;color:#fff"><div class="wrap">
  <div class="kick" style="color:#FFD60A">CX Live · now playing</div>
  <h2 class="big" style="margin-top:12px;color:#fff">One unhappy customer, won back, inside Salesforce.</h2>
- <p style="color:rgba(255,255,255,.8);max-width:60ch">22 minutes. Questions? Ask in the LinkedIn event comments or email support@saleshub.info, and we answer every one the same day.</p>
+ <p style="color:rgba(255,255,255,.8);max-width:60ch">27 minutes. Questions? Ask in the LinkedIn event comments or email support@saleshub.info, and we answer every one the same day.</p>
  <div class="vid" style="margin-top:24px"><video id="lv" controls playsinline preload="none" poster="/files/video/cx-live-dec17-poster.jpg"><source src="/files/video/cx-live-dec17.mp4" type="video/mp4"></video></div>
  <div class="row" style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn yel" href="https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3A00000FtRTKUA3&amp;tab=e&amp;utm_source=npssurveys.com&amp;utm_medium=webinar&amp;utm_campaign=live_demo_dec17">Start your free 15-day trial</a><a class="btn" style="color:#fff;background:transparent;border:1.5px solid rgba(255,255,255,.6)" href="https://www.npssurveys.com/?utm_source=npssurveys.com&amp;utm_medium=webinar&amp;utm_campaign=live_demo_dec17#demo">Book a walkthrough on your data</a></div>
 </div></section>
 
 <section class="hero"><div class="wrap grid">
  <div>
-  <div class="kick">Free online session · 30 minutes</div>
+  <div class="kick">Free online session · 27 minutes</div>
   <h1>Watch one unhappy customer get won <em>back</em></h1>
-  <p class="lead">We premiere a 22-minute walkthrough recorded inside Salesforce, from a 3 out of 10 answer to a closed loop, then answer your questions.</p>
+  <p class="lead">We premiere a 27-minute session recorded inside Salesforce, from a 3 out of 10 answer to a closed loop, plus the five questions CX leaders ask us most.</p>
   <div class="when"><span>Thu, Dec 17, 2026</span><span>12:00 PM ET · 9:00 AM PT</span><span>Online · free</span></div>
   <ul class="agenda">
    <li><span class="t">12:03</span><div><b>Send the right survey at the right moment</b><span>NPS for the relationship, CSAT when a case closes.</span></div></li>
@@ -230,7 +230,7 @@ background:radial-gradient(70% 90% at 85% 15%,rgba(61,107,240,.9),transparent 60
 /* CX Live: from 12:00 PM ET on Dec 17 the session plays at the top of this page. */
 (function(){
  var START=Date.UTC(2026,11,17,17,0,0), live=document.getElementById("live");
- function go(){ if(!live.hidden) return; live.hidden=false; var k=document.querySelector(".hero .kick"); if(k) k.textContent="The session is playing above · 30 minutes"; live.scrollIntoView({behavior:"smooth"}); try{gtag("event","live_session_shown",{page:"webinar"})}catch(_){} }
+ function go(){ if(!live.hidden) return; live.hidden=false; var k=document.querySelector(".hero .kick"); if(k) k.textContent="The session is playing above · 27 minutes"; live.scrollIntoView({behavior:"smooth"}); try{gtag("event","live_session_shown",{page:"webinar"})}catch(_){} }
  if(new URLSearchParams(location.search).get("preview")==="live" || Date.now()>=START){ go(); return; }
  var wait=START-Date.now(); if(wait<36*3600*1000) setTimeout(go, wait);
  document.getElementById("lv").addEventListener("play",function(){try{gtag("event","video_start",{video_title:"cx_live_dec17",page:"webinar"})}catch(_){}},{once:true});
