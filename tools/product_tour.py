@@ -45,9 +45,17 @@ def copy_rows():
             image_4x5=f"{SITE}/files/ads/tour/{f['id']}-4x5.png", image_1x1=f"{SITE}/files/ads/tour/{f['id']}-1x1.png", image_9x16=f"{SITE}/files/ads/tour/{f['id']}-9x16.png"))
     return rows
 
+# Same crisp product screens as the home page (3600 px, Loop logo)
+SHOTS = {"close-the-loop": "case", "ai-feedback-inbox": "inbox", "loop-board": "act", "journeys": "auto",
+         "customer-experience-panel": "account", "executive-dashboard": "dash", "revenue-cx": "opportunity",
+         "ai-survey-builder": "listen", "every-survey": "research", "brand-kit": "brandkit", "translations": "email",
+         "ai-digital-workers": "workers", "automation": "resp", "service-desk": "desk"}
+
 def visual(f):
-    if f["shot"]:
-        return f'<img src="/files/appx/nps-cx-os-{f["shot"]}.jpg" alt="{E(f["name"])}: {E(f["title"])}" loading="lazy" width="1500" height="1000">'
+    shot = SHOTS.get(f["id"])
+    if shot:
+        return (f'<div class="tframe"><div class="tbar"><i></i><i></i><i></i><span>NPS Survey CX OS · {E(f["name"])}</span></div>'
+                f'<img src="/assets/product/{shot}.webp" alt="{E(f["name"])}: {E(f["title"])}" loading="lazy" width="3600" height="2160"></div>')
     return open(os.path.join(ROOT, "content/figures", f"tour-{f['id']}.svg")).read()
 
 CSS = """
@@ -60,6 +68,16 @@ CSS = """
 .feat p,.feat li{color:var(--fg-soft)}.feat ol{padding-left:20px;margin:0}.feat li{margin:4px 0}
 .feat .out{background:var(--bg-tint);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:16px;color:var(--fg)}
 .feat .vis img,.feat .vis svg{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 12px 34px rgba(12,24,74,.14)}
+.feat .vis .tframe{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(0,47,167,.10),0 18px 44px rgba(12,24,74,.16);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.feat .vis .tframe img{border-radius:0;box-shadow:none;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.tbar{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px;background:#EEF2FA;border-bottom:1px solid #DCE3F5}.tbar i{width:10px;height:10px;border-radius:50%;background:#C9D1E3}.tbar span{margin-left:10px;font-size:12px;color:#5A6787;font-weight:600}
+.feat:hover .tframe{transform:translateY(-6px);box-shadow:0 0 0 2px rgba(0,47,167,.55),0 26px 60px rgba(0,47,167,.22),0 0 46px rgba(91,140,255,.35)}.feat:hover .tframe img{transform:scale(1.015)}
+.jump a{position:relative;transition:transform .25s ease,background .25s,border-color .25s,box-shadow .25s}.jump a::after{content:"→";position:absolute;right:14px;top:12px;opacity:0;transform:translateX(-6px);transition:.25s}
+.jump a:hover,.jump a:focus-visible{transform:translateY(-4px);background:rgba(255,255,255,.18);border-color:#8FB0FF;box-shadow:0 0 0 1px rgba(143,176,255,.6),0 12px 30px rgba(0,10,60,.35),0 0 26px rgba(143,176,255,.45)}.jump a:hover::after{opacity:1;transform:none}
+.thero{position:relative;overflow:hidden}.thero::before{content:"";position:absolute;width:620px;height:620px;right:-160px;top:-220px;border-radius:50%;background:conic-gradient(from 180deg,rgba(143,176,255,0),rgba(143,176,255,.5),rgba(255,212,0,.22),rgba(143,176,255,0));filter:blur(70px);opacity:.7;animation:tspin 20s linear infinite;pointer-events:none}.thero>*{position:relative}
+@keyframes tspin{to{transform:rotate(360deg)}}
+.js .feat{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.js .feat.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.thero::before{animation:none}.js .feat{opacity:1;transform:none;transition:none}.feat:hover .tframe,.jump a:hover{transform:none}}
 .feat .who{font-size:.88rem;color:var(--fg-mute)}
 @media (max-width:860px){.feat{grid-template-columns:minmax(0,1fr)}.feat .vis{order:-1}}
 .note{font-size:.85rem;color:var(--fg-mute)}
@@ -92,8 +110,8 @@ def page():
 <p>NPS Survey CX OS runs 100% inside Salesforce. Here is what each part does, who it is for, how it works and what changes for your team. Pick the problem you have today.</p>
 <div class="jump">{jump}</div></div></section>
 <main class="wrap">{body}
-<p class="note" style="margin:28px 0">Product screens are from the NPS Survey CX OS listing on Salesforce AppExchange; names and numbers in them are sample data. Pricing: one price per Salesforce org per year, from $3,500, with a 15-day free trial.</p>
-{bi.cta_html("trial", "tour")}</main>""" + bi.FOOT
+<p class="note" style="margin:28px 0">Product screens are from the NPS Survey CX OS listing on Salesforce AgentExchange; names and numbers in them are sample data. Pricing: one price per Salesforce org per year, from $3,500, with a 15-day free trial.</p>
+{bi.cta_html("trial", "tour")}</main><script>if("IntersectionObserver" in window){{document.documentElement.classList.add("js");const io=new IntersectionObserver(e=>e.forEach(x=>{{if(x.isIntersecting){{x.target.classList.add("in");io.unobserve(x.target)}}}}),{{threshold:.08}});document.querySelectorAll(".feat").forEach(f=>io.observe(f))}}</script>""" + bi.FOOT
     os.makedirs(os.path.join(ROOT, "tour"), exist_ok=True)
     open(os.path.join(ROOT, "tour", "index.html"), "w").write(out)
 
