@@ -57,6 +57,8 @@
 .track{display:flex!important;flex-direction:column}.track>.btn{margin-top:auto!important;align-self:flex-start}.track dl{margin-bottom:22px}
 
 .ph-photo{background:linear-gradient(100deg,rgba(0,34,122,.97) 0%,rgba(0,47,167,.9) 42%,rgba(0,47,167,.42) 100%),var(--ph) 70% 35%/cover no-repeat!important}.ph-photo .wm{display:none}
+.ph-calm{background:linear-gradient(100deg,rgba(0,34,122,.97) 0%,rgba(0,47,167,.92) 45%,rgba(0,47,167,.74) 100%),var(--ph) 60% 40%/cover no-repeat!important}
+
 @media (max-width:760px){.ph-photo{background:linear-gradient(180deg,rgba(0,34,122,.95),rgba(0,47,167,.88)),var(--ph) center/cover no-repeat!important}}
 
 .mcta{display:none}
@@ -2597,7 +2599,7 @@ ${XLEADERS("solutions_leaders")}
 ${finalCTA("industries_final")}`;
 
 V.industry = id => { const x = IND.find(i=>i.id===id); if(!x) return V.industries(); const pub = x.group==="Public sector";
- return `${hero(`<a href="#industries">Industries</a> / ${x.name}`, `NPS Survey CX OS for <em>${x.name}</em>`, x.line, `<div class="ctas">${trial("ind_"+x.id)}${demoBtn()}</div>${coreStrip}`).replace('<section class="pagehero">',`<section class="pagehero wm-ind${PSIMG[x.id]?' ph-photo':''}"${PSIMG[x.id]?` style="--ph:url('${PSIMG[x.id]}')"`:''}><div class="wm" aria-hidden="true"><svg viewBox="0 0 24 24">${I[x.icon]||""}</svg></div>`)}
+ return `${hero(`<a href="#industries">Industries</a> / ${x.name}`, `NPS Survey CX OS for <em>${x.name}</em>`, x.line, `<div class="ctas">${trial("ind_"+x.id)}${demoBtn()}</div>${coreStrip}`).replace('<section class="pagehero">',`<section class="pagehero wm-ind${PSIMG[x.id]?' ph-photo':''}${x.id==='defense'?' ph-calm':''}"${PSIMG[x.id]?` style="--ph:url('${PSIMG[x.id]}')"`:''}><div class="wm" aria-hidden="true"><svg viewBox="0 0 24 24">${I[x.icon]||""}</svg></div>`)}
 ${x.id==="healthcare"?XUSE_PX():""}
  <section class="band"><div class="wrap">
   <div class="grid3"><div class="card"><h3>Who it's for</h3><p>${x.who}</p></div><div class="card"><h3>Works with</h3><p>${x.clouds}</p></div><div class="card"><h3>Start with</h3><p>A 90-day pilot on one moment, with response rate, follow-up time and score trend agreed up front.</p></div></div>
