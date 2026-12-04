@@ -60,6 +60,28 @@
 .ph-calm{background:linear-gradient(100deg,rgba(0,34,122,.97) 0%,rgba(0,47,167,.92) 45%,rgba(0,47,167,.74) 100%),var(--ph) 60% 40%/cover no-repeat!important}
 
 @media (max-width:760px){.ph-photo{background:linear-gradient(180deg,rgba(0,34,122,.95),rgba(0,47,167,.88)),var(--ph) center/cover no-repeat!important}}
+.vc-hero{position:relative;overflow:hidden;background:radial-gradient(1200px 500px at 85% 10%,rgba(91,140,255,.45),transparent 60%),radial-gradient(800px 420px at 10% 100%,rgba(0,47,167,.65),transparent 60%),linear-gradient(160deg,#071338 0%,#0a1f6b 55%,#002FA7 100%);color:#fff;padding:96px 0 88px}
+.vc-glow{position:absolute;width:560px;height:560px;right:-120px;top:-160px;border-radius:50%;background:conic-gradient(from 180deg,rgba(143,176,255,.0),rgba(143,176,255,.55),rgba(255,212,0,.25),rgba(143,176,255,0));filter:blur(70px);opacity:.75;animation:vcspin 18s linear infinite;pointer-events:none}
+@keyframes vcspin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.vc-glow{animation:none}}
+.vc-hero .wrap{position:relative;z-index:1}
+.vc-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(143,176,255,.5);box-shadow:0 0 24px rgba(143,176,255,.35);font:600 13px/1 "IBM Plex Sans",sans-serif;color:#DCE6FF}
+.vc-h1{font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1.08;margin:22px 0 0;color:#fff;max-width:20ch}.vc-h1 em{font-style:normal;background:linear-gradient(90deg,#C9D8FF,#8FB0FF 45%,#FFE27A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vc-sub{font-size:1.15rem;line-height:1.55;color:#C9D6FF;max-width:62ch;margin:20px 0 28px}
+.vc-hero .btn.ghost{color:#fff;border-color:rgba(255,255,255,.55)}
+.vc-trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;font-size:14px;color:#AFC2F5}.vc-trust span+span{padding-left:22px;border-left:1px solid rgba(143,176,255,.35)}
+.vc-three{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}@media (max-width:900px){.vc-three{grid-template-columns:1fr}}
+.vc-card{position:relative;border:1px solid var(--line);border-radius:20px;padding:26px 24px;background:#F7F8FB;color:#5A6787}.vc-card h3{color:#3A4664;margin:6px 0 6px;font-size:1.2rem}.vc-card small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8A94AE}.vc-card ul{margin:14px 0 0;padding-left:18px}.vc-card li{margin:6px 0;line-height:1.4}
+.vc-us{background:#fff;color:#2A3555;border:0;box-shadow:0 0 0 2px rgba(0,47,167,.9),0 18px 50px rgba(0,47,167,.22),0 0 40px rgba(91,140,255,.35)}.vc-us h3{color:#002FA7}.vc-us li::marker{color:#1F8A5B}
+.vc-badge{position:absolute;top:-12px;right:18px;padding:5px 11px;border-radius:999px;background:linear-gradient(90deg,#002FA7,#5B8CFF);color:#fff;font:600 12px/1 "IBM Plex Sans",sans-serif;box-shadow:0 0 18px rgba(91,140,255,.6)}
+.vc-cmp thead th.us{background:linear-gradient(135deg,#002FA7,#2B5BE0);box-shadow:inset 0 -2px 0 #8FB0FF}.vc-th i{font-style:normal;margin-left:8px;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);font-size:11px;letter-spacing:.06em;box-shadow:0 0 12px rgba(143,176,255,.7)}
+.vc-cmp td.us{background:rgba(0,47,167,.06)}.vc-ok{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1F8A5B;color:#fff;font-size:12px;margin-right:8px;vertical-align:-3px}
+.vc-ai{position:relative;overflow:hidden;background:linear-gradient(160deg,#071338,#0a1f6b);padding:88px 0}.vc-ai .wrap{position:relative;z-index:1}.vc-ai .vc-glow{left:-160px;right:auto;top:auto;bottom:-220px}
+.vc-workers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}@media (max-width:900px){.vc-workers{grid-template-columns:1fr}}
+.vc-w{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(143,176,255,.25);color:#C9D6FF}.vc-w b{color:#fff;font-size:1.05rem}.vc-w small{display:block;color:#8FB0FF;font-size:12px;letter-spacing:.04em;margin-top:2px}.vc-w p{margin:6px 0 0;font-size:.92rem;line-height:1.4}
+.vc-av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:radial-gradient(circle at 30% 30%,#5B8CFF,#002FA7);box-shadow:0 0 0 2px rgba(143,176,255,.45),0 0 18px rgba(91,140,255,.65)}
+.vc-bp{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}@media (max-width:900px){.vc-bp{grid-template-columns:1fr 1fr}}@media (max-width:520px){.vc-bp{grid-template-columns:1fr}}
+.vc-card,.vc-w,.vc-bp>div{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}.vc-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,30,120,.12)}.vc-us:hover{box-shadow:0 0 0 2px #002FA7,0 22px 60px rgba(0,47,167,.3),0 0 60px rgba(91,140,255,.55)}.vc-w:hover{transform:translateY(-3px);border-color:rgba(143,176,255,.7);box-shadow:0 0 28px rgba(91,140,255,.35)}.vc-bp>div:hover{transform:translateY(-3px)}.vc-cmp tbody tr{transition:background .2s}.vc-cmp tbody tr:hover td,.vc-cmp tbody tr:hover th{background:rgba(0,47,167,.07)}
+.vc-bp>div{border-top:3px solid #002FA7;padding-top:16px}.vc-bp b{display:block;font-size:1.05rem;color:#0F1A3D}.vc-bp p{margin:8px 0 0;color:#5A6787;line-height:1.5}
 
 .mcta{display:none}
 @media (max-width:920px){.roi,.roiteaser{grid-template-columns:1fr}.roi .result{position:static}}
@@ -2976,20 +2998,60 @@ function roiWire(root){
   calc();
 }
 
-V.compare = () => `${hero("", "Native to Salesforce, <em>or bolted on?</em>", "How NPS Survey CX OS compares with a standalone survey tool connected to Salesforce, and with building it yourself.", `<div class="ctas">${trial("compare_hero")}<a class="btn ghost" href="#roi">Build your business case</a></div>`)}
-<section class="band"><div class="wrap"><p class="note swipe" style="display:none">Swipe the table to compare →</p><div class="cmpwrap"><table class="cmp">
- <thead><tr><th scope="col"></th><th scope="col" class="us">NPS Survey CX OS</th><th scope="col">Standalone survey tool + connector</th><th scope="col">Build it yourself in Salesforce</th></tr></thead>
+V.compare = () => `<section class="vc-hero"><div class="vc-glow" aria-hidden="true"></div><div class="wrap">
+ <span class="vc-pill"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 2.5c.5 4.6 2.4 6.6 7 7.1v.8c-4.6.5-6.5 2.5-7 7.1h-.8c-.5-4.6-2.4-6.6-7-7.1v-.8c4.6-.5 6.5-2.5 7-7.1z" fill="currentColor"/></svg>AI-enabled CX OS vs. bolt-on survey tools</span>
+ <h1 class="vc-h1">Not another survey tool.<br><em>A CX operating system with AI workers.</em></h1>
+ <p class="vc-sub">Bolt-on tools collect answers somewhere else. Building it yourself takes months. NPS Survey CX OS listens, understands and acts, with nine AI digital workers running inside your own Salesforce org.</p>
+ <div class="ctas">${trial("compare_hero")}<a class="btn ghost" href="#demo">See the AI workers in a demo</a></div>
+ <div class="vc-trust"><span>&#9733;&#9733;&#9733;&#9733;&#9733; Rated 5.0 on AppExchange</span><span>Built on the Salesforce Platform, 100% native</span><span>Every AI action logged and reversible</span></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <div class="eyebrow">Three ways to run customer feedback on Salesforce</div>
+ <h2 class="h2">Only one of them acts on what customers tell you.</h2>
+ <div class="vc-three">
+  <div class="vc-card"><small>Option 1</small><h3>Bolt-on survey tool</h3><p>A survey vendor's cloud, connected to Salesforce.</p><ul><li>Answers live in another system, then sync</li><li>Follow-up depends on connector rules</li><li>A new vendor for security to review</li></ul></div>
+  <div class="vc-card"><small>Option 2</small><h3>Build it yourself</h3><p>Flows, objects and reports your admins create.</p><ul><li>Weeks to months of admin time</li><li>No AI unless you build it</li><li>You maintain it every release</li></ul></div>
+  <div class="vc-card vc-us"><span class="vc-badge">AI-enabled</span><small>Option 3</small><h3>NPS Survey CX OS</h3><p>A complete CX operating system, native to your org.</p><ul><li>Every answer on the Account, Case and Opportunity</li><li>AI reads every comment for emotion and topic</li><li>Nine digital workers follow up, remind and brief leaders</li><li>Live in days, upgraded by SalesHub</li></ul></div>
+ </div>
+</div></section>
+
+<section class="band tint"><div class="wrap">
+ <div class="eyebrow">Side by side</div><h2 class="h2">What changes when CX runs inside Salesforce.</h2>
+ <p class="note swipe" style="display:none">Swipe the table to compare →</p>
+ <div class="cmpwrap"><table class="cmp vc-cmp">
+ <thead><tr><th scope="col"></th><th scope="col" class="us"><span class="vc-th">NPS Survey CX OS <i>AI</i></span></th><th scope="col">Bolt-on survey tool + connector</th><th scope="col">Build it yourself in Salesforce</th></tr></thead>
  <tbody>
- ${[["Where responses live","On the Account, Contact, Case or Opportunity, in your org","In the vendor's cloud, synced to Salesforce","In your org"],
-    ["Follow-up on a low score","Automatic: P1 case, owner and due date","Usually needs connector rules or manual work","Flows you design, test and maintain"],
-    ["Security review","Data never leaves Salesforce","New vendor, data processing review","Internal only"],
+ ${[["Where answers live","On the Account, Contact, Case or Opportunity, in your org","In the vendor's cloud, synced to Salesforce","In your org"],
+    ["AI reads every answer","Emotion, topic and what to fix, on every comment","Varies; often a paid add-on","Only if you build it"],
+    ["AI digital workers","Nine workers send, follow up, remind and brief, inside your policies","Not included","Not included"],
+    ["Follow-up on a low score","Automatic: owner, due date and playbook","Usually needs connector rules or manual work","Flows you design, test and maintain"],
+    ["Reviews from happy customers","Promoters asked for a Google review automatically","Separate tool or manual","Custom build"],
+    ["Leader briefings","Weekly plain-English digest in email, Slack or Teams","Exports and separate setup","Reports you build"],
+    ["Security review","Data stays in your Salesforce org","New vendor, data processing review","Internal only"],
     ["Time to first survey","Days, from ready-made blueprints","Weeks, including the integration","Weeks to months of admin time"],
-    ["Dashboards","CX OS dashboards on your records","In the vendor's tool","Reports you build"],
     ["Pricing","Per org, from $3,500 a year","Often per seat or per response","Admin and developer time"],
     ["Ongoing maintenance","Managed package, upgraded by SalesHub","Connector and field-mapping upkeep","Yours, every release"]]
-  .map(r=>`<tr><th scope="row">${r[0]}</th><td class="us">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}
+  .map(r=>`<tr><th scope="row">${r[0]}</th><td class="us"><span class="vc-ok" aria-hidden="true">&#10003;</span>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}
  </tbody></table></div>
  <p class="note">General comparison of approaches, not of any named vendor. Check details with each provider.</p>
+</div></section>
+
+<section class="vc-ai"><div class="vc-glow" aria-hidden="true"></div><div class="wrap">
+ <div class="eyebrow" style="color:#8FB0FF">The difference you can see</div>
+ <h2 class="h2" style="color:#fff">Nine AI digital workers. Zero extra headcount.</h2>
+ <p class="vc-sub">Each worker does one job well, inside Salesforce, under your rules. You approve what they do, and every action can be undone.</p>
+ <div class="vc-workers">${[["Iris","AI CX Agent","Answers customers 24/7 and hands off with full context"],["Aria","Survey Dispatcher","Sends the right survey at the right moment"],["Nova","Loop Closure Worker","Turns every unhappy answer into an owned follow-up"],["Scout","Non-Response Tracker","Sends one polite reminder, never more"],["Echo","Email Sequencer","Runs recovery, onboarding and advocacy emails"],["Sage","CX Digest Builder","Briefs leaders every Monday in plain English"],["Atlas","Revenue Guardian","Opens a save play when an account turns at risk"],["Lumen","Silent Account Finder","Finds accounts that have gone quiet"],["Vega","Promoter Activator","Turns happy customers into reviews and referrals"]].map(w=>`<div class="vc-w"><span class="vc-av">${w[0][0]}</span><div><b>${w[0]}</b><small>${w[1]}</small><p>${w[2]}</p></div></div>`).join("")}</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <div class="eyebrow">Industry best practice, built in</div><h2 class="h2">The playbook comes with the product.</h2>
+ <div class="vc-bp">
+  <div><b>Ask at the moment</b><p>Surveys go out when a case closes or a deal is won, not once a year.</p></div>
+  <div><b>One reminder, never more</b><p>Non-responders get a single polite nudge, and quiet hours are respected.</p></div>
+  <div><b>Every low score has an owner</b><p>A detractor becomes a follow-up with a due date and a playbook.</p></div>
+  <div><b>NPS, CSAT and CES, done right</b><p>Each metric at its own moment, scored the standard way.</p></div>
+ </div>
 </div></section>
 ${finalCTA("compare_final")}`;
 
