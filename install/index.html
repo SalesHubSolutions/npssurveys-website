@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Install & setup guide | NPS Survey CX OS</title><meta name="description" content="Install NPS Survey CX OS for Salesforce in 10 minutes: turn on Case Feed Tracking, install in sandbox then production, start your 15-day free trial and choose a plan."><link rel="canonical" href="https://www.npssurveys.com/install/">
+<title>Install & setup guide | NPS Survey CX OS</title><meta name="description" content="Install NPS Survey CX OS for Salesforce in 10 minutes: turn on Case Feed Tracking and Digital Experiences, install in sandbox then production, start your 15-day free trial and choose a plan."><link rel="canonical" href="https://www.npssurveys.com/install/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#002FA7">
 <meta property="og:type" content="article"><meta property="og:site_name" content="NPS Survey CX OS"><meta property="og:url" content="https://www.npssurveys.com/install/">
-<meta property="og:title" content="Install & setup guide | NPS Survey CX OS"><meta property="og:description" content="Install NPS Survey CX OS for Salesforce in 10 minutes: turn on Case Feed Tracking, install in sandbox then production, start your 15-day free trial and choose a plan.">
+<meta property="og:title" content="Install & setup guide | NPS Survey CX OS"><meta property="og:description" content="Install NPS Survey CX OS for Salesforce in 10 minutes: turn on Case Feed Tracking and Digital Experiences, install in sandbox then production, start your 15-day free trial and choose a plan.">
 <meta property="og:image" content="https://www.npssurveys.com/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:wght@500;600&display=swap">
@@ -65,10 +65,10 @@ h1,h2,.h2{font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif!important
 </div></div></div></div>
 <section class="thero"><div class="wrap"><div class="crumb"><a href="/">Home</a> &middot; Install &amp; setup guide</div>
 <h1>Install NPS Survey CX OS in 10 minutes</h1>
-<p>Everything you need to go from AgentExchange to your first survey: one setting to turn on before you install, the install itself, and how to keep going after your 15-day free trial.</p>
+<p>Everything you need to go from AgentExchange to your first survey: two settings to turn on before you install, the install itself, and how to keep going after your 15-day free trial.</p>
 <div class="jump">
 <a href="#start">Choose how to start<span>Try It, Get It Now, Free Trial, demo</span></a>
-<a href="#before">1. Before you install<span>Turn on Case Feed Tracking</span></a>
+<a href="#before">1. Before you install<span>Turn on two settings</span></a>
 <a href="#install">2. Install<span>Sandbox first, then production</span></a>
 <a href="#after">3. After you install<span>Open the app, give access</span></a>
 <a href="#trial">4. Trial and buying<span>15 days free, then a plan</span></a>
@@ -87,15 +87,23 @@ h1,h2,.h2{font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif!important
 </table></div>
 <div class="cta" style="margin:20px 0"><h3>Not sure which one?</h3><p>Start with <strong>Try It</strong> to see it in two minutes, then <strong>Get It Now</strong> in a sandbox when you want to see it with your own data. Or book a demo and we'll guide you.</p><a class="b p" href="https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3A00000FtRTKUA3&amp;utm_source=npssurveys.com&amp;utm_medium=web&amp;utm_campaign=install_guide_start" target="_blank" rel="noopener">Open the AgentExchange listing &rarr;</a><a class="b d" href="https://calendly.com/npssurvey/demo" target="_blank" rel="noopener">Book a demo</a></div>
 
-<h2 id="before">1. Before you install: turn on Case Feed Tracking</h2>
-<p><strong>Do this first, or the install will fail.</strong> NPS Survey CX OS adds its survey activity to the Case feed, so Salesforce needs Feed Tracking switched on for Cases.</p>
+<h2 id="before">1. Before you install: turn on two settings</h2>
+<p><strong>Do both first, or the install will fail.</strong> Each takes under a minute, and many orgs already have them on.</p>
+<h3>Turn on Case Feed Tracking</h3>
+<p>NPS Survey CX OS adds its survey activity to the Case feed, so Salesforce needs Feed Tracking switched on for Cases.</p>
 <ol>
 <li>In Salesforce, open <strong>Setup</strong>.</li>
 <li>In Quick Find, type <strong>Feed Tracking</strong> and open it.</li>
 <li>Select <strong>Case</strong> in the object list.</li>
 <li>Tick <strong>Enable Feed Tracking</strong> and click <strong>Save</strong>.</li>
 </ol>
-<div class="cta" style="margin:20px 0"><h3>Seeing this error?</h3><p><em>&ldquo;Layout(Case-Case Layout) feedLayout is not supported for this layout&rdquo;</em> means Feed Tracking for Cases is off. Turn it on as above, then install again. Nothing in your org was changed by the failed attempt.</p></div>
+<h3>Turn on Digital Experiences</h3>
+<p>NPS Survey CX OS includes optional survey site templates, so Salesforce needs Digital Experiences switched on to install them. You don&rsquo;t have to create or publish a site.</p>
+<ol>
+<li>In Setup, type <strong>Digital Experiences</strong> in Quick Find and open <strong>Settings</strong>.</li>
+<li>Tick <strong>Enable Digital Experiences</strong> and click <strong>Save</strong>, then <strong>OK</strong>. Salesforce notes this setting can&rsquo;t be turned off later; it changes nothing for your users until you build a site.</li>
+</ol>
+<div class="cta" style="margin:20px 0"><h3>Seeing one of these errors?</h3><p><em>&ldquo;Layout(Case-Case Layout) feedLayout is not supported for this layout&rdquo;</em> means Feed Tracking for Cases is off. <em>&ldquo;Missing feature: Experience Builder Themes&rdquo;</em> or <em>&ldquo;You need to enable Experiences&rdquo;</em> means Digital Experiences is off. Turn it on as above, then install again. Nothing in your org was changed by the failed attempt.</p></div>
 <p><strong>You also need:</strong> Salesforce Lightning Experience on Essentials, Professional, Enterprise or Unlimited Edition, a System Administrator login, and a current version of Chrome, Edge, Firefox or Safari. People who answer your surveys don&rsquo;t need a Salesforce login.</p>
 
 <h2 id="install">2. Install: sandbox first, then production</h2>
