@@ -1,0 +1,43 @@
+GETFEEDBACK SWITCH CAMPAIGN: LINKEDIN POSTS
+Post one per business day. Pair each with its image. Tag @Salesforce in each post.
+Link: https://www.npssurveys.com/getfeedback/?utm_source=linkedin&utm_medium=social&utm_campaign=getfeedback_switch
+
+POST 1 (image: LinkedIn 01-getfeedback-countdown.png). Post by Dec 7; the image says "27 days".
+GetFeedback Direct shuts down on December 31.
+
+If your NPS, CSAT or CES surveys still run through it, you have about four weeks to export your history, pick a replacement, rebuild and cut over, ahead of most teams' holiday change freeze.
+
+NPS Survey CX OS runs natively inside @Salesforce. Your survey data stays in your org, and every low score gets an owner.
+
+Get a switch plan for your surveys: [link]
+#Salesforce #AppExchange #CustomerExperience #NPS #SalesforceAdmin
+
+POST 2 (image: LinkedIn 02-every-low-score-gets-an-owner.png)
+A survey score sitting in a dashboard doesn't save a customer.
+
+In NPS Survey CX OS, a detractor or a poor CSAT score opens a follow-up in @Salesforce with a real person and a due date. Nobody has to remember to check a report.
+
+Try it free for 15 days on AppExchange: [link]
+#CustomerSuccess #Salesforce #CloseTheLoop #CX
+
+POST 3 (image: LinkedIn 03-data-stays-in-salesforce.png)
+Your survey data shouldn't live in someone else's tool.
+
+With NPS Survey CX OS, answers land on the Account, Contact, Case or Opportunity they came from, inside @Salesforce. There's no connector to maintain and no sync to break.
+
+Rated 5.0 on AppExchange. One fixed annual price per org, not per seat.
+[link]
+#Salesforce #SalesforceAdmin #NPS #CSAT
+
+POST 4 (image: LinkedIn 04-switch-in-4-steps.png)
+Leaving GetFeedback? Here's how to switch before December 31:
+
+1. Send us your survey list: each survey, its trigger and where the answers go.
+2. Install the 15-day free trial from @Salesforce AppExchange.
+3. Rebuild your NPS, CSAT and CES surveys on the same triggers and test them with your own team.
+4. Cut over on your schedule, not theirs.
+
+Start here: [link]
+#GetFeedback #Salesforce #AppExchange #CustomerExperience
+
+Note: GetFeedback and SurveyMonkey are trademarks of their respective owners. SalesHub is not affiliated with them.
