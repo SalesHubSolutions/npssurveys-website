@@ -262,6 +262,32 @@ def cx_panel_routine():
         [("Open","Open the Account|or Contact record|in Salesforce",""),("Check","Health, weighted|NPS, renewal date|and trajectory",""),("Read","The AI summary|of what this|customer said",""),("Act","Pick a next best|action: win back,|case review, save","")],
         "Four steps before a customer call: open the Account or Contact, check health, weighted NPS, renewal date and trajectory, read the AI summary, then pick a next best action")
 
-FIGS={"cx-panel-routine":cx_panel_routine,"health-flow":health_flow,"health-bands":health_bands,"migration-phases":migration_phases,"sow-scope":sow_scope,"resident-311-flow":resident_311_flow,"city-311-dashboard":city_311_dashboard,"metric-compare":metric_compare,"moment-map":moment_map,"detractor-case":detractor_case,"case-close-flow":case_close_flow,"case-close-checklist":case_close_checklist,"business-case-flow":business_case,"partner-tracks":partner_tracks,"switch-timeline":timeline,"native-vs-boltOn":architecture,"service-loop":loop,"score-routing":routing,"closed-loop-dashboard":dashboard,"reminder-wizard":reminder_wizard,"reminder-timeline":reminder_timeline,"reminder-modes":reminder_modes}
+def win_loss_flow():
+    return flow("Win-loss feedback in Salesforce: from closed deal to next step","One survey per closed Opportunity, answered while the decision is fresh",
+        [("Deal closes","Stage moves to|Closed Won or|Closed Lost",""),("Survey sends","To the buyer contact|on the Opportunity,|after a short wait",""),("Buyer answers","Why they chose,|or didn't, in|their own words",""),("Saved on deal","On the Opportunity,|Account and Contact|for reports",""),("Team acts","Lost: review with|sales. Won: hand|off to onboarding","")],
+        "Five steps: the Opportunity closes won or lost, the survey goes to the buyer contact after a short wait, the buyer answers, the answer is saved on the Opportunity, Account and Contact, and the team acts on it")
+
+def win_loss_questions():
+    Wd,H=1000,500; b=t(40,50,"Two short surveys: one for wins, one for losses",22,NAVY,800)+t(40,78,"Five questions or fewer. One rating, then let the buyer explain.",15,MUTE,500)
+    cols=[("CLOSED WON",GRN,["How easy was it to buy from us? (1 to 5)","What made you choose us?","What almost stopped you?","Who else did you consider?","What should onboarding get right first?"]),
+          ("CLOSED LOST",RED,["How well did we understand your needs? (1 to 5)","Main reason you chose another option?","Who did you choose, if you can share?","What could we have done differently?","May we check back in six months?"])]
+    for k,(h,c,items) in enumerate(cols):
+        x=40+k*470; b+=r(x,104,450,360,16,W,LINE,1.5)+f'<rect x="{x}" y="104" width="450" height="10" rx="5" fill="{c}"/>'+t(x+24,150,h,14,NAVY,800)
+        for i,it in enumerate(items):
+            y=186+i*54; b+=f'<circle cx="{x+38}" cy="{y+10}" r="13" fill="{NAVY}"/>'+t(x+38,y+15,str(i+1),13,W,800,"middle")+t(x+64,y+16,it,15,NAVY,600)
+    return svg(Wd,H,b,"Two short surveys. Closed won: ease of buying, why they chose us, what almost stopped them, who else they considered, what onboarding should get right. Closed lost: how well we understood their needs, main reason for the other choice, who they chose, what we could have done differently, permission to check back in six months.")
+
+def static_vs_automation():
+    Wd,H=1000,500; b=t(40,50,"Static survey or Automation Command Center?",22,NAVY,800)+t(40,78,"Both send surveys from Salesforce records. Pick by what the workflow needs.",15,MUTE,500)
+    cols=[("STATIC SURVEY",["One predefined survey (CSAT or VOC)","Sends when one Salesforce condition is met","Set up in Salesforce Custom Settings","Case, Contact or Opportunity context","Best for: CSAT on case close, VOC on a won deal"],W,LINE),
+          ("AUTOMATION COMMAND CENTER",["Any survey you build in Survey Builder","Conditions built in a guided wizard","Instant Send or Scheduled Send","Reminders: limit, mode, template, schedule","Best for: QBRs, events, trainings, recurring sends"],"#EAF1FF",BLUE)]
+    for k,(h,items,fill,st) in enumerate(cols):
+        x=40+k*470; b+=r(x,104,450,360,16,fill,st,2.5 if k else 1.5)+t(x+24,144,h,14,BLUE if k else MUTE,800)
+        for i,it in enumerate(items):
+            y=180+i*56; last=i==len(items)-1
+            b+=f'<circle cx="{x+34}" cy="{y+10}" r="5" fill="{BLUE if k else NAVY}"/>'+t(x+50,y+16,it,15,NAVY,800 if last else 600)
+    return svg(Wd,H,b,"Static survey: one predefined CSAT or VOC survey, sent when one Salesforce condition is met, set up in Custom Settings, for Case, Contact or Opportunity. Automation Command Center: any survey, conditions in a guided wizard, instant or scheduled send, and reminders. Best for recurring and event-based sends.")
+
+FIGS={"win-loss-flow":win_loss_flow,"win-loss-questions":win_loss_questions,"static-vs-automation":static_vs_automation,"cx-panel-routine":cx_panel_routine,"health-flow":health_flow,"health-bands":health_bands,"migration-phases":migration_phases,"sow-scope":sow_scope,"resident-311-flow":resident_311_flow,"city-311-dashboard":city_311_dashboard,"metric-compare":metric_compare,"moment-map":moment_map,"detractor-case":detractor_case,"case-close-flow":case_close_flow,"case-close-checklist":case_close_checklist,"business-case-flow":business_case,"partner-tracks":partner_tracks,"switch-timeline":timeline,"native-vs-boltOn":architecture,"service-loop":loop,"score-routing":routing,"closed-loop-dashboard":dashboard,"reminder-wizard":reminder_wizard,"reminder-timeline":reminder_timeline,"reminder-modes":reminder_modes}
 if __name__=="__main__":
     for k,f in FIGS.items(): open(os.path.join(OUT,k+".svg"),"w").write(f()); print(k)

@@ -1,0 +1,75 @@
+<!--META
+{"slug": "win-loss-survey-salesforce-opportunity", "title": "Win-loss surveys in Salesforce: ask every buyer why, the day the deal closes", "description": "How to send a short survey when a Salesforce Opportunity closes won or lost, what to ask, who acts on the answer, and how to turn it into a monthly win-loss review.", "date": "2026-12-07", "author": "SalesHub", "tags": ["Playbook", "Sales and RevOps"], "read": "6 min", "cta": "trial"}
+META-->
+<p><strong>Send one short survey to the buyer the day a Salesforce Opportunity moves to Closed Won or Closed Lost, save the answer on the Opportunity, and review the reasons with sales once a month.</strong> That is a complete win-loss program. It needs no interviews, no spreadsheet and no separate tool, and it gives sales leaders the buyer's own words next to the deal record instead of the rep's guess in a picklist.</p>
+
+<h2>Why the Lost Reason field is not enough</h2>
+<p>Most orgs already ask reps why a deal was lost. Salesforce's own Trailhead project on competitor tracking adds a "Lost Reason" picklist to the Opportunity and a validation rule that requires it when the stage is Closed Lost. That is a good start. It tells you what the rep believes.</p>
+<p>The buyer often sees it differently. A rep may pick "Price" when the real issue was a slow security review, or "No decision" when the buyer picked a competitor. You only find out by asking the buyer, and the best time to ask is right after the decision, while the details are fresh and before the contact moves on.</p>
+<p>Wins deserve the same question. Knowing what almost stopped a buyer who said yes is often more useful than knowing why someone said no.</p>
+
+<h2>How the workflow runs</h2>
+{{FIG:win-loss-flow|One survey per closed Opportunity. The answer lands on the deal record, and the next step depends on whether you won or lost.}}
+<ol>
+<li><b>The deal closes.</b> The Opportunity stage moves to Closed Won or Closed Lost. That stage change is the trigger.</li>
+<li><b>The survey sends.</b> It goes to the buyer contact on the Opportunity, usually the primary contact role. A short wait, such as one business day, keeps it from landing in the same hour as the contract or the "we went another way" email.</li>
+<li><b>The buyer answers.</b> One rating question, then a few open questions in their own words.</li>
+<li><b>The answer is saved on the deal.</b> In NPS Survey CX OS, responses are stored natively on the Opportunity, Account and Contact, so they show up in standard Salesforce reports and list views.</li>
+<li><b>The team acts.</b> A lost deal with a useful answer goes to the sales manager for review. A won deal's answer goes to whoever runs onboarding, so the first call starts with what the buyer told you.</li>
+</ol>
+
+<h2>What to ask: two short surveys</h2>
+<p>Keep each survey to five questions or fewer. Busy buyers answer short surveys. Lead with one rating, then let them explain.</p>
+{{FIG:win-loss-questions|A starting question set. Swap questions to fit your sales process, but keep it short.}}
+<p>A few rules make the answers more useful:</p>
+<ul>
+<li><b>Ask about the process, not the rep.</b> "How well did we understand your needs?" gets an honest answer. "How did Jordan do?" gets a polite one.</li>
+<li><b>Make the competitor question optional.</b> Many buyers will tell you. Some can't. Don't block the survey on it.</li>
+<li><b>Ask permission to come back.</b> On a loss, "May we check back in six months?" turns a closed deal into a future pipeline task with a real date.</li>
+<li><b>Use one rating scale for both surveys.</b> A 1 to 5 scale on both makes it easy to compare won and lost buyers in one report.</li>
+</ul>
+
+<h2>Set it up in Salesforce</h2>
+<p>With NPS Survey CX OS there are two ways to send a survey when an Opportunity changes. SalesHub's <a href="/files/docs/NPS-Survey-CX-OS-Getting-Started-Guide.pdf">Getting Started Guide</a> describes both.</p>
+<ul>
+<li><b>A static VOC survey</b> sends a predefined survey when one Salesforce condition is met. The guide lists Opportunity fields, such as a closed won stage, as a supported condition. This is the fastest path if you want one survey on one stage change.</li>
+<li><b>The Automation Command Center</b> is a guided wizard for workflows that need conditions, scheduled sends and reminders.</li>
+</ul>
+<p>Not sure which to use? Our knowledge center item, <a href="/insights/static-survey-vs-automation-command-center/">Static survey or Automation Command Center</a>, compares them side by side. You can also see how automated sends work in the <a href="/tour/#automation">product tour</a>.</p>
+<p>Whichever path you choose, check three things before you switch it on:</p>
+<ul>
+<li><b>Which stages count as closed.</b> Many orgs have more than one lost stage, such as "Closed Lost" and "Closed - No Decision." List them all.</li>
+<li><b>Who receives it.</b> Decide which contact role gets the survey, and what happens when an Opportunity has no contact. Skipping those deals is usually right.</li>
+<li><b>What to exclude.</b> Renewals, internal test deals and very small deals can flood the review with noise. Filter them out in the condition.</li>
+</ul>
+
+<h2>Close the loop on every answer</h2>
+<p>A win-loss survey is only worth sending if someone reads the answers. Give each type of answer an owner:</p>
+<div class="tw"><table>
+<tr><th>Answer</th><th>Owner</th><th>Next step</th></tr>
+<tr><td>Lost, with a specific reason</td><td>Sales manager</td><td>Review with the rep within a week</td></tr>
+<tr><td>Lost, "check back later" = yes</td><td>Account owner</td><td>Create a follow-up task six months out</td></tr>
+<tr><td>Won, low rating on buying experience</td><td>Sales operations</td><td>Find the step that slowed the deal</td></tr>
+<tr><td>Won, any answer</td><td>Onboarding lead</td><td>Read it before the kickoff call</td></tr>
+</table></div>
+<p>In NPS Survey CX OS, a low score can open a follow-up with an owner and a due date, the same way it does for a detractor on a closed case. See how that works in the <a href="/tour/#close-the-loop">close-the-loop tour</a>.</p>
+
+<h2>Run a monthly win-loss review</h2>
+<p>Once a month, pull a Salesforce report of closed Opportunities with survey responses and group it by stage and by the buyer's main reason. Spend 30 minutes on three questions:</p>
+<ol>
+<li>Which reasons came up more than once this month?</li>
+<li>Where does the buyer's reason differ from the rep's Lost Reason?</li>
+<li>What one change will we make before next month?</li>
+</ol>
+<p>The second question is where most of the learning is. When buyers and reps keep giving different reasons for the same kind of loss, you have found a coaching topic, a pricing question or a product gap.</p>
+
+<h2>What to measure</h2>
+<ul>
+<li><b>Response rate on win-loss surveys.</b> If it is low, shorten the survey or send it from the account owner's name.</li>
+<li><b>Share of lost deals with a buyer reason.</b> This is the number that makes the review useful.</li>
+<li><b>Changes made because of the review.</b> Count them. A review that never changes anything will stop happening.</li>
+</ul>
+<p>Start with Closed Lost only if you want a smaller first step. Add Closed Won a month later, once the review routine is in place.</p>
+
+<p class="src">Sources: <a href="https://trailhead.salesforce.com/content/learn/modules/competitor-tracking-in-salesforce/configure-the-system" target="_blank" rel="noopener">Salesforce Trailhead, "Configure System Custom Fields" (competitor tracking)</a>; <a href="https://trailhead.salesforce.com/content/learn/projects/customize-a-sales-path-for-your-team/customize-opportunity-stages" target="_blank" rel="noopener">Salesforce Trailhead, "Customize Opportunity Stages"</a>; <a href="/files/docs/NPS-Survey-CX-OS-Getting-Started-Guide.pdf">SalesHub, Getting Started with NPS Survey CX OS</a>; <a href="https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3A00000FtRTKUA3&amp;tab=e&amp;utm_source=npssurveys.com&amp;utm_medium=website&amp;utm_campaign=cxos_blog&amp;utm_content=win_loss_source" target="_blank" rel="noopener">NPS Survey CX OS on Salesforce AgentExchange</a> (accessed December 7, 2026).</p>
+{{CTA}}
