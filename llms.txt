@@ -9,7 +9,7 @@ Install from Salesforce AppExchange with a 15-day free trial. One price per org,
 - [Brand Kit](https://www.npssurveys.com/#brand-kit): scans a company website and builds branded surveys and emails, including footer, social links and Google review link
 - [Pricing](https://www.npssurveys.com/#pricing)
 - [Switch from GetFeedback](https://www.npssurveys.com/#switch): Salesforce Feedback Management (GetFeedback) retires December 31, 2026
-- [AppExchange listing](https://appexchange.salesforce.com/appxListingDetail?listingId=fc816a9c-657f-40a0-b361-0f89039a9339)
+- [AppExchange listing](https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3A00000FtRTKUA3)
 
 ## Capabilities
 - NPS dashboard by region, account, product, team, agent, channel and survey
