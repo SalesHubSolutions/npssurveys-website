@@ -5,13 +5,64 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT=os.path.jo
 NAVY="#0F1A3D"; BLUE="#002FA7"; DEEP="#002FA7"; SKY="#DCE7FF"; TINT="#F4F7FF"; LINE="#DCE4F7"; MUTE="#5E6B98"; SOFT="#3B4877"
 RED="#EB5757"; AMB="#E9A52B"; GRN="#23A96A"; YEL="#C9D5F2"; W="#FFFFFF"
 F='font-family="IBM Plex Sans, Arial, sans-serif"'
-def t(x,y,s,size=16,fill=NAVY,w=600,a="start"): return f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{w}" fill="{fill}" text-anchor="{a}" {F}>{s}</text>'
-def r(x,y,w,h,rx=12,fill=W,stroke=LINE,sw=1.5): return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>'
+SERIF='font-family="IBM Plex Serif, Georgia, serif"'
+def t(x,y,s,size=16,fill=NAVY,w=600,a="start"):
+    if size==22 and w==800 and x==40: return f'<text x="{x}" y="{y+2}" font-size="27" font-weight="600" fill="{NAVY}" text-anchor="{a}" {SERIF} letter-spacing="-0.3">{s}</text>'
+    return f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{w}" fill="{fill}" text-anchor="{a}" {F}>{s}</text>'
+def r(x,y,w,h,rx=12,fill=W,stroke=LINE,sw=1.5):
+    big=w>=60 and h>=50 and fill in (W,"#EAF1FF")
+    f2="url(#fxHi)" if fill=="#EAF1FF" else fill
+    sh=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{W}" filter="url(#fxSh)"/>' if big else ""
+    return sh+f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{f2}" stroke="{stroke}" stroke-width="{sw}"/>'
 def arrow(x1,y1,x2,y2,c=BLUE,dash=False,small=False):
     return f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{c}" stroke-width="{2.5 if small else 3}" marker-end="url(#{'ahs' if small else MK.get(c,'ah')})"{" stroke-dasharray=\"7 7\"" if dash else ""}/>'
-DEFS=f'<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="{BLUE}"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="{BLUE}"/></marker><marker id="aha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="{AMB}"/></marker>'+''.join(f'<marker id="ah{k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="{v}"/></marker>' for k,v in (("r",RED),("g",GRN)))+'</defs>'
+DEFS=f'<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="{BLUE}"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="{BLUE}"/></marker><marker id="aha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="{AMB}"/></marker>'+''.join(f'<marker id="ah{k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="{v}"/></marker>' for k,v in (("r",RED),("g",GRN)))+'<linearGradient id="fxBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8FAFF"/><stop offset="1" stop-color="#E4ECFF"/></linearGradient>'+'<radialGradient id="fxOrb" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#6F8FFF" stop-opacity=".22"/><stop offset="1" stop-color="#6F8FFF" stop-opacity="0"/></radialGradient>'+'<linearGradient id="fxHi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F7FF"/><stop offset="1" stop-color="#DFE8FF"/></linearGradient>'+'<linearGradient id="fxTile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B57F0"/><stop offset="1" stop-color="#002FA7"/></linearGradient>'+'<filter id="fxSh" x="-15%" y="-20%" width="130%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0C184A" flood-opacity=".12"/></filter>'+'<filter id="fxGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>'+'</defs>'
 MK={AMB:"aha",RED:"ahr",GRN:"ahg"}
-def svg(w,h,body,label): return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="{label}">{DEFS}<rect width="{w}" height="{h}" rx="18" fill="{TINT}"/>{body}</svg>'
+IC={"calc":'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7.5h8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>',
+ "risk":'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',
+ "trend":'<path d="M4 19.5h16"/><path d="M5 15l4-4 3 3 6-7"/><path d="M14 7h4v4"/>',
+ "send":'<path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/>',
+ "case":'<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5h6v2"/><path d="M9 13.5l2 2 4-4"/>',
+ "star":'<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
+ "db":'<ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8V6"/><path d="M5 12c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8"/>',
+ "user":'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
+ "inbox":'<path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5.5 5h13L21 13v6H3v-6z"/>',
+ "eye":'<path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
+ "phone":'<path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5L16 14l4 1.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/>',
+ "fix":'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
+ "done":'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/>',
+ "trophy":'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8.5 20.5h7M10 17h4"/>',
+ "rocket":'<path d="M12 15l-3-3c1.5-4.5 5-7.5 10-8-.5 5-3.5 8.5-8 10z"/><path d="M9 12H5l2-4h4M12 15v4l4-2v-4"/>',
+ "form":'<rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8.5h8M8 12.5h8M8 16.5h5"/>',
+ "cal":'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+ "search":'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+ "export":'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17v3h16v-3"/>',
+ "layers":'<path d="M12 3.5l8.5 4.5L12 12.5 3.5 8z"/><path d="M3.5 12L12 16.5 20.5 12"/><path d="M3.5 16L12 20.5 20.5 16"/>',
+ "swap":'<path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/>',
+ "team":'<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.8 14.2A4.5 4.5 0 0 1 21 18.5"/>',
+ "info":'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>',
+ "bell":'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2H4.4z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/>',
+ "filter":'<path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/>',
+ "bars":'<path d="M5 20v-8M10 20V6M15 20v-9M20 20V9"/>',
+ "gauge":'<path d="M4 16.5a8 8 0 0 1 16 0"/><path d="M12 16.5l3.5-4.5"/><circle cx="12" cy="16.5" r="1.3"/>',
+ "bolt":'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
+ "window":'<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9h17M7 6.8h.01M9.5 6.8h.01"/>',
+ "ai":'<path d="M11 3.5l1.7 4.4 4.4 1.7-4.4 1.7L11 15.7l-1.7-4.4-4.4-1.7 4.4-1.7z"/><path d="M18 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
+ "chat":'<path d="M4 5.5h16v10H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+ "settings":'<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>'}
+STEP_IC={"Enter 4 inputs":"calc","See the risk":"risk","See payback":"trend","Send to your CFO":"send","Case closes":"case","Survey sends":"send","They rate it":"star","Answer saved":"db","Owner acts":"user",
+ "Pick it up":"inbox","Read first":"eye","Reach out":"phone","Fix it":"fix","Close loop":"done","Deal won":"trophy","Onboarded":"rocket","Case closed":"case","Portal task":"form","Twice a year":"cal",
+ "They answer":"chat","Saved":"db","Follow-up":"bell","Discover":"search","Export":"export","Rebuild":"layers","Cut over":"swap","Hand over":"team","Basic info":"info","Survey setup":"settings","Reminders":"bell",
+ "Conditions":"filter","Review":"done","Answer":"chat","Save":"db","Roll up":"bars","Band":"gauge","Act":"bolt","Open":"window","Check":"gauge","Read":"ai","Deal closes":"trophy","Buyer answers":"chat","Saved on deal":"db","Team acts":"team"}
+def tile(x,y,key,num=None,size=46):
+    k=size/24*0.78; o=(size-24*k)/2
+    g=f'<rect x="{x}" y="{y+4}" width="{size}" height="{size}" rx="13" fill="#2450E6" opacity=".28" filter="url(#fxGlow)"/>'
+    g+=f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="13" fill="url(#fxTile)"/><rect x="{x+1}" y="{y+1}" width="{size-2}" height="{size/2-2}" rx="12" fill="#FFFFFF" opacity=".12"/>'
+    g+=f'<g transform="translate({x+o:.1f} {y+o:.1f}) scale({k:.3f})" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">{IC[key]}</g>'
+    if num is not None: g+=f'<circle cx="{x+size-2}" cy="{y+2}" r="10" fill="{NAVY}" stroke="#FFFFFF" stroke-width="2"/>'+t(x+size-2,y+6,str(num),11,W,700,"middle")
+    return g
+
+def svg(w,h,body,label): return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="{label}">{DEFS}<rect width="{w}" height="{h}" rx="18" fill="url(#fxBg)"/><circle cx="{w-60}" cy="30" r="{h*0.7:.0f}" fill="url(#fxOrb)"/><circle cx="40" cy="{h}" r="{h*0.55:.0f}" fill="url(#fxOrb)"/><rect x="40" y="0" width="56" height="5" rx="2.5" fill="{BLUE}"/>{body}</svg>'
 
 def timeline():
     W_,H=1000,300; b=t(40,50,"Your last 30 days before December 31, 2026",22,NAVY,800)
@@ -114,7 +165,7 @@ def routing():
     return svg(Wd,H,b,"Score routing: 0 to 6 opens a P1 case with an owner, 7 to 8 starts a 30-day nurture, 9 to 10 gets a thank-you and a review request")
 
 def dashboard():
-    Wd,H=1000,500; b=t(40,50,"What a closed-loop dashboard should show",22,NAVY,800)+t(960,50,"SAMPLE DATA",12,MUTE,800,"end")
+    Wd,H=1000,500; b=t(40,50,"What a closed-loop dashboard should show",22,NAVY,800)
     kp=[("NPS","+42","▲ 9 this quarter",GRN),("Detractors contacted","96%","target 95%",BLUE),("Median time to contact","1.4 days","target 2 days",NAVY),("Responses","4,812","31% response rate",NAVY)]
     for i,(a,v,c,col) in enumerate(kp):
         x=40+i*232; b+=r(x,80,216,104,14,W)+t(x+18,108,a,13,MUTE,700)+t(x+18,148,v,30,col,800)+t(x+18,172,c,12,MUTE,500)
@@ -128,7 +179,7 @@ def dashboard():
     b+=t(518,258,"Account",12,MUTE,700)+t(690,258,"Score",12,MUTE,700)+t(760,258,"Owner",12,MUTE,700)+t(880,258,"Due",12,MUTE,700)
     for i,(a,s,o,d,c) in enumerate(rows):
         y=292+i*42; b+=f'<line x1="518" y1="{y-24}" x2="942" y2="{y-24}" stroke="{LINE}"/>'+t(518,y,a,14,NAVY,700)+r(690,y-17,30,24,6,RED,RED)+t(705,y,s,13,W,800,"middle")+t(760,y,o,14,SOFT,600)+t(880,y,d,14,c,700)
-    return svg(Wd,H,b,"Sample dashboard with NPS, share of detractors contacted, median time to contact, responses, an 8-week NPS trend and open detractor cases with owners and due dates")
+    return svg(Wd,H,b,"Dashboard with NPS, share of detractors contacted, median time to contact, responses, an 8-week NPS trend and open detractor cases with owners and due dates")
 
 def flow(title,sub,steps,label,accent_last=True):
     Wd,H=1000,330; b=t(40,50,title,22,NAVY,800)+(t(40,78,sub,15,MUTE,500) if sub else "")
@@ -136,7 +187,7 @@ def flow(title,sub,steps,label,accent_last=True):
     for i,(a,c,d) in enumerate(steps):
         x=40+i*(bw+gap); last=accent_last and i==n-1
         b+=r(x,110,bw,180,16,"#EAF1FF" if last else W,BLUE if last else LINE,2.5 if last else 1.5)
-        b+=f'<circle cx="{x+30}" cy="{142}" r="16" fill="{BLUE if last else NAVY}"/>'+t(x+30,147,str(i+1),14,W,800,"middle")
+        b+=tile(x+20,128,STEP_IC[a],i+1)
         b+=t(x+20,196,a,18,NAVY,800)
         for j,line in enumerate(c.split("|")): b+=t(x+20,224+j*21,line,13.5,MUTE,500)
         if d: b+=t(x+bw-18,147,d,14,BLUE,800,"end")
@@ -212,7 +263,7 @@ def resident_311_flow():
         "Five steps: a 311 request closes, the survey sends once to the resident, the resident says whether it was resolved and why, the answer is saved on the case by service type and district, and a no or low score opens a follow-up case for the owning department")
 
 def city_311_dashboard():
-    Wd,H=1000,520; b=t(40,50,"What a 311 feedback dashboard should show",22,NAVY,800)+t(960,50,"SAMPLE DATA",12,MUTE,800,"end")
+    Wd,H=1000,520; b=t(40,50,"What a 311 feedback dashboard should show",22,NAVY,800)
     kp=[("Residents who say resolved","81%","of all answers",GRN),("Followed up on time","93%","target 95%",BLUE),("Median days to follow up","1.2","target 2 days",NAVY),("Responses","2,140","this quarter",NAVY)]
     for i,(a,v,c,col) in enumerate(kp):
         x=40+i*232; b+=r(x,80,216,104,14,W)+t(x+18,108,a,12.5,MUTE,700)+t(x+18,148,v,30,col,800)+t(x+18,172,c,12,MUTE,500)
@@ -226,7 +277,7 @@ def city_311_dashboard():
     b+=t(518,258,"Service",12,MUTE,700)+t(660,258,"District",12,MUTE,700)+t(752,258,"Department",12,MUTE,700)+t(942,258,"Due",12,MUTE,700,"end")
     for i,(a,d,o,due,c) in enumerate(rows):
         y=294+i*46; b+=f'<line x1="518" y1="{y-26}" x2="942" y2="{y-26}" stroke="{LINE}"/>'+t(518,y,a,13.5,NAVY,700)+t(660,y,d,13.5,SOFT,600)+t(752,y,o,13.5,SOFT,600)+t(942,y,due,13.5,c,700,"end")
-    return svg(Wd,H,b,"Sample 311 dashboard: share of residents who say their request was resolved, low scores followed up on time, median days to follow up, responses, resolved rate by service type, and open follow-up cases by district and department with due dates")
+    return svg(Wd,H,b,"311 dashboard: share of residents who say their request was resolved, low scores followed up on time, median days to follow up, responses, resolved rate by service type, and open follow-up cases by district and department with due dates")
 
 
 def migration_phases():
