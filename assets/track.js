@@ -31,9 +31,16 @@
     if(a&&d.value.indexOf("First touch:")<0)d.value=(d.value?d.value+"\n":"")+a;
   },true);
 
+  /* Meta Pixel: dataset "SalesHub Web - npssurveys.com and CX360". */
+  var P="2355681081878417";
+  if(!window.fbq){(function(f,b,e,v,n,t,s){n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)})(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+    window.fbq("init",P);window.fbq("track","PageView");}
+  var MF={trial:"StartTrial",demo:"Schedule",lead:"Lead"};
+  function meta(k){try{window.fbq("track",MF[k],{value:V[k],currency:"USD",content_name:"NPS Survey CX OS"})}catch(e){}}
+
   g("config",A);
   var L={trial:"LBMFCMae7MEdELXn2oA-",demo:"_Yo_CMme7MEdELXn2oA-",lead:"6nIjCMye7MEdELXn2oA-"},V={trial:40,demo:60,lead:80},done={};
-  function conv(k){if(done[k])return;done[k]=1;try{g("event","conversion",{send_to:A+"/"+L[k],value:V[k],currency:"USD"})}catch(e){}}
+  function conv(k){if(done[k])return;done[k]=1;try{g("event","conversion",{send_to:A+"/"+L[k],value:V[k],currency:"USD"})}catch(e){}meta(k)}
   window.npsConv=conv;
   window.gtag=function(){try{if(arguments[0]==="event"&&arguments[1]==="generate_lead")conv("lead")}catch(e){}return g.apply(this,arguments)};
   document.addEventListener("click",function(e){
