@@ -1,5 +1,6 @@
 /* NPS Survey CX OS site measurement: GA4 + Google Ads conversions (AW-16644486069). */
 (function(){
+  if(window.__npsTrack)return;window.__npsTrack=1;
   var A="AW-16644486069",G="G-BF2FDR6KMM";
   window.dataLayer=window.dataLayer||[];
   if(typeof window.gtag!=="function"){
@@ -10,6 +11,26 @@
     (document.head||document.documentElement).appendChild(s);
   }
   var g=window.gtag;
+  /* First- and last-touch attribution: kept for 90 days so a lead form or trial click
+     carries the ad/post that first brought the visitor, even after browsing other pages. */
+  var K="nps_attr",KEYS=["utm_source","utm_medium","utm_campaign","utm_content","utm_term","gclid","fbclid","li_fat_id","msclkid"];
+  function load(){try{var o=JSON.parse(localStorage.getItem(K)||"null");if(o&&o.t&&Date.now()-o.t<7776e6)return o}catch(e){}return null}
+  function save(o){try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
+  (function(){var q;try{q=new URLSearchParams(location.search)}catch(e){return}
+    var hit={},any=false;KEYS.forEach(function(k){var v=q.get(k);if(v){hit[k]=v.slice(0,120);any=true}});
+    var ref="";try{ref=document.referrer&&new URL(document.referrer).hostname!==location.hostname?document.referrer:""}catch(e){}
+    var o=load();
+    if(!o){o={t:Date.now(),first:any?hit:(ref?{referrer:ref.slice(0,160)}:{source:"direct"}),landing:location.pathname}}
+    if(any)o.last=hit;else if(ref)o.last={referrer:ref.slice(0,160)};
+    o.pages=(o.pages||0)+1;save(o)})();
+  function fmt(h){if(!h)return"";return Object.keys(h).map(function(k){return k+"="+h[k]}).join(", ")}
+  window.npsAttrText=function(){var o=load();if(!o)return"";return "First touch: "+fmt(o.first)+" (landed on "+o.landing+")"+(o.last?"\nLast touch: "+fmt(o.last):"")+"\nPages viewed: "+o.pages};
+  document.addEventListener("submit",function(e){
+    var f=e.target;if(!f||!f.action||!/webto\.salesforce\.com/.test(f.action))return;
+    var d=f.querySelector('[name="description"]');if(!d)return;var a=window.npsAttrText();
+    if(a&&d.value.indexOf("First touch:")<0)d.value=(d.value?d.value+"\n":"")+a;
+  },true);
+
   g("config",A);
   var L={trial:"LBMFCMae7MEdELXn2oA-",demo:"_Yo_CMme7MEdELXn2oA-",lead:"6nIjCMye7MEdELXn2oA-"},V={trial:40,demo:60,lead:80},done={};
   function conv(k){if(done[k])return;done[k]=1;try{g("event","conversion",{send_to:A+"/"+L[k],value:V[k],currency:"USD"})}catch(e){}}

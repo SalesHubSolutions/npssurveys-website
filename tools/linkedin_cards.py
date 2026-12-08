@@ -44,6 +44,13 @@ def page(kick, h1, card, top, url, note):
 <div class="kick">{kick}</div><h1>{h1}</h1><div class="card" style="top:{top}px">{card}</div>
 <div class="foot"><div class="pill">{url}</div><div class="note">{note}</div></div></body></html>"""
 CARDS = {
+"win-loss": page("New on the blog","Ask every buyer why. The day the deal closes.","""
+<div class="row" style="justify-content:space-between"><span class="lab">Opportunity · Fleet tracking rollout</span><span class="chip red">Closed Lost</span></div>
+<div style="margin-top:8px">
+<div class="li"><div><div class="n" style="font-size:25px">Rep's Lost Reason</div><div class="m">Picklist on the Opportunity</div></div><span class="chip">Price</span></div>
+<div class="li"><div><div class="n" style="font-size:25px">Buyer's answer</div><div class="m">Win-loss survey · next business day</div></div><span class="chip amb">Security review too slow</span></div>
+<div class="li"><div><div class="n" style="font-size:25px">Check back later?</div><div class="m">Asked in the survey</div></div><span class="chip grn">Yes, in 6 months</span></div>
+</div><div class="hr" style="margin:16px 0 22px"></div><div class="row" style="justify-content:space-between"><span class="n" style="font-size:24px">Next step: review with sales this week</span><span class="btn p">Open review</span></div>""",540,"npssurveys.com/insights","Two short surveys, saved on the Opportunity, reviewed monthly."),
 "health-score": page("New on the blog","Know how every account feels before the call.","""
 <div class="row" style="justify-content:space-between"><span class="lab">Account · Harbor Logistics</span><span class="chip red">Act now</span></div>
 <div style="margin-top:8px">
