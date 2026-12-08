@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.ico">
+<title>Preview: platform section | NPS Survey CX OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--klein:#002FA7;--deep:#001B66;--ink:#0F1A3D;--body:#1B2540;--muted:#5A6787;--line:#DCE3F5;--pale:#EEF2FB;--mist:#F6F8FD}
+*{box-sizing:border-box}
+body{margin:0;font-family:'IBM Plex Sans',Arial,sans-serif;color:var(--body);background:#fff;line-height:1.55}
+.pv{background:#FFF7E0;border-bottom:1px solid #F1E2B3;color:#5C4A12;font-size:14px;text-align:center;padding:10px 16px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section.pf{padding:72px 0 88px}
+.pf h2{font-family:'IBM Plex Serif',Georgia,serif;font-weight:500;color:var(--ink);font-size:clamp(30px,4vw,46px);line-height:1.15;margin:0 0 18px;max-width:880px}
+.pf .intro{font-size:19px;color:var(--muted);max-width:760px;margin:0 0 36px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 32px;padding:0;list-style:none}
+.tabs button{font:500 15px 'IBM Plex Sans',Arial,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 18px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .2s,color .2s,border-color .2s}
+.tabs button svg{width:18px;height:18px;flex:none}
+.tabs button:hover{border-color:var(--klein)}
+.tabs button[aria-selected=true]{background:var(--klein);color:#fff;border-color:var(--klein)}
+.tabs button:focus-visible{outline:3px solid #8FA8E8;outline-offset:2px}
+.panel{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center}
+.panel[hidden]{display:none}
+.panel h3{font-family:'IBM Plex Serif',Georgia,serif;font-weight:500;font-size:30px;line-height:1.2;color:var(--ink);margin:0 0 14px}
+.panel p{font-size:17px;margin:0 0 20px}
+.panel ul{margin:0 0 26px;padding:0;list-style:none}
+.panel li{position:relative;padding:0 0 10px 28px;font-size:16px}
+.panel li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:50%;background:var(--pale);box-shadow:inset 0 0 0 4px var(--klein)}
+.who{font-size:15px;color:var(--muted);margin:0 0 18px}
+.who b{color:var(--ink);font-weight:600}
+.link{font-weight:600;color:var(--klein);text-decoration:none;border-bottom:2px solid #BFCDF2;padding-bottom:2px}
+.link:hover{border-color:var(--klein)}
+.stage{position:relative;padding:0 0 64px 48px}
+.photo{border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:var(--pale)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.shot{position:absolute;left:0;bottom:0;width:72%;background:#fff;border-radius:14px;border:1px solid var(--line);box-shadow:0 2px 4px rgba(0,27,102,.06),0 18px 44px rgba(0,27,102,.18);overflow:hidden}
+.shot img{width:100%;display:block}
+.shot .cap{font-size:12px;color:var(--muted);padding:8px 12px;border-top:1px solid var(--pale);background:var(--mist)}
+.cta{margin-top:48px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;border-radius:10px;padding:13px 22px;font:600 16px 'IBM Plex Sans',Arial,sans-serif;text-decoration:none}
+.btn-pri{background:var(--klein);color:#fff}
+.btn-sec{background:#fff;color:var(--klein);border:1px solid var(--line)}
+@media (max-width:640px){.tabs{flex-wrap:nowrap;overflow-x:auto;margin-right:-24px;padding-right:24px;scrollbar-width:none}.tabs button{white-space:nowrap}}
+@media (max-width:900px){.panel{grid-template-columns:1fr;gap:28px}.stage{padding:0 0 48px 24px}.shot{width:78%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="pv">Preview for review only. This section is not live on the homepage.</div>
+
+<section class="pf"><div class="wrap">
+  <h2>Every survey starts a conversation. The platform makes sure it ends with action.</h2>
+  <p class="intro">Build any survey in minutes, close every loop automatically, and see what's driving your score, all inside Salesforce and without code. NPS Survey CX OS grows from a single question into the operating system for your customer experience.</p>
+
+  <div class="tabs" role="tablist" aria-label="Platform capabilities" id="tabs"></div>
+  <div id="panels"></div>
+
+  <div class="cta">
+    <a class="btn btn-pri" href="https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3A00000FtRTKUA3">Start your 15-day free trial</a>
+    <a class="btn btn-sec" href="https://calendly.com/npssurvey/demo">Book a 20-minute demo</a>
+  </div>
+</div></section>
+
+<script>
+(function(){
+var P='https://images.pexels.com/photos/';
+function px(id){return P+id+'/pexels-photo-'+id+'.jpeg?auto=compress&cs=tinysrgb&w=1200';}
+var I={
+ survey:'<path d="M5 4h14v16H5z M8 8h8 M8 12h8 M8 16h5"/>',
+ loop:'<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/>',
+ ai:'<path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z M18 16l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+ desk:'<path d="M4 6h16v10H4z M2 18h20 M8 10h8"/>',
+ acct:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21a8 8 0 0 1 16 0"/>',
+ dash:'<path d="M4 20V10 M10 20V4 M16 20v-7 M22 20H2"/>',
+ brand:'<path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.6 0-1.4 1-2.4 2.4-2.4H18a3 3 0 0 0 3-3 9 9 0 0 0-9-9z M7.5 11h.01 M12 7.5h.01 M16.5 11h.01"/>',
+ emp:'<path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z M2 20a7 7 0 0 1 14 0 M17 4a3.5 3.5 0 0 1 0 7 M22 20a7 7 0 0 0-4-6.3"/>'
+};
+var T=[
+ {id:'surveys',label:'Surveys',ico:'survey',who:'A customer answering on her phone',person:'Your customer',role:'answers in one tap, right from the email',
+  h:'Ask in minutes, in your brand',p:'Start from a template or let AI draft the survey for you. Customers answer in one click, by email, text, QR code or the web.',
+  pts:['131 templates and 67 question types, from NPS to matrix and ranking','Logic, branching, quotas and translations','One-click answers straight from the email, no login'],
+  img:px(6690784),shot:'/assets/product/email-focus.webp',cap:'Survey invite, reminder and thank-you, all in your brand',href:'/tour/'},
+ {id:'loop',label:'Close the Loop',ico:'loop',who:'An account manager calling a customer back',person:'Your account manager',role:'calls back within two days',
+  h:'Every low score gets an owner',p:'An unhappy answer never sits in a report. It becomes a follow-up with an owner and a due date, tracked until it is closed.',
+  pts:['One board for every follow-up: Open, In progress or Closed','Time to close and the share closed on time','Each follow-up shows every answer and what your team did'],
+  img:px(3760604),shot:'/assets/product/act-focus.webp',cap:'Your follow-ups, with account health beside them',href:'/close-the-loop/'},
+ {id:'ai',label:'AI Agents',ico:'ai',who:'A contact center agent with a headset',person:'Your service lead',role:'approves what matters, AI does the rest',
+  h:'AI digital workers take the next step',p:'Turn on Autopilot and AI digital workers act on every answer inside your policies: open follow-ups, ask promoters for reviews and chase silent accounts.',
+  pts:['Workers act every hour; you approve what matters','Every action is logged and can be undone','Iris, your AI agent, answers customers in your brand voice'],
+  img:px(5453920),shot:'/assets/product/workers-focus.webp',cap:'Activity from the last 24 hours, with you in control',href:'/tour/'},
+ {id:'reviews',label:'Google Reviews',ico:'star',who:'A local business owner smiling behind a shop counter',person:'Your happiest customers',role:'become 5-star reviews',
+  h:'Turn happy customers into 5-star reviews',p:'Promoters are asked for a Google review at the right moment, with your link filled in. Unhappy customers are never asked; they get a follow-up instead.',
+  pts:['Review requests sent only to promoters','New reviews tracked beside the survey that earned them','Rules for when and how often to ask'],
+  img:px(3727512),shot:'/assets/product/reviews-focus.webp',cap:'Review requests sent, reviews posted and your rating',href:'/tour/'},
+ {id:'desk',label:'Service',ico:'desk',who:'Support agents with headsets',person:'Your support team',role:'sees the mood behind every case',
+  h:'See the mood behind every case',p:'Mood, NPS and reply time sit beside every case in the queue, so the team knows who to help first.',
+  pts:['Mood and score on every case in the queue','CSAT by agent, last 30 days','AI coaching on unhappy replies'],
+  img:px(7709141),shot:'/assets/product/desk-focus.webp',cap:'The support queue with mood, NPS and reply time',href:'/tour/'},
+ {id:'account',label:'Account Intelligence',ico:'acct',who:'A customer success manager talking a client through their account',person:'Your customer success manager',role:'knows the account before the call',
+  h:'Know every account before the call',p:'One view brings together NPS, CSAT, effort, revenue and open follow-ups for every account, with an AI summary and next best actions.',
+  pts:['Weighted account NPS and its trajectory','AI summary of what customers are saying','Next best actions, one click each'],
+  img:px(17724731),shot:'/assets/product/account-focus.webp',cap:'The customer experience one-pager for an account',href:'/tour/'},
+ {id:'dash',label:'Dashboards',ico:'dash',who:'An analytics team reviewing a dashboard together',person:'Your leadership team',role:'sees the score live',
+  h:'Live scores, with no reports to build',p:'NPS, CSAT and effort by region, account, product and team, with trends over time. Every answer counts the moment it arrives.',
+  pts:['One way to count NPS, CSAT and effort everywhere','Summaries by account, contact, region, manager and month','Ready-made reports for your Salesforce dashboards'],
+  img:px(3184292),shot:'/assets/product/dash-focus.webp',cap:'NPS by region with the 12-month trend',href:'/tour/'},
+ {id:'brand',label:'Brand Kit',ico:'brand',who:'Agency leaders reviewing a report together',person:'Your marketing team',role:'brands every survey in one click',
+  h:'Your brand on every survey, in one click',p:'Brand Kit reads your website and applies your logo, colours and fonts to every survey, email, reminder and thank-you page.',
+  pts:['Fill your brand from your website in seconds','Tone of voice: Friendly, Professional or Formal','Multiple brands for multiple business lines'],
+  img:px(7433869),shot:'/assets/product/brandkit-focus.webp',cap:'Brand Kit filled from your website',href:'/tour/'},
+ {id:'employee',label:'Employee Pulse',ico:'emp',who:'Colleagues from different backgrounds talking',person:'Your people',role:'are heard the same way as customers',
+  h:'Hear your people, too',p:'Run employee NPS and pulse surveys with the same loop: every concern raised gets an owner and an answer.',
+  pts:['Employee NPS and quarterly pulse programs','AI themes from every comment','Onboarding, exit and manager check-in surveys'],
+  img:px(8349428),shot:'/assets/product/enps-focus.webp',cap:'Employee NPS, themes and programs',href:'/tour/'}
+];
+var tabs=document.getElementById('tabs'),panels=document.getElementById('panels');
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+T.forEach(function(t,i){
+  var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.id='tab-'+t.id;b.setAttribute('aria-controls','pn-'+t.id);
+  b.setAttribute('aria-selected',i===0?'true':'false');b.tabIndex=i===0?0:-1;
+  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[t.ico]+'</svg>'+esc(t.label);
+  tabs.appendChild(b);
+  var d=document.createElement('div');d.className='panel';d.id='pn-'+t.id;d.setAttribute('role','tabpanel');d.setAttribute('aria-labelledby',b.id);if(i)d.hidden=true;
+  d.innerHTML='<div><p class="who"><b>'+esc(t.person)+'</b> '+esc(t.role)+'</p><h3>'+esc(t.h)+'</h3><p>'+esc(t.p)+'</p><ul>'+t.pts.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><a class="link" href="'+t.href+'">See how it works</a></div>'+
+    '<div class="stage"><div class="photo"><img src="'+t.img+'" alt="'+esc(t.who)+'" loading="'+(i?'lazy':'eager')+'"></div><figure class="shot" style="margin:0"><img src="'+t.shot+'" alt="'+esc(t.cap)+'" loading="lazy"><figcaption class="cap">'+esc(t.cap)+'</figcaption></figure></div>';
+  panels.appendChild(d);
+});
+var bs=[].slice.call(tabs.children);
+function sel(i,focus){bs.forEach(function(b,j){var on=j===i;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});if(focus)bs[i].focus();}
+bs.forEach(function(b,i){b.addEventListener('click',function(){sel(i)});b.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'){e.preventDefault();sel((i+1)%bs.length,true)}else if(e.key==='ArrowLeft'){e.preventDefault();sel((i-1+bs.length)%bs.length,true)}});});
+})();
+</script>
+<script src="/assets/track.js"></script>
+</body>
+</html>
