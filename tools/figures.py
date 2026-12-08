@@ -43,18 +43,63 @@ def architecture():
     return svg(Wd,H,b,"Comparison: a bolt-on survey tool keeps responses in a vendor cloud synced by a connector; a native app keeps the whole loop inside Salesforce")
 
 def loop():
-    Wd,H=1000,520; b=t(40,50,"The service measurement loop",22,NAVY,800)+t(40,78,"Measure every redesign at the moment of service, then fix what the scores show.",15,MUTE,500)
-    cx,cy,R=500,295,170; nodes=[("1","Service happens","application, call, visit"),("2","Short survey","CSAT or effort, 1-3 questions"),("3","Answer on record","case and contact in Salesforce"),("4","Low score routed","owner and due date"),("5","Monthly review","theme comments by cause"),("6","Redesign","then measure again")]
-    b+=f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{SKY}" stroke-width="12"/>'
+    Wd,H=1000,580; cx,cy,R=500,322,168
+    SER='font-family="IBM Plex Serif, Georgia, serif"'
+    def T(x,y,s,size,fill,w=600,a="start",f=F,extra=""): return f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{w}" fill="{fill}" text-anchor="{a}" {f}{extra}>{s}</text>'
+    ICON={
+     "svc":'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v5H5.5A1.5 1.5 0 0 1 4 17.5z"/><path d="M20 14h-3v5h1.5a1.5 1.5 0 0 0 1.5-1.5z"/><path d="M17 19c0 1.6-2 2.5-4.5 2.5"/>',
+     "srv":'<rect x="5" y="4.5" width="14" height="17" rx="2.5"/><path d="M9.5 3h5v3h-5z"/><path d="M8.8 13.2l2.2 2.2 4.2-4.4"/>',
+     "rec":'<ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8V6"/><path d="M5 12c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8"/>',
+     "low":'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2H4.4z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/><path d="M12 8.5v3.5"/><path d="M12 14.6v.1"/>',
+     "ai":'<path d="M11 3.5l1.7 4.4 4.4 1.7-4.4 1.7L11 15.7l-1.7-4.4-4.4-1.7 4.4-1.7z"/><path d="M18 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
+     "re":'<path d="M19.5 10.5A7.8 7.8 0 0 0 5.3 7.6"/><path d="M4.5 3.8v4.4h4.4"/><path d="M4.5 13.5a7.8 7.8 0 0 0 14.2 2.9"/><path d="M19.5 20.2v-4.4h-4.4"/>'}
+    nodes=[("svc","Service happens","application, call or visit",0),("srv","Short survey","CSAT or effort, 1 to 3 questions",0),("rec","Answer on the record","case and contact in Salesforce",0),
+           ("low","Low score routed","owner and due date, same day",1),("ai","Monthly review","AI groups comments by cause",0),("re","Redesign","then measure again",0)]
+    d=('<defs>'
+       '<linearGradient id="slBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1640"/><stop offset=".55" stop-color="#0F1F63"/><stop offset="1" stop-color="#002FA7"/></linearGradient>'
+       '<radialGradient id="slHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3D6BFF" stop-opacity=".55"/><stop offset=".55" stop-color="#2450E6" stop-opacity=".18"/><stop offset="1" stop-color="#002FA7" stop-opacity="0"/></radialGradient>'
+       '<radialGradient id="slCore" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#2B57F0"/><stop offset=".6" stop-color="#002FA7"/><stop offset="1" stop-color="#0A1B5C"/></radialGradient>'
+       '<radialGradient id="slOrb1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#5B82FF" stop-opacity=".35"/><stop offset="1" stop-color="#5B82FF" stop-opacity="0"/></radialGradient>'
+       '<linearGradient id="slRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9FB6FF"/><stop offset=".5" stop-color="#4C74FF"/><stop offset="1" stop-color="#C9D5F2"/></linearGradient>'
+       '<linearGradient id="slTile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B57F0"/><stop offset="1" stop-color="#002FA7"/></linearGradient>'
+       '<linearGradient id="slTileR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F58483"/><stop offset="1" stop-color="#D94F4E"/></linearGradient>'
+       '<filter id="slGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+       '<filter id="slSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>'
+       '<filter id="slShadow" x="-20%" y="-30%" width="140%" height="180%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#020A2E" flood-opacity=".45"/></filter>'
+       '<marker id="slAh" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C9D5F2"/></marker>'
+       '<style>.slMover{}@media (prefers-reduced-motion:reduce){.slMover{display:none}}</style>'
+       '</defs>')
+    b=f'<rect width="{Wd}" height="{H}" rx="22" fill="url(#slBg)"/>'
+    b+=f'<circle cx="880" cy="70" r="220" fill="url(#slOrb1)"/><circle cx="90" cy="540" r="200" fill="url(#slOrb1)"/>'
+    b+=f'<circle cx="{cx}" cy="{cy}" r="{R+18}" fill="none" stroke="#FFFFFF" stroke-opacity=".05" stroke-width="1"/><circle cx="{cx}" cy="{cy}" r="{R-34}" fill="none" stroke="#FFFFFF" stroke-opacity=".06" stroke-width="1" stroke-dasharray="2 7"/>'
+    b+=T(44,58,"The service measurement loop",28,"#FFFFFF",600,f=SER)+T(44,88,"Ask at the moment of service, route low scores, find the themes, redesign, then measure again.",15,"#C9D5F2",500)
+    b+=f'<circle cx="{cx}" cy="{cy}" r="150" fill="url(#slHalo)"/>'
+    b+=f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="#FFFFFF" stroke-opacity=".10" stroke-width="16"/>'
+    b+=f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="url(#slRing)" stroke-width="4" filter="url(#slGlow)" opacity=".9"/>'
     for i in range(6):
-        a=math.radians(-90+i*60+30); a2=math.radians(-90+(i+1)*60-8)
-        b+=f'<path d="M{cx+R*math.cos(a):.1f} {cy+R*math.sin(a):.1f} A{R} {R} 0 0 1 {cx+R*math.cos(a2):.1f} {cy+R*math.sin(a2):.1f}" fill="none" stroke="{BLUE}" stroke-width="3" marker-end="url(#ah)"/>' if False else ""
-    for i,(n,a,c) in enumerate(nodes):
+        a=math.radians(-90+i*60+27); a2=math.radians(-90+i*60+33)
+        b+=f'<path d="M{cx+R*math.cos(a):.1f} {cy+R*math.sin(a):.1f} A{R} {R} 0 0 1 {cx+R*math.cos(a2):.1f} {cy+R*math.sin(a2):.1f}" fill="none" stroke="#C9D5F2" stroke-width="2" marker-end="url(#slAh)"/>'
+    b+=(f'<g class="slMover"><circle r="9" fill="#9FB6FF" filter="url(#slSoft)" opacity=".9"/><circle r="4" fill="#FFFFFF"/>'
+        f'<animateMotion dur="9s" repeatCount="indefinite" path="M{cx} {cy-R} A{R} {R} 0 1 1 {cx-0.01} {cy-R}"/></g>')
+    for i,(ic,a,c,hot) in enumerate(nodes):
         ang=math.radians(-90+i*60); x=cx+R*math.cos(ang); y=cy+R*math.sin(ang)
-        bw=250; bx=x-bw/2 + (70 if math.cos(ang)>0.3 else -70 if math.cos(ang)<-0.3 else 0); by=y-34
-        b+=r(bx,by,bw,68,14,W,BLUE if i in (3,) else LINE,2)+f'<circle cx="{bx+24}" cy="{by+34}" r="14" fill="{NAVY}"/>'+t(bx+24,by+39,n,13,W,800,"middle")+t(bx+46,by+30,a,15,NAVY,800)+t(bx+46,by+51,c,12,MUTE,500)
-    b+=f'<circle cx="{cx}" cy="{cy}" r="92" fill="{NAVY}"/>'+t(cx,cy-12,"Did it work",15,W,600,"middle")+t(cx,cy+8,"for the people",15,YEL,800,"middle")+t(cx,cy+28,"we serve?",15,YEL,800,"middle")
-    return svg(Wd,H,b,"A six-step loop: service happens, a short survey, the answer on the record, low scores routed, monthly review, redesign and measure again")
+        bw,bh=262,76; bx=x-bw/2+(78 if math.cos(ang)>0.3 else -78 if math.cos(ang)<-0.3 else 0); by=y-bh/2
+        b+=f'<g filter="url(#slShadow)"><rect x="{bx:.1f}" y="{by:.1f}" width="{bw}" height="{bh}" rx="16" fill="#FFFFFF"/></g>'
+        b+=f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw}" height="{bh}" rx="16" fill="none" stroke="{"#EB6665" if hot else "#DCE7FF"}" stroke-width="{2 if hot else 1}"/>'
+        tx,ty=bx+14,by+14
+        if hot: b+=f'<rect x="{tx-3:.1f}" y="{ty-3:.1f}" width="54" height="54" rx="15" fill="#EB6665" opacity=".25" filter="url(#slSoft)"/>'
+        b+=f'<rect x="{tx:.1f}" y="{ty:.1f}" width="48" height="48" rx="13" fill="url(#{"slTileR" if hot else "slTile"})"/>'
+        b+=f'<rect x="{tx+1:.1f}" y="{ty+1:.1f}" width="46" height="22" rx="12" fill="#FFFFFF" opacity=".12"/>'
+        b+=f'<g transform="translate({tx+10:.1f} {ty+10:.1f}) scale(1.17)" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICON[ic]}</g>'
+        b+=f'<circle cx="{tx+46:.1f}" cy="{ty+2:.1f}" r="10" fill="#0F1A3D" stroke="#FFFFFF" stroke-width="2"/>'+T(f"{tx+46:.1f}",f"{ty+6:.1f}",str(i+1),11,"#FFFFFF",700,"middle")
+        b+=T(f"{bx+76:.1f}",f"{by+34:.1f}",a,15.5,"#0F1A3D",700)+T(f"{bx+76:.1f}",f"{by+55:.1f}",c,12.5,"#5A6787",500)
+    b+=f'<circle cx="{cx}" cy="{cy}" r="104" fill="#2450E6" opacity=".35" filter="url(#slGlow)"/>'
+    b+=f'<circle cx="{cx}" cy="{cy}" r="96" fill="url(#slCore)" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1.5"/>'
+    b+=f'<ellipse cx="{cx-18}" cy="{cy-48}" rx="58" ry="26" fill="#FFFFFF" opacity=".08"/>'
+    b+=f'<g transform="translate({cx-11} {cy-62}) scale(.92)" fill="none" stroke="#C9D5F2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICON["ai"]}</g>'
+    b+=T(cx,cy-12,"Did it work",19,"#FFFFFF",600,"middle",SER)+T(cx,cy+12,"for the people",19,"#FFFFFF",600,"middle",SER)+T(cx,cy+36,"we serve?",19,"#FFFFFF",600,"middle",SER)
+    lab="A six-step loop: service happens, a short survey, the answer on the record, low scores routed to an owner, a monthly review where AI groups comments by cause, then redesign and measure again"
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {Wd} {H}" role="img" aria-label="{lab}">{d}{b}</svg>'
 
 def routing():
     Wd,H=1000,380; b=t(40,50,"How every score is routed in Salesforce",22,NAVY,800)
