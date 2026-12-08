@@ -58,7 +58,7 @@ def head(title, desc, url, extra="", img=None):
 <meta property="og:image" content="{img or SITE + '/share.png'}"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:wght@500;600&display=swap">
-<style>{CSS}{PHOTO_CSS}</style><link rel="stylesheet" href="/brand/scale.css">{extra}<link rel="stylesheet" href="/assets/depth.css?v=1"><link rel="stylesheet" href="/assets/footer.css?v=1"><link rel="stylesheet" href="/assets/header.css?v=1"></head><body>
+<style>{CSS}{PHOTO_CSS}</style><link rel="stylesheet" href="/brand/scale.css">{extra}<link rel="stylesheet" href="/assets/depth.css?v=2"><link rel="stylesheet" href="/assets/footer.css?v=1"><link rel="stylesheet" href="/assets/header.css?v=1"></head><body>
 <div class="sh"><div class="fam" role="navigation" aria-label="NPS Survey products"><div class="wrap"><span class="lbl">NPS Survey products</span><a href="/" aria-current="true"><span class="dot" aria-hidden="true"></span>For Salesforce <span class="tag">· native on AgentExchange</span></a><a href="https://app.npssurveys.com/?utm_source=npssurveys.com&amp;utm_medium=website&amp;utm_campaign=family&amp;utm_content=family_bar">CX360 Standalone <span class="tag">· any CRM or none</span> ↗</a><a class="help" href="/#switch">GetFeedback retires Dec 31 →</a></div></div>
 
 <div class="nav" role="banner"><div class="wrap">
