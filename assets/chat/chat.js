@@ -129,7 +129,8 @@
     ".npc{--b:#002FA7;--bd:#00227A;--ink:#0F1A3D;--mute:#5A6787;--line:#DCE3F5;--tint:#F4F7FF;font:15px/1.5 'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);position:fixed;right:20px;bottom:20px;z-index:2147483000}" +
     ".npc-l{width:60px;height:60px;border-radius:50%;border:0;background:var(--b);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,47,167,.35);transition:transform .15s}" +
     ".npc-l:hover{transform:scale(1.05)}.npc-l:focus-visible,.npc button:focus-visible,.npc a:focus-visible,.npc input:focus-visible,.npc textarea:focus-visible{outline:3px solid #8FB0FF;outline-offset:2px}" +
-    ".npc-l svg{width:30px;height:30px}" +
+    ".npc-l svg{width:30px;height:30px}.npc-l{padding:0;overflow:hidden;border:3px solid #fff;position:relative}.npc-l .npc-av{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}.npc-dot{position:absolute;right:2px;bottom:2px;width:13px;height:13px;border-radius:50%;background:#2BB673;border:2px solid #fff}" +
+    ".npc-orb .npc-av{width:62px;height:62px;border-radius:50%;object-fit:cover;display:block}.npc-h .npc-av{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;border:2px solid rgba(255,255,255,.7)}" +
     ".npc-tip{position:absolute;right:72px;bottom:10px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:9px 12px;white-space:nowrap;box-shadow:0 6px 18px rgba(15,26,61,.12);font-size:14px;cursor:pointer}" +
     ".npc-tip b{color:var(--b)}" +
     ".npc-p{position:absolute;right:0;bottom:76px;width:380px;max-width:calc(100vw - 32px);height:600px;max-height:calc(100vh - 110px);background:#fff;border-radius:16px;box-shadow:0 18px 50px rgba(15,26,61,.25);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line)}" +
@@ -167,6 +168,7 @@
     "@media (max-width:720px){body:has(.mcta) .npc:not(.open){bottom:calc(84px + env(safe-area-inset-bottom))}}" +
     "@media (max-width:480px){.npc{right:12px;bottom:12px}.npc-p{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;border-radius:0;border:0}.npc-tip{display:none}}";
 
+  var AV = '<img class="npc-av" src="https://npssurveys.com/brand/iris/iris-avatar-256.webp" alt="" width="128" height="128">';
   var LOOP = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M31.07 77.03 A33 33 0 1 1 68.93 77.03" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round"/><circle cx="50" cy="83" r="7.5" fill="currentColor"/></svg>';
 
   // ---------- DOM ----------
@@ -176,14 +178,14 @@
     root = document.createElement("div"); root.className = "npc";
     root.innerHTML =
       '<div class="npc-tip" hidden role="button" tabindex="0">Questions? <b>Ask Iris</b>, our AI agent</div>' +
-      '<section class="npc-p" hidden role="dialog" aria-label="Chat with Iris, the NPS Survey CX OS AI agent">' +
-      '<div class="npc-h"><div class="npc-t"><b>Iris</b><span>AI CX Agent · NPS Survey CX OS</span></div><button class="npc-x" type="button" aria-label="Close chat">&times;</button></div>' +
-      '<div class="npc-hero" aria-hidden="true"><div class="npc-orb">' + LOOP + '</div><div><b>Hi, I\'m Iris.</b><span>The AI agent inside NPS Survey CX OS. Ask me anything, or let me book you time with our team.</span></div></div>' +
+      '<section class="npc-p" hidden role="dialog" aria-label="Chat with Iris, the NPS Survey CX OS AI customer success agent">' +
+      '<div class="npc-h">' + AV + '<div class="npc-t"><b>Iris</b><span>AI customer success agent</span></div><button class="npc-x" type="button" aria-label="Close chat">&times;</button></div>' +
+      '<div class="npc-hero" aria-hidden="true"><div class="npc-orb">' + AV + '</div><div><b>Hi, I\'m Iris.</b><span>The AI customer success agent inside NPS Survey CX OS. Ask me anything, or let me book you time with our team.</span></div></div>' +
       '<div class="npc-m" aria-live="polite"></div>' +
       '<form class="npc-f"><label for="npc-in" style="position:absolute;left:-9999px">Type your question</label><textarea id="npc-in" rows="1" placeholder="Ask Iris a question" maxlength="600"></textarea><button type="submit">Send</button></form>' +
       '<div class="npc-foot">Iris is an AI and can make mistakes. By continuing, you agree to our ' + link("https://saleshub.info/privacy-policy", "privacy policy") + '. Conversations may be saved to help us follow up.</div>' +
       '</section>' +
-      '<button class="npc-l" type="button" aria-label="Open chat" aria-expanded="false">' + LOOP + '</button>';
+      '<button class="npc-l" type="button" aria-label="Chat with Iris" aria-expanded="false">' + AV + '<span class="npc-dot" aria-hidden="true"></span></button>';
     document.body.appendChild(root);
     panel = root.querySelector(".npc-p"); list = root.querySelector(".npc-m"); input = root.querySelector("textarea"); tip = root.querySelector(".npc-tip");
     var launcher = root.querySelector(".npc-l");
@@ -215,7 +217,7 @@
     if (open) {
       if (!state.greeted) {
         state.greeted = true;
-        bot({ html: "Hi, I'm Iris, the AI agent inside NPS Survey CX OS. I can answer questions about the platform, pricing and setup, or connect you with our team. What would you like to know?", chips: ["How does it work?", "Pricing", "Book a demo", "Talk to a person"] });
+        bot({ html: "Hi, I'm Iris, the AI customer success agent inside NPS Survey CX OS. I can answer questions about the platform, pricing and setup, or connect you with our team. What would you like to know?", chips: ["How does it work?", "Pricing", "Book a demo", "Talk to a person"] });
       }
       if (!quiet) { track("chat_open", { page: location.pathname }); setTimeout(function () { input.focus(); }, 50); }
       list.scrollTop = list.scrollHeight;
