@@ -89,6 +89,17 @@ footer{padding:32px 0;font-size:14px;color:var(--muted)}
   .trow{grid-template-columns:1fr;gap:8px}
   .s-display{font-size:44px}.s-h1{font-size:40px}.s-h2{font-size:32px}
 }
+/* iris */
+.iris{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;margin-top:40px;align-items:start}
+.iris img.portrait{width:100%;height:auto;border-radius:var(--radius-lg);box-shadow:0 30px 70px -30px rgba(0,47,167,.35);display:block}
+.iris dl{display:grid;grid-template-columns:120px 1fr;gap:14px 20px;margin:0}
+.iris dt{font:600 14px/1.5 var(--font-sans);color:var(--muted)}
+.iris dd{margin:0;font-size:16px}
+.iris .line{font:600 24px/1.3 var(--font-serif);color:var(--klein-800)}
+.iris .line span{color:var(--klein-600)}
+.iris-video{width:100%;max-width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;border-radius:var(--radius-lg);margin-top:48px;display:block;background:var(--klein-100)}
+.iris-badge{margin-top:28px;height:96px;width:auto}
+@media (max-width:900px){.iris{grid-template-columns:1fr}.iris dl{grid-template-columns:1fr;gap:4px}.iris dd{margin-bottom:10px}}
 </style>
 <link rel="stylesheet" href="/assets/footer.css?v=1">
 <link rel="stylesheet" href="/assets/header.css?v=1">
@@ -203,6 +214,36 @@ footer{padding:32px 0;font-size:14px;color:var(--muted)}
   <div class="btns"><div class="ondark"><span class="btn cta">Start 15-day free trial</span><span class="btn ghost">Book a demo</span></div></div>
 </div></section>
 
+<section id="iris"><div class="wrap">
+  <div class="kicker">Brand agent</div>
+  <h2>Iris, our AI customer success agent</h2>
+  <p class="lead">Iris is the one face and one voice of NPS Survey CX OS. She appears in our ads, videos, emails, website and product, always the same way.</p>
+  <div class="iris">
+    <img class="portrait" src="iris/iris-portrait-1600.webp" width="1600" height="1600" alt="Iris, the AI customer success agent of NPS Survey CX OS, on a light Klein Blue background">
+    <div>
+      <p class="line">Every company follows up on leads. <span>Iris makes sure you follow up on customers.</span></p>
+      <dl style="margin-top:28px">
+        <dt>Name</dt><dd>Iris</dd>
+        <dt>Title</dt><dd>AI customer success agent. Never "assistant", "bot" or "survey tool".</dd>
+        <dt>Voice</dt><dd>Heart: warm, calm and clear. Every video uses it.</dd>
+        <dt>Look</dt><dd>This portrait only, on clean light Klein Blue. No other backgrounds, no floating panels, no edits to her face.</dd>
+        <dt>Speaking</dt><dd>In videos and in the product she speaks as "I". Our copy talks about her as "Iris".</dd>
+        <dt>Honesty</dt><dd>Iris is AI and we say so. She is never shown as an employee or a customer.</dd>
+      </dl>
+      <img class="iris-badge" src="iris/iris-badge-1200.png" width="1200" height="360" alt="Iris name badge">
+    </div>
+  </div>
+  <video class="iris-video" controls preload="none" playsinline poster="iris/meet-iris-poster.jpg"><source src="iris/meet-iris-30s-1080p.mp4" type="video/mp4"></video>
+  <div class="dl">
+    <a class="btn sec" href="iris/iris-portrait-3840.jpg" download>Portrait, 4K</a>
+    <a class="btn sec" href="iris/iris-avatar-circle-2048.png" download>Avatar, circle</a>
+    <a class="btn sec" href="iris/iris-badge-3000x900.png" download>Name badge</a>
+    <a class="btn sec" href="iris/iris-meet-16x9-3840x2160.jpg" download>Ad 16:9, 4K</a>
+    <a class="btn sec" href="iris/iris-meet-4x5-2160x2700.jpg" download>Ad 4:5</a>
+    <a class="btn sec" href="iris/iris-meet-9x16-2160x3840.jpg" download>Ad 9:16</a>
+    <a class="btn sec" href="iris/meet-iris-30s-4k-16x9.mp4" download>Meet Iris video, 4K</a>
+  </div>
+</div></section>
 <section id="rules"><div class="wrap">
   <div class="kicker">Rules</div>
   <h2>How we use it</h2>
