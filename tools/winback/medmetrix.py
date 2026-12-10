@@ -25,8 +25,9 @@ d['HERO'] = hero(SLUG, NAME,
      ('We do the upgrade', 'Sandbox first, then production after hours.')])
 d['HERO'] = d['HERO'].replace('Book a 30-minute walkthrough</a>', 'Book a walkthrough</a>').replace('medmetrix_winback', 'medmetrix_upgrade')
 d['HERO'] = re.sub(r'(<a class="btn btn-cta" href=")[^"]+(">)[^<]+', r'\1#try\2Try the demo', d['HERO'])
-d['NOTE'] = note('For Ken and Client Services', 'You helped shape this product. Here is where it is now.',
-    ['Med-Metrix was one of our first customers, and your feedback made NPS Survey better. Version 2.6 is our biggest release so far.',
+d['NOTE'] = note('For Ken and Client Services', 'Thank you. You helped shape this product.',
+    ['<b>Ken,</b> in your AppExchange review you wrote that we \u201cimplemented many of our changes and suggestions.\u201d Those suggestions made NPS Survey better for every customer, and we have not forgotten it.',
+     'Version 2.6 is our biggest release so far, and we would like Med-Metrix to have all of it, with us doing the work.',
      'The demo below follows one client answer from the survey to the report. Start with a low score, because that is where it helps most.'],
     [('1', 'place to see who was asked, who answered and how they scored'), ('6', 'ready-made roles, so each person sees the screens they need'), ('131', 'survey templates to start from')])
 d['P1LEAD'] = '      <p class="lead">The annual client survey is the place to start. The same setup can also ask one short question after a support request, an implementation or a training session.</p>'
@@ -106,8 +107,23 @@ d['OFFER'] = '''  <section class="offer card">
     link('/files/docs/NPS-Survey-CX-OS-Dashboards-Responses-Close-the-Loop-Guide.pdf', 'Dashboards, responses and Close the Loop (PDF)'),
     link('/files/docs/NPS-Survey-CX-OS-Survey-Scheduler-and-Reminders.pdf', 'Survey scheduler and reminders (PDF)'),
     link('/files/docs/NPS-Survey-CX-OS-Getting-Started-Guide.pdf', 'Getting started guide (PDF)'),
-    link('/whats-new/', 'What is new in 2.6'),
+    link('/whats-new/', 'What is new in 2.6') + '</li>\n          <li>' + link('/release-notes/', 'Release notes'),
     link('/help/', 'Help Center'))
+d['OFFER'] = '''  <section class="card caps-card">
+    <p class="kicker">Our thank-you to Med-Metrix</p>
+    <h2>What we will do for you, at no extra charge</h2>
+    <div class="caps">
+%s
+    </div>
+  </section>
+
+''' % '\n'.join('      <div class="cap"><h3>%s</h3><p>%s</p></div>' % x for x in [
+    ('Upgrade you', 'We install the new version and test it. Nothing for your team to install.'),
+    ('Deliver your report', 'We set up the response, promoter and detractor report and check it on your own survey data.'),
+    ('Build your next annual survey', 'We set it up with Client Services and test it before any client sees it.'),
+    ('Set up dashboards and access', 'Each person on your team gets the right view and the right permissions.'),
+    ('Summarize the results', 'After the survey closes, you get a one-page summary to share with leadership.'),
+    ('Stay in touch', 'A short check-in every quarter, so small problems get fixed early.')]) + d['OFFER']
 d['FOOTER'] = footer(NAME)
 J = jsdata(('Riverbend Regional Hospital', 'Patient intake', 'Dana Brooks', 'VP, Revenue Cycle'),
     [['Patient intake', 55], ['Revenue integrity', 49], ['Revenue collection', 46], ['Business insights', 58]],
