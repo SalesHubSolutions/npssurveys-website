@@ -1468,6 +1468,27 @@ h1,h2,h3,.h2{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600}
 .card h3,.f h3,.step h3,.lc h3,.sol h3,.plan h3,.track h3,.ed h3,.leadbox h3,.hs h3,.cap h3,.story h3,.nx-copy h3,.nx-opt h3,.doc h3,.t h3{font-size:22px;line-height:1.25}
 .btn{font-size:15px;font-weight:600}
 footer .wrap{font-size:14px}
+/* AI section: branded Klein depth, no black (Dec 10) */
+.nx-ai{background:radial-gradient(900px 520px at 50% 0%,rgba(64,110,255,.55),transparent 65%),radial-gradient(700px 500px at 100% 100%,rgba(31,79,204,.45),transparent 70%),linear-gradient(180deg,#002FA7 0%,#00227D 100%);color:#fff}
+.nx-ai h2{color:#fff}.nx-ai h2 span{color:#BFD0FF}
+.nx-ai>.wrap>p{color:#D6E0FF}
+.nx-glowrow{display:flex;justify-content:center;align-items:center;gap:18px;margin:0 auto 26px}
+.nx-glowrow .nx-glow{margin:0}
+.nx-glowiris{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 0 1px rgba(142,168,255,.5),0 0 40px 8px rgba(64,110,255,.55),0 0 110px 30px rgba(0,47,167,.35)}
+.nx-ai .nx-aibox,.nx-ai .nx-iris{background:#fff;border:0;border-radius:24px;padding:28px;box-shadow:0 30px 70px -30px rgba(0,10,60,.6);color:#0F1A3D}
+.nx-ai .nx-aih{color:#5A6787}
+.nx-ai .nx-aitag{color:#002FA7}
+.nx-ai .nx-bars p{color:#0F1A3D}
+.nx-ai .nx-bars i{background:#EEF2FC}
+.nx-ai .nx-them{background:#EEF2FC;color:#0F1A3D}
+.nx-ai .nx-iris-m{background:#002FA7;color:#fff;box-shadow:0 10px 24px -10px rgba(0,47,167,.6)}
+.nx-ai .nx-c2{border:1.5px solid #002FA7;color:#002FA7;background:#fff;font-weight:600}
+.nx-ai .nx-booked{background:#EAF5F3;border:1px solid #BFE0DA}
+.nx-ai .nx-booked b{color:#267A72}
+.nx-ai .nx-booked b::before{content:"\2713";display:inline-grid;place-items:center;width:18px;height:18px;margin-right:8px;border-radius:50%;background:#267A72;color:#fff;font-size:11px;vertical-align:1px}
+.nx-ai .nx-booked span{color:#5A6787}
+@media (max-width:600px){.nx-glowrow{gap:12px}.nx-glowiris,.nx-glowrow .nx-glow{width:60px;height:60px}}
+
 footer h4{font-size:13px;font-weight:600;letter-spacing:.08em}
 footer .legal{font-size:13px}
 
@@ -2019,15 +2040,15 @@ V["intelligence"] = () => `${heroP("CX Intelligence suite", "AI that reads every
  <div class="nx-ccgrid"><div class="nx-ccx nx-ov"><span class="nx-cci">${ic("grid",20)}</span><b>Overview</b><small>Open follow-ups</small></div><div class="nx-ccx"><span class="nx-cci">${ic("users",20)}</span><b>Customer</b><small>NPS, 30 days</small></div><div class="nx-ccx"><span class="nx-cci">${ic("shield",20)}</span><b>Service</b><small class="nx-okt">Closed on time</small></div><div class="nx-ccx"><span class="nx-cci">${ic("chart",20)}</span><b>Sales</b><small>Revenue at risk</small></div><div class="nx-ccx"><span class="nx-cci">${ic("chat",20)}</span><b>Marketing</b><small>Sentiment index</small></div><div class="nx-ccx"><span class="nx-cci">${ic("heart",20)}</span><b>Employee</b><small>eNPS</small></div></div>
 </div></section>
 <section class="nx-ai"><div class="wrap">
- <div class="nx-glow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2z" fill="currentColor"/><path d="M19 15.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" fill="currentColor" opacity=".8"/></svg></div>
+ <div class="nx-glowrow"><img class="nx-glowiris" src="/brand/iris/iris-avatar-256.webp" width="76" height="76" alt="Iris, AI customer success agent"><div class="nx-glow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2z" fill="currentColor"/><path d="M19 15.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" fill="currentColor" opacity=".8"/></svg></div></div>
  <h2>AI reads every comment.<br><span>You read the answer.</span></h2>
  <p>AI turns a month of comments into a few clear themes, and Iris, your AI agent, answers customers and books the callback.</p>
  <div class="nx-aigrid"><div class="nx-aibox" role="img" aria-label="Product illustration with sample data: themes from customer comments ranked by share">
   <div class="nx-aih"><span>What customers said this month</span><span class="nx-aitag"><span class="nx-mini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2z" fill="currentColor"/><path d="M19 15.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" fill="currentColor" opacity=".8"/></svg></span>AI summary</span></div>
-  <div class="nx-bars"><div><p><span>Billing errors</span><b>34%</b></p><i><em style="width:34%;background:#EB6665"></em></i></div><div><p><span>Easy onboarding</span><b>28%</b></p><i><em style="width:28%;background:#5FC0B4"></em></i></div><div><p><span>Slow support replies</span><b>22%</b></p><i><em style="width:22%;background:#A9B3C7"></em></i></div><div><p><span>Helpful account team</span><b>16%</b></p><i><em style="width:16%;background:#8EA8FF"></em></i></div></div>
+  <div class="nx-bars"><div><p><span>Billing errors</span><b>34%</b></p><i><em style="width:34%;background:#EB6665"></em></i></div><div><p><span>Easy onboarding</span><b>28%</b></p><i><em style="width:28%;background:#267A72"></em></i></div><div><p><span>Slow support replies</span><b>22%</b></p><i><em style="width:22%;background:#687385"></em></i></div><div><p><span>Helpful account team</span><b>16%</b></p><i><em style="width:16%;background:#002FA7"></em></i></div></div>
  </div>
 <div class="nx-iris" role="img" aria-label="Iris, the AI agent, answers a customer and books a callback">
-  <div class="nx-aih"><span class="nx-aitag"><img src="/brand/iris/iris-avatar-256.webp" alt="" width="22" height="22" style="width:22px;height:22px;border-radius:50%;object-fit:cover;flex:none;margin-right:6px;vertical-align:middle">Iris · AI customer success agent</span><span>on your site and survey pages</span></div>
+  <div class="nx-aih"><span class="nx-aitag"><img src="/brand/iris/iris-avatar-256.webp" alt="" width="28" height="28" style="width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none;margin-right:8px;vertical-align:middle">Iris · AI customer success agent</span><span>on your site and survey pages</span></div>
   <div class="nx-msg nx-them">I was charged twice this month and nobody called me back.</div>
   <div class="nx-msg nx-iris-m">I'm sorry about that. I've flagged it as urgent for your account manager, Dana. Want a call back today?</div>
   <div class="nx-chipsrow"><span class="nx-c2">Talk to someone now</span><span class="nx-c2">Book a callback</span></div>
