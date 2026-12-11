@@ -23,8 +23,8 @@ def base(dark=False,n=None):
     if n: 
         t=f'{n} / 7'; f=font('Sans-SemiBold',22*S); d.text((W-M-d.textlength(t,font=f),M+20*S),t,font=f,fill=(200,213,255) if dark else MUTED)
     f=font('Sans-SemiBold',22*S); d.text((M,H-M-24*S),'npssurveys.com',font=f,fill='white' if dark else KLEIN)
-    if not dark:
-        t='Swipe  →'; d.text((W-M-d.textlength(t,font=f),H-M-24*S),t,font=f,fill=MUTED)
+    if n and n<7:
+        t='Swipe  →'; d.text((W-M-d.textlength(t,font=f),H-M-24*S),t,font=f,fill=YEL if dark else MUTED)
     return img,d
 def head(d,y,lines,dark=False,size=72):
     f=font('Serif-SemiBold',size*S)
@@ -48,23 +48,23 @@ img,d=base(True)
 y=kick(img,M+170*S,'Explained in 60 seconds',True,T)
 y=head(d,y,['What is NPS,','and what do','you do with it?'],True,70)
 y=body(d,y+20*S,'The one customer question every CX team asks, the simple math behind it, and the part most teams skip.',True,30,560*S)
-place_iris(img,880*S,W*.80,H-120*S)
+place_iris(img,960*S,W*.80,H)
 d=ImageDraw.Draw(img); f=font('Sans-SemiBold',26*S); d.text((M,H-M-80*S),'Swipe  →',font=f,fill=YEL)
 pages.append(img)
 # 2 the question
-img,d=base(False,2)
-y=kick(img,M+170*S,'Step 1  ·  Ask one question')
-y=head(d,y,['"How likely are you','to recommend us to','a friend or colleague?"'],False,62)
-y=body(d,y+20*S,'Customers answer on a scale from 0 (not at all likely) to 10 (extremely likely).')
+img,d=base(True,2)
+y=kick(img,M+170*S,'Step 1  ·  Ask one question',True)
+y=head(d,y,['"How likely are you','to recommend us to','a friend or colleague?"'],True,62)
+y=body(d,y+20*S,'Customers answer on a scale from 0 (not at all likely) to 10 (extremely likely).',True)
 y=scale(img,d,y+60*S)
 ph=Image.open(P+'brand/photos/team-meeting.jpg').convert('RGB'); pw=W-2*M; phh=H-M-90*S-(y+90*S)
 img.alpha_composite(_round(_cover(ph,pw,phh,.5,.5),28*S),(M,y+80*S)); d=ImageDraw.Draw(img)
-d.text((M,y+20*S),'Not at all likely',font=font('Sans-Regular',22*S),fill=MUTED); t='Extremely likely'; f=font('Sans-Regular',22*S); d.text((W-M-d.textlength(t,font=f),y+20*S),t,font=f,fill=MUTED)
+d.text((M,y+20*S),'Not at all likely',font=font('Sans-Regular',22*S),fill=(200,213,255)); t='Extremely likely'; f=font('Sans-Regular',22*S); d.text((W-M-d.textlength(t,font=f),y+20*S),t,font=f,fill=(200,213,255))
 pages.append(img)
 # 3 three groups
-img,d=base(False,3)
-y=kick(img,M+170*S,'Step 2  ·  Sort the answers')
-y=head(d,y,['Three groups,','three stories.'],False,72)
+img,d=base(True,3)
+y=kick(img,M+170*S,'Step 2  ·  Sort the answers',True)
+y=head(d,y,['Three groups,','three stories.'],True,72)
 y=scale(img,d,y+40*S)+40*S
 for c,n,r,t in [(R,'Detractors','0 to 6','Unhappy. Likely to leave, and to tell others.'),(GR,'Passives','7 to 8','Satisfied, not loyal. Easy to lose to a competitor.'),(T,'Promoters','9 to 10','Loyal fans. They renew, buy more and refer.')]:
     d.rounded_rectangle((M,y,W-M,y+150*S),24*S,fill='white'); d.rounded_rectangle((M,y,M+14*S,y+150*S),7*S,fill=c)
@@ -72,10 +72,10 @@ for c,n,r,t in [(R,'Detractors','0 to 6','Unhappy. Likely to leave, and to tell 
     d.text((M+44*S,y+84*S),t,font=font('Sans-Regular',25*S),fill=MUTED); y+=172*S
 pages.append(img)
 # 4 math
-img,d=base(False,4)
-y=kick(img,M+170*S,'Step 3  ·  Do the math')
-y=head(d,y,['% Promoters','minus % Detractors.'],False,72)
-y=body(d,y+16*S,'Passives count in the total, but not in the score. The result runs from -100 to +100.')
+img,d=base(True,4)
+y=kick(img,M+170*S,'Step 3  ·  Do the math',True)
+y=head(d,y,['% Promoters','minus % Detractors.'],True,72)
+y=body(d,y+16*S,'Passives count in the total, but not in the score. The result runs from -100 to +100.',True)
 y+=50*S; d.rounded_rectangle((M,y,W-M,y+520*S),30*S,fill='white')
 dial=Image.open(P+'brand/dials/dial-nps-2048.png').convert('RGBA'); dw=420*S; dial=dial.resize((dw,int(dial.height*dw/dial.width)),Image.LANCZOS)
 img.alpha_composite(dial,(M+50*S,y+60*S)); d=ImageDraw.Draw(img)
@@ -86,10 +86,10 @@ d.line((xx,yy+6*S,W-M-50*S,yy+6*S),fill=(220,226,240),width=3*S)
 d.text((xx,yy+30*S),'57 - 15 =',font=font('Sans-Regular',30*S),fill=NAVY); fv=font('Serif-SemiBold',64*S); d.text((W-M-50*S-d.textlength('+42',font=fv),yy+14*S),'+42',font=fv,fill=T)
 pages.append(img)
 # 5 good score
-img,d=base(False,5)
-y=kick(img,M+170*S,'Step 4  ·  Read the score')
-y=head(d,y,['Is my score good?'],False,72)
-y=body(d,y+16*S,'A rough guide. Your best benchmark is your own trend, and peers in your industry.')
+img,d=base(True,5)
+y=kick(img,M+170*S,'Step 4  ·  Read the score',True)
+y=head(d,y,['Is my score good?'],True,72)
+y=body(d,y+16*S,'A rough guide. Your best benchmark is your own trend, and peers in your industry.',True)
 y+=50*S
 for rng,lab,c in [('Below 0','More detractors than promoters. Fix this first.',R),('0 to 30','Healthy, with room to grow.',GR),('30 to 50','Strong. Customers are actively recommending you.',T),('Above 50','Excellent. Protect it.',T)]:
     d.rounded_rectangle((M,y,W-M,y+130*S),24*S,fill='white'); fr=font('Serif-SemiBold',40*S); d.text((M+36*S,y+36*S),rng,font=fr,fill=c)
@@ -100,7 +100,7 @@ img,d=base(True,6)
 y=kick(img,M+170*S,'The part most teams skip',True)
 y=head(d,y,['The score is','not the point.','The follow-up is.'],True,72)
 y=body(d,y+16*S,'Every detractor should get a call within two business days. Iris, our AI customer success agent, makes sure that happens: owner, due date, and a check that it worked.',True,28,560*S)
-place_iris(img,800*S,W*.82,H-120*S)
+place_iris(img,880*S,W*.82,H)
 d=ImageDraw.Draw(img)
 x=M; yy=y+50*S; cW=470*S
 d.rounded_rectangle((x,yy,x+cW,yy+270*S),26*S,fill='white'); d.text((x+26*S,yy+24*S),'LOW SCORE  ·  FOLLOW-UP',font=font('Sans-Bold',18*S),fill=NAVY)
