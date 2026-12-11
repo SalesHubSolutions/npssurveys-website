@@ -23,8 +23,7 @@ def _shadow(img,x,y,w,h,S):
     W,H=img.size; sh=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(sh).rounded_rectangle((x,y+16*S,x+w,y+h+16*S),26*S,fill=(0,10,60,110)); img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(22*S)))
 def build(out,kicker,head,body,card,cta_url_text,qr_url,qr_label,kdot=(235,102,101),hsize=62):
     S=2; W,H=1080*S,1350*S
-    img=bgg(W,H,cx=.62,cy=.55,hx=W*.70,hy=H*.60,hr=W*.36).convert('RGBA')
-    img.alpha_composite(Image.new('RGBA',(W,H),(0,30,120,150)))
+    img=klein_bg(W,H)
     d=ImageDraw.Draw(img); M=64*S
     logo(img,(M,M),300*S,white=True)
     b=Image.open('/home/claude/npssurveys-website/brand/partners/badges/agentexchange-h-960.png').convert('RGBA')
@@ -67,8 +66,7 @@ def _cover(im,w,h,fx=.5,fy=.35):
 def build_human(out,kicker,head,body,photo,screen,crop,cta_url_text,qr_url,qr_label,kdot=(235,102,101),hsize=58,pfx=.5,pfy=.3):
     # 1x canvas (photos are 800px wide; keep them at native size, no upscaling)
     S=2; W,H=1080*S,1350*S
-    img=bgg(W,H,cx=.75,cy=.5,hx=W*.7,hy=H*.6,hr=W*.4).convert('RGBA')
-    img.alpha_composite(Image.new('RGBA',(W,H),(0,30,120,150)))
+    img=klein_bg(W,H)
     d=ImageDraw.Draw(img); M=64*S
     logo(img,(M,M),300*S,white=True)
     b=Image.open('/home/claude/npssurveys-website/brand/partners/badges/agentexchange-h-960.png').convert('RGBA')
@@ -112,3 +110,21 @@ def build_human(out,kicker,head,body,photo,screen,crop,cta_url_text,qr_url,qr_la
     d.rounded_rectangle((qx,qy,qx+qp+28*S,qy+qp+28*S+34*S),18*S,fill='white'); img.paste(qi,(qx+14*S,qy+14*S)); d=ImageDraw.Draw(img)
     lf=font('Sans-SemiBold',13*S); d.text((qx+14*S+(qp-d.textlength(qr_label,font=lf))/2,qy+qp+20*S),qr_label,font=lf,fill=NAVY)
     img.convert('RGB').resize((1080,1350),Image.LANCZOS).save(out,quality=92,subsampling=0)
+
+def klein_bg(W,H,glow=(.18,.08),deep=(.95,.95)):
+    import numpy as np
+    y,x=np.mgrid[0:H,0:W].astype(np.float32)
+    base=np.array([0,47,167],np.float32)       # Klein Blue
+    hi=np.array([38,88,222],np.float32)        # lit Klein
+    lo=np.array([4,26,118],np.float32)         # deep Klein
+    d1=np.sqrt(((x/W-glow[0])*1.0)**2+((y/H-glow[1])*1.2)**2); a=np.clip(1-d1/0.85,0,1)**1.6
+    d2=np.sqrt(((x/W-deep[0]))**2+((y/H-deep[1]))**2); b=np.clip(1-d2/0.9,0,1)**1.4
+    c=base[None,None,:]*(1-a[...,None])+hi[None,None,:]*a[...,None]
+    c=c*(1-b[...,None]*.8)+lo[None,None,:]*(b[...,None]*.8)
+    img=Image.fromarray(np.clip(c,0,255).astype('uint8'),'RGB').convert('RGBA')
+    # faint Loop arcs for depth
+    rg=Image.new('RGBA',(W,H),(0,0,0,0)); r=ImageDraw.Draw(rg); s=W/1080
+    for cx,cy,rad,w,al in [(W*1.05,H*.62,W*.55,int(34*s),20),(W*1.05,H*.62,W*.40,int(20*s),14),(-W*.1,H*.05,W*.32,int(24*s),14)]:
+        r.ellipse((cx-rad,cy-rad,cx+rad,cy+rad),outline=(255,255,255,al),width=w)
+    img.alpha_composite(rg)
+    return img

@@ -6,7 +6,7 @@ R=(235,102,101); GR=(150,160,175); T=(38,122,114); LB=(238,242,252)
 pages=[]
 def base(dark=False,n=None):
     if dark:
-        img=bgg(W,H,cx=.6,cy=.5,hx=W*.7,hy=H*.6,hr=W*.4).convert('RGBA'); img.alpha_composite(Image.new('RGBA',(W,H),(0,30,120,150)))
+        img=klein_bg(W,H)
     else:
         img=Image.new('RGBA',(W,H),LB+(255,))
         # abstract depth: soft blue glow + faint Loop rings
