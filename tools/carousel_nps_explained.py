@@ -9,6 +9,15 @@ def base(dark=False,n=None):
         img=bgg(W,H,cx=.6,cy=.5,hx=W*.7,hy=H*.6,hr=W*.4).convert('RGBA'); img.alpha_composite(Image.new('RGBA',(W,H),(0,30,120,150)))
     else:
         img=Image.new('RGBA',(W,H),LB+(255,))
+        # abstract depth: soft blue glow + faint Loop rings
+        for (bx,col,al) in [((W*.45,-H*.25,W*1.45,H*.55),(150,175,245),170),((-W*.5,H*.62,W*.45,H*1.4),(175,195,250),140)]:
+            m=Image.new('L',(W//4,H//4),0); ImageDraw.Draw(m).ellipse(tuple(v/4 for v in bx),fill=al)
+            m=m.filter(ImageFilter.GaussianBlur(60)).resize((W,H),Image.BILINEAR)
+            lay=Image.new('RGBA',(W,H),col+(0,)); lay.putalpha(m); img.alpha_composite(lay)
+        rg=Image.new('RGBA',(W,H),(0,0,0,0)); r=ImageDraw.Draw(rg)
+        for k,(cx,cy,rad) in enumerate([(W*1.02,H*.08,W*.42),(W*1.02,H*.08,W*.30),(-W*.05,H*1.0,W*.38)]):
+            r.ellipse((cx-rad,cy-rad,cx+rad,cy+rad),outline=(0,47,167,16),width=int(18*S))
+        img.alpha_composite(rg)
     logo(img,(M,M),260*S,white=dark)
     d=ImageDraw.Draw(img)
     if n: 
