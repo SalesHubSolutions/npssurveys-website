@@ -101,6 +101,19 @@ footer a{color:var(--blue)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .hero,.final{background:#002FA7}
+/* Iris + money sections (Dec 2026, ad landing) */
+.heroimg img{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 30px 70px -30px rgba(0,8,40,.7);border:1px solid rgba(255,255,255,.18)}
+.vid.demo{max-width:900px;margin:24px auto 28px}
+.kick{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#002FA7;margin:0 0 8px;text-align:center}
+.money .kick{text-align:left}
+figure.wide{margin:28px 0 0}figure.wide img{width:100%;height:auto;border-radius:18px;display:block;box-shadow:0 30px 60px -30px rgba(0,47,167,.45)}
+.ctas.center{justify-content:center;margin-top:24px}
+.money{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.money figure{margin:0}.money figure img{width:100%;height:auto;border-radius:18px;display:block;box-shadow:0 30px 60px -30px rgba(0,47,167,.45)}
+.calc{background:#fff;border:1px solid #DCE4F7;border-left:5px solid #FFD43B;border-radius:12px;padding:16px 18px;margin:18px 0 22px}
+.calc b{color:#0F1A3D}.calc span{display:block;margin-top:6px;color:#33405F}.calc small{display:block;margin-top:6px;color:#5E6B98}
+.gfbar{background:#FFF7D6;border-top:1px solid #F3E2A0;border-bottom:1px solid #F3E2A0;padding:14px 0;text-align:center;font-size:15px;color:#3A3100}.gfbar a{color:#002FA7;font-weight:700}
+@media (max-width:900px){.money{grid-template-columns:1fr;gap:24px}}
 
 /* Brand type: IBM Plex Serif headlines, IBM Plex Sans text (Nov 2026) */
 h1,h2,.h2{font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif!important;font-weight:600!important;letter-spacing:-.012em!important}
@@ -149,16 +162,38 @@ h1,h2,.h2{font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif!important
   </div>
   <p class="fine">Rated 5 stars on Salesforce AppExchange. Your data never leaves your org.<br>Offer for new customers who sign an annual plan by December 31, 2026. <a href="#terms" style="color:#fff">Offer terms</a></p>
  </div>
- <div class="vid"><video controls preload="none" playsinline poster="/files/NPS-CXOS-Loop-Demo-poster.jpg"><source src="/files/NPS-CXOS-Loop-Demo-1080p.mp4" type="video/mp4"><track kind="captions" src="/files/NPS-CXOS-Loop-Demo.vtt" srclang="en" label="English"></video></div>
+ <div class="heroimg"><img src="/start/hero-every-answer-owner.jpg" alt="Every unhappy answer gets an owner: follow-ups with owners and steps, and account health with a weighted NPS dial" width="1005" height="820" fetchpriority="high"></div>
 </div></section>
 
 <div class="proof"><div class="wrap">
  <span><b>100%</b> native to Salesforce</span><span><b>NPS, CSAT, CES</b> and custom forms</span><span><b>AI</b> reads every comment</span><span>Passed AppExchange security review</span>
 </div></div>
 
+<section class="band" id="iris"><div class="wrap">
+ <p class="kick">Meet Iris</p>
+ <h2>One AI agent for your whole customer experience</h2>
+ <p class="sub">Iris, your AI customer success agent, reads every survey answer, review and chat, then drafts the follow-up, flags accounts at risk and sends you a weekly digest. She lives in your Salesforce org and every change waits for your OK.</p>
+ <figure class="wide"><img loading="lazy" src="/start/meet-iris-1920.jpg" alt="Iris takes in surveys, Google reviews, Salesforce records, chats and help articles and turns them into follow-ups, at-risk accounts, feedback themes, a weekly digest and promoter referrals" width="1920" height="1080"></figure>
+ <div class="ctas center"><a class="btn blue" data-appx="iris" href="#">Try Iris free for 15 days</a></div>
+</div></section>
+
+<section class="band tint" id="money"><div class="wrap money">
+ <div>
+  <p class="kick">The money</p>
+  <h2>See which renewals are at risk, and what they are worth</h2>
+  <p class="sub" style="text-align:left;margin-left:0">Revenue CX puts a dollar value next to every unhappy customer, so your team saves the biggest renewals first and asks happy ones for referrals.</p>
+  <div class="calc"><b>1 saved account can pay for CX Pro.</b><span>500 accounts × $12,000 × 12% churn = <b>$720,000 at risk each year</b>. CX Pro is $8,500 a year per org.</span><small>Illustrative inputs. <a href="/#roi">Put in your own numbers</a>.</small></div>
+  <div class="ctas"><a class="btn blue" data-appx="money" href="#">Start your free trial</a><a class="btn ghost dark" data-demo="money" href="#">Book a 30-minute demo</a></div>
+ </div>
+ <figure><img loading="lazy" src="/start/revenue-cx-864.jpg" alt="Revenue CX view: $785K renews in the next 120 days, accounts to protect and grow, and AI workers acting every hour" width="864" height="1080"></figure>
+</div></section>
+
+<div class="gfbar"><div class="wrap"><b>Using GetFeedback Direct?</b> It shuts down December 31. We move your surveys into Salesforce for free. <a href="/#switch">See the switch plan →</a></div></div>
+
 <section class="band"><div class="wrap">
  <h2>See what happens after a low score</h2>
  <p class="sub">The real product, running in Salesforce. One unhappy answer opens a case, assigns an owner, alerts your team and starts the follow-up.</p>
+ <div class="vid demo"><video controls preload="none" playsinline poster="/files/NPS-CXOS-Loop-Demo-poster.jpg"><source src="/files/NPS-CXOS-Loop-Demo-1080p.mp4" type="video/mp4"><track kind="captions" src="/files/NPS-CXOS-Loop-Demo.vtt" srclang="en" label="English"></video></div>
  <div class="shots">
   <figure><img loading="lazy" src="/files/appx/nps-cx-os-01.jpg" alt="One low score creates a priority case, a Close the Loop follow-up, an executive email and a Slack alert" width="1500" height="1000"></figure>
   <figure><img loading="lazy" src="/files/appx/nps-cx-os-03.jpg" alt="Close the Loop board with open, in progress and closed follow-ups, each with an owner" width="1500" height="1000"></figure>
