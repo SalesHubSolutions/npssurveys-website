@@ -58,3 +58,57 @@ def build(out,kicker,head,body,card,cta_url_text,qr_url,qr_label,kdot=(235,102,1
     d.rounded_rectangle((qx,qy,qx+qp+28*S,qy+qp+28*S+34*S),18*S,fill='white'); img.paste(qi,(qx+14*S,qy+14*S)); d=ImageDraw.Draw(img)
     lf=font('Sans-SemiBold',13*S); d.text((qx+14*S+(qp-d.textlength(qr_label,font=lf))/2,qy+qp+20*S),qr_label,font=lf,fill=NAVY)
     o=img.convert('RGB'); o.resize((1080,1350),Image.LANCZOS).save(out,quality=92,subsampling=0)
+
+def _round(im,r):
+    m=Image.new('L',im.size,0); ImageDraw.Draw(m).rounded_rectangle((0,0,im.width,im.height),r,fill=255); im=im.convert('RGBA'); im.putalpha(m); return im
+def _cover(im,w,h,fx=.5,fy=.35):
+    s=max(w/im.width,h/im.height); im=im.resize((int(im.width*s)+1,int(im.height*s)+1),Image.LANCZOS)
+    x=int((im.width-w)*fx); y=int((im.height-h)*fy); return im.crop((x,y,x+w,y+h))
+def build_human(out,kicker,head,body,photo,screen,crop,cta_url_text,qr_url,qr_label,kdot=(235,102,101),hsize=58,pfx=.5,pfy=.3):
+    # 1x canvas (photos are 800px wide; keep them at native size, no upscaling)
+    S=2; W,H=1080*S,1350*S
+    img=bgg(W,H,cx=.75,cy=.5,hx=W*.7,hy=H*.6,hr=W*.4).convert('RGBA')
+    img.alpha_composite(Image.new('RGBA',(W,H),(0,30,120,150)))
+    d=ImageDraw.Draw(img); M=64*S
+    logo(img,(M,M),300*S,white=True)
+    b=Image.open('/home/claude/npssurveys-website/brand/partners/badges/agentexchange-h-960.png').convert('RGBA')
+    bh=64*S; b=b.resize((int(b.width*bh/b.height),bh),Image.LANCZOS)
+    cw,chh=b.width+36*S,bh+28*S; cx=W-M-cw; cy=M-4*S
+    d.rounded_rectangle((cx,cy,cx+cw,cy+chh),18*S,fill='white'); img.alpha_composite(b,(cx+18*S,cy+14*S))
+    y=M+150*S
+    pill(img,(M,y),46*S,kicker,font('Sans-SemiBold',22*S),(255,255,255,235),KLEIN,24*S,dot=kdot,shadow=False)
+    d=ImageDraw.Draw(img); y+=46*S+30*S
+    while True:
+        hf=font('Serif-SemiBold',hsize*S)
+        if max(d.textlength(l,font=hf) for l in head)<=W-2*M or hsize<=44: break
+        hsize-=2
+    for l in head: d.text((M,y),l,font=hf,fill='white'); y+=int(hsize*1.17)*S
+    y+=22*S
+    y=para(d,(M,y),body,font('Sans-Regular',25*S),(214,224,255),W-2*M,36*S)
+    # photo right
+    bandH=230*S; top=y+30*S; bot=H-bandH-40*S
+    pw=470*S; ph=bot-top
+    ph_im=_cover(Image.open(photo).convert('RGB'),pw,ph,pfx,pfy)
+    px=W-M-pw
+    _shadow(img,px,top,pw,ph,S); img.alpha_composite(_round(ph_im,28*S),(px,top))
+    # product screen card overlapping left
+    sc=Image.open(screen).convert('RGB'); x0,y0,x1,y1=crop; sc=sc.crop((int(x0*sc.width),int(y0*sc.height),int(x1*sc.width),int(y1*sc.height)))
+    sw=600*S; sh_=int(sc.height*sw/sc.width); maxh=ph-80*S
+    if sh_>maxh: sh_=maxh; sw=int(sc.width*sh_/sc.height)
+    sc=sc.resize((sw,sh_),Image.LANCZOS)
+    sx=M; sy=top+(ph-sh_)//2+30*S
+    fr=Image.new('RGBA',(sw+16*S,sh_+16*S),(255,255,255,255)); fr.paste(sc,(8*S,8*S)); fr=_round(fr,20*S)
+    _shadow(img,sx,sy,fr.width,fr.height,S); img.alpha_composite(fr,(sx,sy))
+    d=ImageDraw.Draw(img)
+    d.rectangle((0,H-bandH,W,H),fill=(0,34,125,255))
+    cf=font('Sans-SemiBold',30*S); t='Start your free 15-day trial'; tw=d.textlength(t,font=cf); byy=H-bandH+48*S
+    d.rounded_rectangle((M,byy,M+tw+70*S,byy+76*S),38*S,fill=YEL); d.text((M+35*S,byy+19*S),t,font=cf,fill=NAVY)
+    d.text((M,byy+100*S),cta_url_text,font=font('Sans-SemiBold',28*S),fill='white')
+    d.text((M,byy+138*S),'On Salesforce AgentExchange  ·  support@saleshub.info',font=font('Sans-Regular',20*S),fill=(200,213,255))
+    q=qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_H,border=0,box_size=20); q.add_data(qr_url); q.make()
+    qp=150*S; qi=q.make_image(fill_color=KLEIN,back_color='white').convert('RGB').resize((qp,qp),Image.NEAREST)
+    s=int(qp*.22); pad=Image.new('RGB',(s,s),'white'); m=Image.open('mark-klein.png').convert('RGBA').resize((int(s*.78),)*2,Image.LANCZOS); pad.paste(m,((s-m.width)//2,(s-m.height)//2),m); qi.paste(pad,((qp-s)//2,(qp-s)//2))
+    qx=W-M-qp-28*S; qy=H-bandH+(bandH-qp-28*S-34*S)//2
+    d.rounded_rectangle((qx,qy,qx+qp+28*S,qy+qp+28*S+34*S),18*S,fill='white'); img.paste(qi,(qx+14*S,qy+14*S)); d=ImageDraw.Draw(img)
+    lf=font('Sans-SemiBold',13*S); d.text((qx+14*S+(qp-d.textlength(qr_label,font=lf))/2,qy+qp+20*S),qr_label,font=lf,fill=NAVY)
+    img.convert('RGB').resize((1080,1350),Image.LANCZOS).save(out,quality=92,subsampling=0)
