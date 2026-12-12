@@ -41,7 +41,8 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.85rem;color:va
 # Lead photos: front matter "photo" (Pexels URL without query) and "photo_alt". Real photos of people are approved; never add an "illustrative" caption.
 PHOTO_CSS = ".lead-ph{margin:-34px 0 0}.lead-ph img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px;box-shadow:0 18px 44px rgba(4,11,38,.18)}.card{overflow:hidden}.card .cimg{display:block;margin:-22px -22px 8px;width:calc(100% + 44px);max-width:none;aspect-ratio:16/9;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}.card:hover .cimg{transform:scale(1.04)}"
 def photo(p, w):
-    return f'{p["photo"]}?auto=compress&cs=tinysrgb&w={w}' if p.get("photo") else None
+    if not p.get("photo"): return None
+    return p["photo"] if p["photo"].startswith("/") else f'{p["photo"]}?auto=compress&cs=tinysrgb&w={w}'
 def lead_photo(p):
     if not p.get("photo"): return ""
     alt = html.escape(html.unescape(p.get("photo_alt", "")))
@@ -55,7 +56,7 @@ def head(title, desc, url, extra="", img=None):
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#002FA7">
 <meta property="og:type" content="article"><meta property="og:site_name" content="NPS Survey CX OS"><meta property="og:url" content="{url}">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:image" content="{img or SITE + '/share.png'}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{(SITE + img if img and img.startswith('/') else img) or SITE + '/share.png'}"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:wght@500;600&display=swap">
 <style>{CSS}{PHOTO_CSS}</style><link rel="stylesheet" href="/brand/scale.css">{extra}<link rel="stylesheet" href="/assets/depth.css?v=1"><link rel="stylesheet" href="/assets/footer.css?v=1"><link rel="stylesheet" href="/assets/header.css?v=1"></head><body>

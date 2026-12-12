@@ -30,9 +30,9 @@ h1,h2,h3{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;letter-spaci
 .hh::before{content:"";position:absolute;z-index:-1;right:-180px;top:-200px;width:720px;height:720px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='80' fill='none' stroke='%23ffffff' stroke-width='22' stroke-dasharray='442 61' transform='rotate(111.7 100 100)'/%3E%3Ccircle cx='100' cy='180' r='11' fill='%23ffffff'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.07}
 .hh::after{content:"";position:absolute;z-index:-1;right:220px;bottom:-260px;width:440px;height:440px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='80' fill='none' stroke='%233D6BF0' stroke-width='22' stroke-dasharray='442 61' transform='rotate(111.7 100 100)'/%3E%3Ccircle cx='100' cy='180' r='11' fill='%233D6BF0'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.35}
 .hh .dots{position:absolute;inset:0;z-index:-1;background:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.4px) 0 0/22px 22px;-webkit-mask:linear-gradient(100deg,transparent 35%,#000 100%);mask:linear-gradient(100deg,transparent 35%,#000 100%)}
-.hh.photo{background:linear-gradient(100deg,rgba(0,34,122,.98) 0%,rgba(0,47,167,.93) 45%,rgba(0,47,167,.55) 100%),url('https://images.pexels.com/photos/7709141/pexels-photo-7709141.jpeg?auto=compress&cs=tinysrgb&w=2400') 70% 30%/cover no-repeat}
+.hh.photo{background:linear-gradient(100deg,rgba(0,34,122,.98) 0%,rgba(0,47,167,.93) 45%,rgba(0,47,167,.55) 100%),url('/brand/photos/people-ai/people-20.jpg') 70% 30%/cover no-repeat}
 .hh.photo::after{right:-120px;bottom:-300px;opacity:.25}
-@media(max-width:640px){.hh::before{width:420px;height:420px;right:-200px;top:-120px}.hh::after{display:none}.hh.photo{background:linear-gradient(180deg,rgba(0,34,122,.96),rgba(0,47,167,.9)),url('https://images.pexels.com/photos/7709141/pexels-photo-7709141.jpeg?auto=compress&cs=tinysrgb&w=1200') center/cover}}
+@media(max-width:640px){.hh::before{width:420px;height:420px;right:-200px;top:-120px}.hh::after{display:none}.hh.photo{background:linear-gradient(180deg,rgba(0,34,122,.96),rgba(0,47,167,.9)),url('/brand/photos/people-ai/people-20.jpg') center/cover}}
 .hh h1{color:#fff;font-size:clamp(36px,5.4vw,60px);line-height:1.05;margin:10px 0 12px}
 .hh p.lead{color:#D6E2FF;font-size:19px;margin:0 0 28px;max-width:60ch}
 .hh.sm{padding:40px 0 44px}.hh.sm h1{font-size:clamp(28px,4.2vw,42px);max-width:22ch}
@@ -72,7 +72,7 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(0,47,167,.12
 .rel p{margin:0;color:var(--soft);flex:1 1 320px;font-size:16px}
 /* contact + CTA */
 .human{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border-radius:24px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,47,167,.10);margin-bottom:8px}
-.human .ph{min-height:320px;background:linear-gradient(0deg,rgba(0,34,122,.35),transparent 50%),url('https://images.pexels.com/photos/5453920/pexels-photo-5453920.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover}
+.human .ph{min-height:320px;background:linear-gradient(0deg,rgba(0,34,122,.35),transparent 50%),url('/brand/photos/people-ai/people-18.jpg') center/cover}
 .human .tx{padding:40px}.human h2{margin:0 0 8px}.human p{color:var(--soft);margin:0 0 18px}
 @media(max-width:800px){.human{grid-template-columns:1fr}.human .ph{min-height:220px}.human .tx{padding:28px}}
 .help{margin-top:24px;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
