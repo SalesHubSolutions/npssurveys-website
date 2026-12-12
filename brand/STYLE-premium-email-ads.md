@@ -23,4 +23,4 @@ Our brand on top (from npssurveys.com/brand)
 
 Reference build: brand/email/v2/template-sample.html (people photos in brand/email/v2/people/).
 
-Standard footer (rule, Dec 12, 2026): every email and every outbound piece ends with the brand footer: white logo, tagline, npssurveys.com, AppExchange QR (Klein Blue on white), quick links, LinkedIn / YouTube / Instagram icons, AgentExchange and Partner badges, SalesHub LLC address, phone, support@saleshub.info, unsubscribe, privacy, trademark line. Source: brand/email/footer/footer.html (replace UTM_SOURCE). It mirrors the website footer, sized for email.
+Standard footer (rule, Dec 12, 2026): every email and every outbound piece ends with the brand footer: white logo, tagline, npssurveys.com, AppExchange QR (Klein Blue on white), quick links, LinkedIn / YouTube / Instagram icons, one Salesforce badge (AgentExchange, links to the listing), SalesHub LLC address, phone, support@saleshub.info, unsubscribe, privacy, trademark line. Source: brand/email/footer/footer.html (replace UTM_SOURCE). It mirrors the website footer, sized for email.
