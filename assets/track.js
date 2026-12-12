@@ -1,6 +1,8 @@
 /* NPS Survey CX OS site measurement: GA4 + Google Ads conversions (AW-16644486069). */
 (function(){
   if(window.__npsTrack)return;window.__npsTrack=1;
+  /* Apollo website visitor tracking: company-level only (owner approved Dec 12, 2026). */
+  (function(){var n=Math.random().toString(36).substring(7),o=document.createElement("script");o.src="https://assets.apollo.io/micro/website-tracker/tracker.iife.js?nocache="+n;o.async=!0;o.defer=!0;o.onload=function(){window.trackingFunctions.onLoad({appId:"6b08ccc95db3d9000c24410a"})};document.head.appendChild(o)})();
   var A="AW-16644486069",G="G-BF2FDR6KMM";
   window.dataLayer=window.dataLayer||[];
   if(typeof window.gtag!=="function"){
