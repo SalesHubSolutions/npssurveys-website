@@ -27,8 +27,14 @@
     o.pages=(o.pages||0)+1;save(o)})();
   function fmt(h){if(!h)return"";return Object.keys(h).map(function(k){return k+"="+h[k]}).join(", ")}
   window.npsAttrText=function(){var o=load();if(!o)return"";return "First touch: "+fmt(o.first)+" (landed on "+o.landing+")"+(o.last?"\nLast touch: "+fmt(o.last):"")+"\nPages viewed: "+o.pages};
+  /* Enhanced conversions (Google tag, turned on in Google Ads Dec 13, 2026): pass the lead's
+     email as user_data. Google hashes it before sending. Kept for the session so the
+     thanks.html conversion (after the Salesforce Web-to-Lead redirect) carries it too. */
+  function ud(em){em=(em||"").trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return;try{g("set","user_data",{email:em})}catch(e){}}
+  try{ud(sessionStorage.getItem("nps_ud"))}catch(e){}
   document.addEventListener("submit",function(e){
     var f=e.target;if(!f||!f.action||!/webto\.salesforce\.com/.test(f.action))return;
+    var em=f.querySelector('[name="email"]');if(em&&em.value){ud(em.value);try{sessionStorage.setItem("nps_ud",em.value.trim().toLowerCase())}catch(e){}}
     var d=f.querySelector('[name="description"]');if(!d)return;var a=window.npsAttrText();
     if(a&&d.value.indexOf("First touch:")<0)d.value=(d.value?d.value+"\n":"")+a;
   },true);
