@@ -53,7 +53,7 @@ IC={"calc":'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7.5h8
 STEP_IC={"Enter 4 inputs":"calc","See the risk":"risk","See payback":"trend","Send to your CFO":"send","Case closes":"case","Survey sends":"send","They rate it":"star","Answer saved":"db","Owner acts":"user",
  "Pick it up":"inbox","Read first":"eye","Reach out":"phone","Fix it":"fix","Close loop":"done","Deal won":"trophy","Onboarded":"rocket","Case closed":"case","Portal task":"form","Twice a year":"cal",
  "They answer":"chat","Saved":"db","Follow-up":"bell","Discover":"search","Export":"export","Rebuild":"layers","Cut over":"swap","Hand over":"team","Basic info":"info","Survey setup":"settings","Reminders":"bell",
- "Conditions":"filter","Review":"done","Answer":"chat","Save":"db","Roll up":"bars","Band":"gauge","Act":"bolt","Open":"window","Check":"gauge","Read":"ai","Deal closes":"trophy","Buyer answers":"chat","Saved on deal":"db","Team acts":"team"}
+ "Conditions":"filter","Review":"done","Answer":"chat","Save":"db","Roll up":"bars","Band":"gauge","Act":"bolt","Open":"window","Check":"gauge","Read":"ai","Deal closes":"trophy","Buyer answers":"chat","Saved on deal":"db","Team acts":"team","Shortlist":"search","Test the loop":"bolt","Decide":"done"}
 def tile(x,y,key,num=None,size=46):
     k=size/24*0.78; o=(size-24*k)/2
     g=f'<rect x="{x}" y="{y+4}" width="{size}" height="{size}" rx="13" fill="#2450E6" opacity=".28" filter="url(#fxGlow)"/>'
@@ -384,6 +384,33 @@ def static_vs_automation():
             b+=f'<circle cx="{x+34}" cy="{y+10}" r="5" fill="{BLUE if k else NAVY}"/>'+t(x+50,y+16,it,15,NAVY,800 if last else 600)
     return svg(Wd,H,b,"Static survey: one predefined CSAT or VOC survey, sent when one Salesforce condition is met, set up in Custom Settings, for Case, Contact or Opportunity. Automation Command Center: any survey, conditions in a guided wizard, instant or scheduled send, and reminders. Best for recurring and event-based sends.")
 
-FIGS={"win-loss-flow":win_loss_flow,"win-loss-questions":win_loss_questions,"static-vs-automation":static_vs_automation,"cx-panel-routine":cx_panel_routine,"health-flow":health_flow,"health-bands":health_bands,"migration-phases":migration_phases,"sow-scope":sow_scope,"resident-311-flow":resident_311_flow,"city-311-dashboard":city_311_dashboard,"metric-compare":metric_compare,"moment-map":moment_map,"detractor-case":detractor_case,"case-close-flow":case_close_flow,"case-close-checklist":case_close_checklist,"business-case-flow":business_case,"partner-tracks":partner_tracks,"switch-timeline":timeline,"native-vs-boltOn":architecture,"service-loop":loop,"score-routing":routing,"closed-loop-dashboard":dashboard,"reminder-wizard":reminder_wizard,"reminder-timeline":reminder_timeline,"reminder-modes":reminder_modes}
+def switch_week():
+    return flow("Choosing a GetFeedback replacement in one working week","Export first, then test each finalist on one real survey and one low score",
+        [("Export","Download surveys,|responses and|mappings","DAY 1"),("Shortlist","Score options on|seven questions,|keep two","DAY 1"),("Rebuild","One live survey|per finalist,|in a sandbox","DAY 2-3"),("Test the loop","Send a test low|score and watch|what happens","DAY 4"),("Decide","Pick, plan the|cutover, import|your history","DAY 5")],
+        "Five days: export your data, shortlist two options with seven questions, rebuild one survey per finalist in a sandbox, test what happens after a low score, then decide and plan the cutover")
+
+def switch_scorecard():
+    Wd,H=1000,600; b=t(40,50,"Seven questions to ask any replacement",22,NAVY,800)+t(40,78,"Ask every vendor the same questions, and ask to see the answer working in a sandbox.",15,MUTE,500)
+    rows=[("Where does response data live?","In your Salesforce org, or in another vendor's database"),
+          ("Where does each answer land?","On the Case, Account, Opportunity or Contact your team uses"),
+          ("What happens after a low score?","An owner, a due date, and a status you can report on"),
+          ("What triggers a send?","Salesforce events and conditions, without custom code"),
+          ("Can you bring your history?","So your trend line keeps going instead of restarting"),
+          ("What will security review?","New data stores, user access, and where data leaves the org"),
+          ("What does a year cost?","Per org, per seat or per response, and what is included")]
+    b+=r(40,100,920,470,16,W,LINE,1.5)
+    for i,(q,why) in enumerate(rows):
+        y=124+i*64
+        if i: b+=f'<line x1="64" y1="{y-12}" x2="936" y2="{y-12}" stroke="{LINE}" stroke-width="1"/>'
+        b+=f'<circle cx="82" cy="{y+16}" r="16" fill="{BLUE}"/>'+t(82,y+21,str(i+1),15,W,800,"middle")
+        b+=t(114,y+14,q,17,NAVY,700)+t(114,y+38,why,14.5,MUTE,500)
+    return svg(Wd,H,b,"Seven questions: where response data lives, where each answer lands, what happens after a low score, what triggers a send, whether you can bring your history, what security will review, and what a year costs.")
+
+def loop_board_routine():
+    return flow("Working a loop on the Close the Loop board","Every unhappy answer opens a loop with an owner and a due time",
+        [("Pick it up","Filter the board|to Past due or|Mine","OPEN"),("Read first","Open the card:|comment, score,|time waiting",""),("Reach out","Call or email,|then click|Log outreach","IN PROGRESS"),("Close loop","Write what you|did, then click|Close The Loop","CLOSED")],
+        "Four steps on the Close the Loop board: pick up an open loop, read the card, reach out and log outreach so it moves to in progress, then write what you did and close the loop")
+
+FIGS={"loop-board-routine":loop_board_routine,"switch-week":switch_week,"switch-scorecard":switch_scorecard,"win-loss-flow":win_loss_flow,"win-loss-questions":win_loss_questions,"static-vs-automation":static_vs_automation,"cx-panel-routine":cx_panel_routine,"health-flow":health_flow,"health-bands":health_bands,"migration-phases":migration_phases,"sow-scope":sow_scope,"resident-311-flow":resident_311_flow,"city-311-dashboard":city_311_dashboard,"metric-compare":metric_compare,"moment-map":moment_map,"detractor-case":detractor_case,"case-close-flow":case_close_flow,"case-close-checklist":case_close_checklist,"business-case-flow":business_case,"partner-tracks":partner_tracks,"switch-timeline":timeline,"native-vs-boltOn":architecture,"service-loop":loop,"score-routing":routing,"closed-loop-dashboard":dashboard,"reminder-wizard":reminder_wizard,"reminder-timeline":reminder_timeline,"reminder-modes":reminder_modes}
 if __name__=="__main__":
     for k,f in FIGS.items(): open(os.path.join(OUT,k+".svg"),"w").write(f()); print(k)
