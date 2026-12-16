@@ -1760,6 +1760,8 @@ const coreStrip = `<div class="corestrip">${[["Ask","A Salesforce event sends th
 
 const RES = [
  {t:"NPS Survey CX OS data sheet", d:"Two pages: the Salesforce challenge, how Listen, Understand and Act work, editions and pricing, and technical details for your admin.", f:"docs/NPS-Survey-CX-OS-Data-Sheet.pdf", type:"Data sheet", ind:"All industries", ic:"doc"},
+ {t:"Better Together: Sales Cloud + NPS Survey CX OS", d:"One page for sales teams: NPS after Closed Won, win/loss surveys, a Customer Experience panel on every Account, and an owner for every low score.", f:"docs/NPS-Survey-CX-OS-Better-Together-Sales-Cloud.pdf", type:"Data sheet", ind:"Sales Cloud teams", ic:"doc"},
+ {t:"Better Together: Service Cloud + NPS Survey CX OS", d:"One page for service teams: a CSAT survey when a Case closes, a follow-up with an owner for every low score, and AI on every answer.", f:"docs/NPS-Survey-CX-OS-Better-Together-Service-Cloud.pdf", type:"Data sheet", ind:"Service Cloud teams", ic:"doc"},
  {t:"Install and setup guide", d:"Install in about 10 minutes: Case Feed Tracking, sandbox then production, permissions and your 15-day free trial.", u:"/install/", type:"Guide", ind:"Salesforce admins", ic:"doc"},
  {t:"Getting started guide", d:"A visual onboarding guide: navigation, Command Center, Survey Builder, automation and triggers, analytics and app access.", f:"docs/NPS-Survey-CX-OS-Getting-Started-Guide.pdf", type:"Guide", ind:"Salesforce admins", ic:"doc"},
  {t:"Dashboards, Responses and Close the Loop", d:"The 11-page guide for version 2.6: read the NPS Dashboard, open any response, and make sure every unhappy customer hears back on time.", f:"docs/NPS-Survey-CX-OS-Dashboards-Responses-Close-the-Loop-Guide.pdf", type:"Guide", ind:"CX leaders", ic:"doc"},
@@ -2421,6 +2423,45 @@ ${XLUA()}
 ${XREVIEWS()}
 ${XGAL()}
 ${XVS()}
+<section class="xc" id="experiences" aria-labelledby="xc-h"><div class="wrap xc-grid">
+ <div class="xc-copy">
+  <div class="eyebrow">Solutions</div>
+  <h2 class="h2" id="xc-h">Every human experience, connected in one place</h2>
+  <p class="sub">Customer, employee and brand experience, plus market research, on one AI core inside Salesforce. Every answer moves to action, and every action moves a number leaders watch.</p>
+  <ul class="xc-list">
+   <li><b>Customer experience</b><span>NPS, CSAT and CES, with every unhappy answer followed up and confirmed</span></li>
+   <li><b>Employee experience</b><span>eNPS pulses and lifecycle surveys, from onboarding to exit</span></li>
+   <li><b>Brand experience</b><span>Google reviews, review requests to everyone and your Brand Score</span></li>
+   <li><b>Market research</b><span>Concept, pricing and win-loss studies on the records you already have</span></li>
+  </ul>
+ </div>
+ <div class="xc-stage" role="img" aria-label="NPS Survey CX OS at the centre, connected to customer, employee and brand experience and market research, which drive loyalty, sales, lower costs, lower risk, trust and awareness.">
+  <svg class="xc-rings" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="rgba(201,214,255,.22)" stroke-width=".3" stroke-dasharray="1 1.4"/><circle cx="50" cy="50" r="31" fill="none" stroke="rgba(201,214,255,.5)" stroke-width=".45"/><line x1="50" y1="19" x2="50" y2="34" stroke="rgba(201,214,255,.35)" stroke-width=".3"/><line x1="81" y1="50" x2="66" y2="50" stroke="rgba(201,214,255,.35)" stroke-width=".3"/><line x1="50" y1="81" x2="50" y2="66" stroke="rgba(201,214,255,.35)" stroke-width=".3"/><line x1="19" y1="50" x2="34" y2="50" stroke="rgba(201,214,255,.35)" stroke-width=".3"/></svg>
+  <div class="xc-hub"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M31.07 77.03 A33 33 0 1 1 68.93 77.03" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/><circle cx="50" cy="83" r="6.5" fill="#fff"/></svg><b>CX OS</b><small>AI core</small></div>
+  <span class="xc-xp" style="left:50%;top:19%">Customer experience</span><span class="xc-xp" style="left:81%;top:50%">Employee experience</span><span class="xc-xp" style="left:50%;top:81%">Brand experience</span><span class="xc-xp" style="left:19%;top:50%">Market research</span>
+  <span class="xc-out" style="left:73.5%;top:9%">Building loyalty</span><span class="xc-out" style="left:95%;top:28%">Driving sales</span><span class="xc-out" style="left:95%;top:72%">Reducing costs</span><span class="xc-out" style="left:73.5%;top:91%">Decreasing risk</span><span class="xc-out" style="left:26.5%;top:91%">Earning trust</span><span class="xc-out" style="left:5%;top:72%">Raising awareness</span>
+ </div>
+</div></section>
+<style>
+.xc{position:relative;overflow:hidden;padding:100px 0;color:#fff;background:radial-gradient(900px 600px at 78% 40%,#2B57D6 0%,transparent 60%),linear-gradient(160deg,#002FA7 0%,#001F73 100%)}
+.xc .eyebrow{color:#C9D6FF}.xc .h2{color:#fff}.xc .sub{color:rgba(255,255,255,.82)}
+.xc-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.xc-list{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.xc-list li{border-radius:16px;padding:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.xc-list b{display:block;font:600 16px/1.3 "IBM Plex Sans",sans-serif}.xc-list span{display:block;margin-top:4px;font-size:14px;line-height:1.45;color:rgba(255,255,255,.78)}
+.xc-stage{position:relative;aspect-ratio:1;width:100%;max-width:540px;margin:0 auto}
+.xc-rings{position:absolute;inset:0;width:100%;height:100%}
+.xc-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30%;aspect-ratio:1;border-radius:50%;display:grid;place-content:center;justify-items:center;gap:2px;background:#fff;color:#002FA7;box-shadow:0 0 0 10px rgba(143,176,255,.18),0 0 70px 10px rgba(143,176,255,.5)}
+.xc-hub svg{width:44px;height:44px;padding:9px;border-radius:50%;background:#002FA7}
+.xc-hub b{font:600 18px/1 "IBM Plex Serif",serif;margin-top:6px}.xc-hub small{font:600 11px/1 "IBM Plex Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5A6787}
+.xc-xp,.xc-out{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;border-radius:999px}
+.xc-xp{background:#fff;color:#0F1A3D;font:600 14px/1 "IBM Plex Sans",sans-serif;padding:11px 16px;box-shadow:0 10px 30px rgba(0,31,115,.45)}
+.xc-xp::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#002FA7;margin-right:8px;vertical-align:1px}
+.xc-out{background:rgba(0,31,115,.7);color:#DCE4FF;border:1px solid rgba(201,214,255,.35);font:500 12.5px/1 "IBM Plex Sans",sans-serif;padding:8px 12px}
+.xc-out::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#267A72;margin-right:7px;vertical-align:1px}
+@media (max-width:900px){.xc{padding:72px 0}.xc-grid{grid-template-columns:1fr;gap:36px}.xc-stage{display:none}}
+@media (max-width:560px){.xc-list{grid-template-columns:1fr}}
+</style>
  <section class="band nx-suites"><div class="wrap">
  <div class="eyebrow">One platform</div><h2 class="h2">Six suites. One platform. One price per org, per year.</h2>
  <p class="sub">Brand Kit, Marketing, Service, Sales, Customer Journey and CX Intelligence, all native to Salesforce and all included. No add-ons, no per-seat surprises.</p>
@@ -2697,9 +2738,18 @@ ${XLEADERS("solutions_leaders")}
 <section class="band"><div class="wrap">${["Commercial","Mission","Public sector"].map(g=>`<div class="group-label">${g==="Mission"?"Nonprofit & education":g}</div><div class="grid3">${IND.filter(x=>x.group===g).map(x=>`<a class="card" href="#ind-${x.id}"><div class="ibox">${ic(x.icon)}</div><h3>${x.name}</h3><p>${x.line}</p><span class="meta">${x.moments.length} moments · View blueprint →</span></a>`).join("")}</div>`).join("")}</div></section>
 ${finalCTA("industries_final")}`;
 
+const FEDX=()=>`<section class="band"><div class="wrap"><div class="eyebrow">Built for federal CX programs</div><h2 class="h2">What enterprise feedback programs ask for, and how NPS Survey CX OS answers</h2><div class="grid3">
+ <div class="card"><h3>Post-transaction feedback</h3><p>Surveys send themselves when a case, application or appointment closes, by email, SMS, web or QR code. Configure the trust and satisfaction questions your program reports under OMB Circular A-11 Section 280.</p></div>
+ <div class="card"><h3>A follow-up for every low score</h3><p>Every low score opens a follow-up with a named owner and due date on the record staff already work. Free-text rules flag urgent comments to a queue for human review.</p></div>
+ <div class="card"><h3>Data stays in your org</h3><p>Responses are Salesforce records in your own org. Your SSO, sharing rules and field-level security decide who sees personal information. No SalesHub-hosted servers hold survey data.</p></div>
+ <div class="card"><h3>Feeds your enterprise data platform</h3><p>Stream responses to Azure or another data platform with standard Salesforce APIs, Change Data Capture or Bulk API 2.0. No extra connector to buy.</p></div>
+ <div class="card"><h3>Bring your history with you</h3><p>Load historical surveys and responses from your current platform with standard Salesforce import tools, so multi-year trends carry over.</p></div>
+ <div class="card"><h3>Pricing that scales</h3><p>Priced per Salesforce org, not per user or per response. Buy the software separately from services, and start with a 90-day pilot on one service line.</p></div>
+</div></div></section>`;
 V.industry = id => { const x = IND.find(i=>i.id===id); if(!x) return V.industries(); const pub = x.group==="Public sector";
  return `${hero(`<a href="#industries">Industries</a> / ${x.name}`, `NPS Survey CX OS for <em>${x.name}</em>`, x.line, `<div class="ctas">${trial("ind_"+x.id)}${demoBtn()}</div>${coreStrip}`).replace('<section class="pagehero">',`<section class="pagehero wm-ind${PSIMG[x.id]?' ph-photo':''}${x.id==='defense'?' ph-calm':''}"${PSIMG[x.id]?` style="--ph:url('${PSIMG[x.id]}')"`:''}><div class="wm" aria-hidden="true"><svg viewBox="0 0 24 24">${I[x.icon]||""}</svg></div>`)}
 ${x.id==="healthcare"?XUSE_PX():""}
+${x.id==="federal"?FEDX():""}
  <section class="band"><div class="wrap">
   <div class="grid3"><div class="card"><h3>Who it's for</h3><p>${x.who}</p></div><div class="card"><h3>Works with</h3><p>${x.clouds}</p></div><div class="card"><h3>Start with</h3><p>A 90-day pilot on one moment, with response rate, follow-up time and score trend agreed up front.</p></div></div>
   <div class="eyebrow" style="margin-top:44px">The customer journey</div><h2 class="h2">Four moments where ${x.name.split(" ")[0]==="State"?"residents":x.group==="Public sector"?"the people you serve":"customers"} tell you how you're doing</h2>

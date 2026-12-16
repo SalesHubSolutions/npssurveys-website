@@ -2738,9 +2738,18 @@ ${XLEADERS("solutions_leaders")}
 <section class="band"><div class="wrap">${["Commercial","Mission","Public sector"].map(g=>`<div class="group-label">${g==="Mission"?"Nonprofit & education":g}</div><div class="grid3">${IND.filter(x=>x.group===g).map(x=>`<a class="card" href="#ind-${x.id}"><div class="ibox">${ic(x.icon)}</div><h3>${x.name}</h3><p>${x.line}</p><span class="meta">${x.moments.length} moments · View blueprint →</span></a>`).join("")}</div>`).join("")}</div></section>
 ${finalCTA("industries_final")}`;
 
+const FEDX=()=>`<section class="band"><div class="wrap"><div class="eyebrow">Built for federal CX programs</div><h2 class="h2">What enterprise feedback programs ask for, and how NPS Survey CX OS answers</h2><div class="grid3">
+ <div class="card"><h3>Post-transaction feedback</h3><p>Surveys send themselves when a case, application or appointment closes, by email, SMS, web or QR code. Configure the trust and satisfaction questions your program reports under OMB Circular A-11 Section 280.</p></div>
+ <div class="card"><h3>A follow-up for every low score</h3><p>Every low score opens a follow-up with a named owner and due date on the record staff already work. Free-text rules flag urgent comments to a queue for human review.</p></div>
+ <div class="card"><h3>Data stays in your org</h3><p>Responses are Salesforce records in your own org. Your SSO, sharing rules and field-level security decide who sees personal information. No SalesHub-hosted servers hold survey data.</p></div>
+ <div class="card"><h3>Feeds your enterprise data platform</h3><p>Stream responses to Azure or another data platform with standard Salesforce APIs, Change Data Capture or Bulk API 2.0. No extra connector to buy.</p></div>
+ <div class="card"><h3>Bring your history with you</h3><p>Load historical surveys and responses from your current platform with standard Salesforce import tools, so multi-year trends carry over.</p></div>
+ <div class="card"><h3>Pricing that scales</h3><p>Priced per Salesforce org, not per user or per response. Buy the software separately from services, and start with a 90-day pilot on one service line.</p></div>
+</div></div></section>`;
 V.industry = id => { const x = IND.find(i=>i.id===id); if(!x) return V.industries(); const pub = x.group==="Public sector";
  return `${hero(`<a href="#industries">Industries</a> / ${x.name}`, `NPS Survey CX OS for <em>${x.name}</em>`, x.line, `<div class="ctas">${trial("ind_"+x.id)}${demoBtn()}</div>${coreStrip}`).replace('<section class="pagehero">',`<section class="pagehero wm-ind${PSIMG[x.id]?' ph-photo':''}${x.id==='defense'?' ph-calm':''}"${PSIMG[x.id]?` style="--ph:url('${PSIMG[x.id]}')"`:''}><div class="wm" aria-hidden="true"><svg viewBox="0 0 24 24">${I[x.icon]||""}</svg></div>`)}
 ${x.id==="healthcare"?XUSE_PX():""}
+${x.id==="federal"?FEDX():""}
  <section class="band"><div class="wrap">
   <div class="grid3"><div class="card"><h3>Who it's for</h3><p>${x.who}</p></div><div class="card"><h3>Works with</h3><p>${x.clouds}</p></div><div class="card"><h3>Start with</h3><p>A 90-day pilot on one moment, with response rate, follow-up time and score trend agreed up front.</p></div></div>
   <div class="eyebrow" style="margin-top:44px">The customer journey</div><h2 class="h2">Four moments where ${x.name.split(" ")[0]==="State"?"residents":x.group==="Public sector"?"the people you serve":"customers"} tell you how you're doing</h2>
