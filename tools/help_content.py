@@ -237,20 +237,54 @@ dict(slug="loops-not-created", topic="loop", kind="fix", minutes=3, img=None,
 """),
 
 # ------------------------------------------------------------------ ADMIN
+dict(slug="cx-os-role-missing", topic="admin", kind="fix", minutes=3, img=None,
+ title="“Your CX OS role cannot see part of this” or “Could not load setup”",
+ summary="Your user has no CX OS role yet. Assign the CX OS Admin role in Salesforce Setup, then give your team their roles.",
+ keywords="could not load setup your cx os role cannot see part of this ask a cx os admin role missing no role permission set group cx os admin get started is for cx os admins access error after upgrade",
+ body="""
+<div class="sym"><b>You see</b><p>“Could not load setup. Your CX OS role cannot see part of this. Ask a CX OS admin to check your role.” Or Get started says it is for CX OS admins.</p></div>
+<h2 id="why">Why it happens</h2>
+<p>Every CX OS user needs a <b>CX OS role</b>. A role is a Salesforce permission set group, and it decides which screens and fields the person can use. Being a Salesforce System Administrator is not enough on its own, because Salesforce does not add new app fields to profiles.</p>
+<p>The person who first installs the app gets the CX OS Admin role automatically. Everyone else needs one assigned. This is most common right after an <b>upgrade</b> from an earlier version, and for an admin who did not run the install.</p>
+<h2 id="fix">Fix it: give yourself CX OS Admin</h2>
+<p>A Salesforce admin does this once:</p>
+<ol class="steps">
+<li>In Salesforce, open <b>Setup</b> and go to <b>Users</b>.</li>
+<li>Open your user record.</li>
+<li>Find <b>Permission Set Group Assignments</b> and click <b>Edit Assignments</b>.</li>
+<li>Add <b>CX OS Admin</b> and click <b>Save</b>.</li>
+<li>Refresh the app and open Setup again.</li>
+</ol>
+<div class="ok"><b>Check it worked</b><p>Setup opens without the error, and <b>Get started</b> shows your guided setup.</p></div>
+<h2 id="team">Then give your team their roles</h2>
+<p>As a CX OS admin, open <b>Get started</b> and go to <b>Your people</b>. Pick a role for each person and save. The app assigns the right group for you. The six roles are:</p>
+<ul>
+<li><b>CX OS Admin</b>: everything, including settings and roles.</li>
+<li><b>CX OS CX Office</b> (CX lead): surveys, digital workers, journeys, email, community, close the loop and cases.</li>
+<li><b>CX OS Service Agent</b>: close the loop, cases and replies to customers.</li>
+<li><b>CX OS Marketer</b>: journeys, email templates and the community.</li>
+<li><b>CX OS Executive</b>: dashboards and results, view only.</li>
+<li><b>CX OS Analyst</b>: dashboards and reports, view only.</li>
+</ul>
+<h2 id="still">Still seeing it?</h2>
+<p>Go to Setup &gt; <b>Permission Set Groups</b> &gt; <b>CX OS Admin</b> and check <b>Status</b>. Right after an upgrade it can show <b>Updating</b> or <b>Outdated</b>. Wait for it to finish, or click <b>Recalculate</b>, then try again. If it still fails, <a href="mailto:support@saleshub.info">email support</a> with a screenshot and we will sort it out with you.</p>
+"""),
+
 dict(slug="give-your-team-access", topic="admin", kind="howto", minutes=3, img=None,
  title="Give your team access, with the right role",
- summary="Assign a role in App Access Manager and each person sees the screens their job needs.",
- keywords="user access app access manager roles permission sets license assign user cannot see app team",
+ summary="Assign each person a CX OS role in Get started, and they see the screens their job needs.",
+ keywords="user access app access manager roles cx os role permission set group get started your people license assign user cannot see app team",
  body="""
 <h2 id="roles">Roles out of the box</h2>
-<p>Version 2.6 comes with six ready-made roles, from admin and executive to CX lead and service. Each person sees the screens their job needs, nothing more. App admins see everything.</p>
-<h2 id="assign">Assign access</h2>
+<p>Version 2.6 comes with six ready-made CX OS roles: Admin, CX Office, Service Agent, Marketer, Executive and Analyst. Each person sees the screens their job needs, nothing more. CX OS admins see everything. Everyone who uses CX OS needs a role, Salesforce admins included.</p>
+<h2 id="assign">Assign roles</h2>
 <ol class="steps">
-<li>Open the app and go to <b>App Access Manager</b>.</li>
-<li>Check <b>Unassigned users</b> for anyone who needs access.</li>
-<li>Choose <b>Assign Access</b>, pick the person and their role, and save.</li>
-<li>In production, make sure they also have a package license (Setup &gt; Installed Packages &gt; Manage Licenses).</li>
+<li>Make sure you have the <b>CX OS Admin</b> role yourself. If Setup or Get started shows a role error, <a href="/help/cx-os-role-missing/">give yourself CX OS Admin first</a>.</li>
+<li>Open the app and go to <b>Get started</b>, then <b>Your people</b>.</li>
+<li>Pick a role for each person and save. The app assigns the matching permission set group.</li>
+<li>If your org uses per-user package licenses, also assign them one (Setup &gt; Installed Packages &gt; Manage Licenses).</li>
 </ol>
+<p>You can also assign a role in Salesforce Setup: open the user, then <b>Permission Set Group Assignments</b>, and add the CX OS group. <b>App Access Manager</b> in the app handles access to the survey builder, not CX OS roles.</p>
 <div class="ok"><b>Check it worked</b><p>Ask them to open the App Launcher and search for NPS Survey. They land on the screens for their role.</p></div>
 """),
 
@@ -280,7 +314,8 @@ dict(slug="upgrade-to-2-6", topic="admin", kind="howto", minutes=2, img=None,
 <ol class="steps">
 <li>Turn on <b>Feed Tracking for Case</b> if it isn’t already (Setup &gt; Feed Tracking &gt; Case).</li>
 <li>Install the latest version from the <a href="/install/#install">install links</a>, sandbox first.</li>
-<li>Open the app and follow <b>Get started</b> to switch on anything new.</li>
+<li>Give yourself the <b>CX OS Admin</b> role if you do not have it (Setup &gt; Users &gt; your user &gt; Permission Set Group Assignments). Without it, Setup shows “Your CX OS role cannot see part of this”. <a href="/help/cx-os-role-missing/">How to fix it</a>.</li>
+<li>Open the app and follow <b>Get started</b> to switch on anything new, and give your team their roles in <b>Your people</b>.</li>
 </ol>
 <p>The upgrade keeps your surveys, answers and follow-ups exactly as they are. Prefer we do it? We can install it for you on a date you choose.</p>
 <p>See <a href="/whats-new/">what’s new in 2.6</a> and the <a href="/release-notes/">release notes</a>.</p>
