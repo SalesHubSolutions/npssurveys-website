@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 R = '/home/claude/npssurveys-website'
 LOGO_W = open(R + '/brand/logo-kit/svg/nps-survey-logo-white.svg').read()
 MARK = open(R + '/brand/logo-kit/svg/nps-survey-mark-klein.svg').read()
-LISTING = 'https://appexchange.salesforce.com/appxListingDetail?listingId=fc816a9c-657f-40a0-b361-0f89039a9339&utm_source=iris'
+LISTING = 'https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3A00000FtRTKUA3&utm_source=iris'
 def ico(n): return open(f'/home/claude/reels/logos/{n}-c.svg').read().replace('<svg', '<svg style="width:100%;height:100%;display:block"', 1)
 SF = open('/home/claude/reels/logos/salesforce-c.svg').read().replace('<svg', '<svg style="width:100%;height:100%;display:block"', 1)
 
