@@ -75,7 +75,7 @@ How do you spot a customer who is about to leave without saying anything? Share 
 
 NPS Survey CX OS is available on Salesforce AppExchange: rated 5.0, security reviewed and 100% native. Works with Slack, Teams and Google reviews.
 
-**[Start your 15-day free trial on AppExchange](https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3A00000FtRTKUA3&tab=e&utm_source=linkedin&utm_medium=newsletter&utm_campaign=ctl_silent_churn)**
+**[Start your 15-day free trial on AppExchange](https://appexchange.salesforce.com/appxListingDetail?listingId=fc816a9c-657f-40a0-b361-0f89039a9339&utm_source=linkedin&utm_medium=newsletter&utm_campaign=ctl_silent_churn)**
 
 [npssurveys.com](https://npssurveys.com/?utm_source=linkedin&utm_medium=newsletter&utm_campaign=ctl_silent_churn) · [YouTube](https://www.youtube.com/@saleshubllc?utm_source=linkedin&utm_medium=newsletter&utm_campaign=ctl_silent_churn) · [Book a 30-minute demo](https://calendly.com/npssurvey/demo?utm_source=linkedin&utm_medium=newsletter&utm_campaign=ctl_silent_churn)
 
