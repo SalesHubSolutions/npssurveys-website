@@ -69,7 +69,7 @@ How do you spot a customer who is about to leave without saying anything? Share 
 
 ---
 
-[CTA card: social/drafts/silent-churn/g4-cta.jpg, linked to the trial]
+[CTA card: social/drafts/silent-churn/g4-cta.jpg (QR to the public AppExchange listing), linked to the trial]
 
 ### Find your silent accounts with Iris
 
