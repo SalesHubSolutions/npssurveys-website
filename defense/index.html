@@ -1,0 +1,252 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defense and Army feedback inside Salesforce | NPS Survey CX OS</title><meta name="description" content="Did it work for the Soldier? Measure how service members experience new systems, AI agents, cases and network cutovers, inside the Army's own Salesforce. Use cases, a 90-day pilot and a one-pager."><link rel="canonical" href="https://www.npssurveys.com/defense/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#002FA7">
+<meta property="og:type" content="website"><meta property="og:site_name" content="NPS Survey CX OS"><meta property="og:url" content="https://www.npssurveys.com/defense/">
+<meta property="og:title" content="Defense and Army feedback inside Salesforce | NPS Survey CX OS"><meta property="og:description" content="Did it work for the Soldier? Measure how service members experience new systems, AI agents, cases and network cutovers, inside the Army's own Salesforce. Use cases, a 90-day pilot and a one-pager."><meta property="og:image" content="https://www.npssurveys.com/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:wght@500;600&display=swap">
+<style>:root{--blue:#002FA7;--blue-deep:#002FA7;--yellow:#FFFFFF;--navy:#0F1A3D;--bg:#fff;--bg-tint:#F4F7FF;--surface:#fff;--line:#DCE4F7;--fg:#0F1A3D;--fg-soft:#3B4877;--fg-mute:#5E6B98;--link:#002FA7;--font:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+h1,h2,.h2{font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif!important;font-weight:600!important;letter-spacing:-.012em!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0A1230;--bg-tint:#111C45;--surface:#111C45;--line:#24326A;--fg:#EEF2FF;--fg-soft:#C5D0F2;--fg-mute:#97A5D6;--link:#8FB0FF}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:17px;line-height:1.65}
+a{color:var(--link)}img{max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}.narrow{max-width:760px;margin:0 auto;padding:0 20px}
+.annc{background:#EDF1FB;color:#002FA7;font-weight:600;font-size:.9rem;text-align:center;padding:9px 16px}.annc a{color:#002FA7}
+header{background:var(--blue-deep);color:#fff}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800}.logo img{width:36px;height:36px}.logo small{display:block;font-weight:600;font-size:.72rem;opacity:.8}
+nav a{color:#fff;text-decoration:none;font-weight:600;margin-left:18px;font-size:.95rem}nav a.btn{background:#fff;color:#002FA7;padding:9px 16px;border-radius:999px}
+@media (max-width:720px){nav a:not(.btn){display:none}}
+.hero{background:#002FA7;color:#fff;padding:52px 0 56px}
+.hero h1{font-size:clamp(1.9rem,4.2vw,2.9rem);line-height:1.1;margin:10px 0 12px;font-weight:800}.hero p{color:#D6E2FF;font-size:1.1rem;margin:0}
+.crumb{font-size:.88rem;color:#D6E2FF}.crumb a{color:#fff}.meta{margin-top:16px;font-size:.88rem;color:#D6E2FF}
+article{padding:44px 0 20px}article h2{font-size:1.6rem;line-height:1.2;margin:40px 0 10px}article h3{font-size:1.2rem;margin:28px 0 8px}
+article p,article li{color:var(--fg-soft)}article strong{color:var(--fg)}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.95rem}article th,article td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}article th{background:var(--bg-tint)}
+.tw{overflow-x:auto}
+.cta{background:var(--bg-tint);border:1px solid var(--line);border-radius:18px;padding:24px;margin:36px 0}.cta h3{margin:0 0 6px}.cta .call{margin:16px 0 0;font-size:.95rem;border-top:1px solid var(--line);padding-top:14px}.cta .call a{font-weight:700}
+.b{display:inline-flex;align-items:center;font-weight:700;border-radius:999px;padding:12px 20px;text-decoration:none;margin:10px 10px 0 0}.b.p{background:#002FA7;color:#fff}.b.d{background:#fff;color:#002FA7;border:2px solid #002FA7}
+figure.fig{margin:28px 0;}figure.fig svg{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 10px 30px rgba(12,24,74,.08)}@media (max-width:640px){figure.fig{overflow-x:auto}figure.fig svg{min-width:620px}}figure.fig figcaption{font-size:.85rem;color:var(--fg-mute);margin-top:8px;text-align:center}
+.src{font-size:.88rem;color:var(--fg-mute);border-top:1px solid var(--line);margin-top:36px;padding-top:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:40px 0 60px}
+.card{border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;color:var(--fg);background:var(--surface);display:flex;flex-direction:column;gap:8px}
+.card h2{font-size:1.2rem;margin:0;line-height:1.3}.card p{color:var(--fg-soft);margin:0;font-size:.95rem}.tag{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--link)}
+.card .more{margin-top:auto;font-weight:700;color:var(--link);font-size:.9rem}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:.85rem;color:var(--fg-mute)}
+.lead-ph{margin:-34px 0 0}.lead-ph img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px;box-shadow:0 18px 44px rgba(4,11,38,.18)}.card{overflow:hidden}.card .cimg{display:block;margin:-22px -22px 8px;width:calc(100% + 44px);max-width:none;aspect-ratio:16/9;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}.card:hover .cimg{transform:scale(1.04)}</style><link rel="stylesheet" href="/assets/depth.css?v=1"><link rel="stylesheet" href="/assets/footer.css?v=1"><link rel="stylesheet" href="/assets/header.css?v=1"><style>
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--link);margin-bottom:10px}
+.dh{background:#0F1A3D;color:#fff;padding:64px 0 56px}
+.dh-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.dh .eyebrow{color:#8FB0FF}.dh h1{font-size:clamp(2.3rem,4.6vw,3.6rem);line-height:1.08;margin:0 0 18px;color:#fff}
+.dh .lede{font-size:1.12rem;color:#C5D0F2;margin:0 0 26px;max-width:560px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}.btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:600;text-decoration:none;font-size:.98rem}
+.btn.primary{background:#fff;color:#002FA7}.btn.ghost{border:1.5px solid #8FB0FF;color:#fff}
+.band .btn.primary,.cta .btn.primary{background:#002FA7;color:#fff}
+.proof{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:22px 0 0;font-size:.9rem;color:#C5D0F2}.proof li:before{content:"\2713  ";color:#8FB0FF;font-weight:700}
+.scene{width:100%;height:auto;display:block;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.band{padding:64px 0}.band.tint{background:var(--bg-tint)}
+.band h2{font-size:clamp(1.6rem,2.8vw,2.2rem);line-height:1.2;margin:0 0 22px;max-width:820px}
+.sub{color:var(--fg-soft);max-width:760px;margin:-8px 0 26px}.sub.small{font-size:.95rem;margin:22px 0 0}
+.note{color:var(--fg-soft);max-width:760px;margin:22px 0 0}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.fact b{display:block;font-family:"IBM Plex Serif",Georgia,serif;font-size:1.9rem;color:var(--link);line-height:1.1;margin-bottom:8px}
+.fact span{display:block;font-size:.95rem;color:var(--fg);margin-bottom:10px}.fact a{font-size:.8rem;color:var(--fg-mute)}
+.qs{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.q{border-top:3px solid #002FA7;padding:16px 4px 0}.q h3{font-size:1.02rem;line-height:1.35;margin:0 0 8px}.q p{font-size:.92rem;color:var(--fg-soft);margin:0}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.case .ic{width:40px;height:40px;border-radius:10px;background:#002FA7;color:#fff;font-weight:700;font-size:.85rem;display:grid;place-items:center;margin-bottom:12px}
+.case h3{font-size:1.1rem;line-height:1.3;margin:0 0 12px}.case dl{display:grid;grid-template-columns:64px 1fr;gap:6px 10px;margin:0;font-size:.9rem}
+.case dt{font-weight:700;color:var(--fg-mute);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;padding-top:3px}.case dd{margin:0;color:var(--fg)}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.s{border:1px solid var(--line);border-radius:16px;padding:22px;color:var(--link)}.s svg{width:44px;height:44px}
+.s h3{color:var(--fg);margin:10px 0 6px;font-size:1.15rem}.s p{color:var(--fg-soft);margin:0;font-size:.94rem}
+.loop{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;counter-reset:st}
+.loop li{counter-increment:st;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 16px;position:relative}
+.loop li:before{content:counter(st);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#EDF1FB;color:#002FA7;font-weight:700;font-size:.85rem;margin-bottom:10px}
+.loop li:not(:last-child):after{content:"\2192";position:absolute;right:-12px;top:22px;color:var(--fg-mute);font-weight:700}
+.loop b{display:block;margin-bottom:6px}.loop span{font-size:.9rem;color:var(--fg-soft)}
+.loop li.hot,.ph.hot{border:2px solid #002FA7;background:#EDF1FB}.loop li.hot:before{background:#002FA7;color:#fff}
+.phases{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ph{border:1px solid var(--line);border-radius:14px;padding:20px}.ph small{display:block;color:var(--fg-mute);font-weight:600;margin-bottom:6px}
+.ph b{display:block;font-size:1.15rem;margin-bottom:8px}.ph span{font-size:.93rem;color:var(--fg-soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.ticks{list-style:none;padding:0;margin:0 0 16px}.ticks li{padding:6px 0 6px 28px;position:relative}.ticks li:before{content:"\2713";position:absolute;left:0;color:#002FA7;font-weight:700}
+.price{border-collapse:collapse;width:100%;margin:0 0 18px}.price td{padding:10px 0;border-bottom:1px solid var(--line)}.price td:last-child{text-align:right;font-weight:600}
+.cred{font-size:.85rem;color:var(--fg-mute)}
+.cta{background:#002FA7;color:#fff;padding:60px 0;text-align:center}.cta h2{color:#fff;font-size:clamp(1.5rem,2.6vw,2rem);max-width:760px;margin:0 auto 22px}
+.cta .ctas{justify-content:center}.cta .btn.primary{background:#fff;color:#002FA7}.cta .btn.ghost.light{border-color:#fff}.cta p{color:#DCE4F7;margin:18px 0 0}.cta p a{color:#fff}
+.srcs{padding:26px 0;font-size:.82rem;color:var(--fg-mute)}.srcs a{color:var(--fg-mute)}
+@media (max-width:960px){.dh-grid,.two{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.qs{grid-template-columns:1fr 1fr}.cases,.svc{grid-template-columns:1fr 1fr}.loop{grid-template-columns:1fr 1fr 1fr}.loop li:after{display:none}.phases{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.facts,.qs,.cases,.svc,.loop,.phases{grid-template-columns:1fr}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .band .btn.primary{background:#8FB0FF;color:#0A1230}}
+</style></head><body>
+<div class="sh"><div class="fam" role="navigation" aria-label="NPS Survey products"><div class="wrap"><span class="lbl">NPS Survey products</span><a href="/" aria-current="true"><span class="dot" aria-hidden="true"></span>For Salesforce <span class="tag">· native on AgentExchange</span></a><a href="https://app.npssurveys.com/?utm_source=npssurveys.com&amp;utm_medium=website&amp;utm_campaign=family&amp;utm_content=family_bar">CX360 Standalone <span class="tag">· any CRM or none</span> ↗</a><a class="help" href="/#switch">GetFeedback retires Dec 31 →</a></div></div>
+
+<div class="nav" role="banner"><div class="wrap">
+  <a class="logo" href="/"><img src="/brand/logo/nps-survey-cx-os-mark-white.svg" alt=""><span>NPS Survey<small>CX OS by SalesHub</small></span></a>
+  <ul id="navlinks">
+    <li class="dd"><button type="button" class="ddb" aria-expanded="false">Product</button><div class="ddm wide"><div><h6>Suites</h6><a href="/#survey-studio">Survey Studio</a><a href="/#service">Service</a><a href="/#journeys">Customer Journey</a><a href="/#revenue">Sales: Revenue CX</a><a href="/#intelligence">CX Intelligence & AI workers</a><a href="/#brand-kit">Brand Kit & Marketing</a><a class="all" href="/#platform">Platform overview →</a></div><div><h6>Choose and compare</h6><a href="/tour/"><b>Product tour</b><span>Every feature and the problem it solves</span></a><a href="/#compare"><b>Compare</b><span>Native vs. bolt-on survey tools</span></a><a href="/#reviews"><b>Reviews</b><span>Rated 5 stars on AppExchange</span></a><a href="/#switch"><b>Switch from GetFeedback</b><span>Move before December 31, 2026</span></a><a href="/#choose"><b>Which edition is right for me?</b><span>Salesforce-native or standalone, compared</span></a><a href="https://app.npssurveys.com/?utm_source=npssurveys.com&amp;utm_medium=website&amp;utm_campaign=family&amp;utm_content=nav_dd"><b>CX360 Standalone ↗</b><span>Not on Salesforce? AI surveys, service desk and AI agent for any CRM</span></a></div></div></li>
+    <li class="dd"><button type="button" class="ddb" aria-expanded="false">Solutions</button><div class="ddm wide"><div><h6>Experiences</h6><a href="/#customer-experience">Customer experience</a><a href="/#employee-experience">Employee experience</a><a href="/#brand-experience">Brand experience</a><a href="/#market-research">Market research</a></div><div><h6>Industries</h6><a href="/#ind-commercial">B2B, SaaS & Technology</a><a href="/#ind-financial">Financial Services & Insurance</a><a href="/#ind-healthcare">Healthcare & Health-tech</a><a href="/#ind-manufacturing">Manufacturing & Distribution</a><a href="/#ind-consulting">Consulting & Professional Services</a><a href="/#ind-nonprofit">Nonprofit</a><a href="/#ind-education">Education</a><a class="all" href="/#industries">All industry blueprints →</a></div><div><h6>Public sector</h6><a href="/#public-sector">Public sector overview</a><a href="/#ind-sled">State & Local Government</a><a href="/#ind-federal">Federal Civilian Agencies</a><a href="/defense/">Defense</a></div></div></li>
+    <li class="dd"><button type="button" class="ddb" aria-expanded="false">Resources</button><div class="ddm wide"><div><h6>Help &amp; Learning</h6><a href="/help/"><b>Help Center</b><span>Search fixes, how-tos and answers</span></a><a href="/#learn"><b>Learning Center</b><span>Learning paths by role, glossary, NPS calculator</span></a><a href="/help/#guides"><b>Guides &amp; videos</b><span>Admin and user guides, 4K walkthroughs</span></a><a href="/release-notes/"><b>What&#8217;s new</b><span>Every release, newest first</span></a><a href="/help/#contact"><b>Contact support</b><span>support@saleshub.info · 1 (833) 733-2468</span></a></div><div><h6>Insights &amp; tools</h6><a href="/insights/"><b>Insights blog</b><span>Playbooks for real CX problems, every week</span></a><a href="/#roi"><b>ROI calculator</b><span>Build your business case in 60 seconds</span></a><a href="/cx-health/"><b>CX health check</b><span>Score your feedback loop in 2 minutes</span></a><a href="/close-the-loop/"><b>Free PDF: the CFO business case</b><span>Close the Loop, Issue 01</span></a><a href="/#resources"><b>Offering sheets &amp; blueprints</b><span>Industry and public-sector downloads</span></a></div></div></li>
+    <li><a href="/#partners">Partners</a></li><li><a href="/#pricing">Pricing</a></li>
+  </ul>
+  <div class="acts"><a class="btn ghost" href="/#demo">Book a demo</a><a class="btn primary" href="https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3A00000FtRTKUA3&tab=e&utm_source=npssurveys.com&utm_medium=website&utm_campaign=cxos_site&utm_content=nav" target="_blank" rel="noopener">Free trial</a></div>
+  <button class="menu-btn" id="shMenu" aria-expanded="false" aria-controls="shDrawer">Menu</button>
+</div>
+<div class="drawer" id="shDrawer" hidden><div class="wrap">
+  <div><h6>Product</h6><a href="/#platform">Platform</a><a href="/#compare">Compare</a><a href="/#reviews">Reviews</a><a href="/#switch">Switch from GetFeedback</a><a href="/#choose">Which edition is right?</a><a href="https://app.npssurveys.com/?utm_source=npssurveys.com&amp;utm_medium=website&amp;utm_campaign=family&amp;utm_content=drawer">CX360 Standalone ↗</a></div>
+  <div><h6>Solutions</h6><a href="/#customer-experience">Customer experience</a><a href="/#employee-experience">Employee experience</a><a href="/#brand-experience">Brand experience</a><a href="/#market-research">Market research</a><a href="/#industries">All industries</a><a href="/#public-sector">Public sector</a><a href="/defense/">Defense</a><a href="/#ind-healthcare">Healthcare</a></div>
+  <div><h6>Help &amp; Learning</h6><a href="/help/">Help Center</a><a href="/#learn">Learning Center</a><a href="/help/#guides">Guides &amp; videos</a><a href="/release-notes/">What&#8217;s new</a><a href="/help/#contact">Contact support</a></div>
+  <div><h6>Insights &amp; tools</h6><a href="/insights/">Insights blog</a><a href="/#roi">ROI calculator</a><a href="/cx-health/">CX health check</a><a href="/close-the-loop/">CFO business case PDF</a><a href="/#resources">Offering sheets</a></div>
+  <div><h6>Company</h6><a href="/#partners">Partners</a><a href="/#pricing">Pricing</a><a href="/#demo">Book a demo</a></div>
+</div></div></div></div>
+<main><section class="dh"><div class="wrap dh-grid">
+<div class="dh-copy">
+<div class="eyebrow">Defense · Army first, every service</div>
+<h1>Did it work for the Soldier?</h1>
+<p class="lede">The Army now runs recruiting, personnel and case resolution on one Salesforce enterprise. NPS Survey CX OS adds the missing measurement layer inside it: a one-to-three-question survey at the moment of service, every answer on the record, and every low score routed to a named owner with a due date.</p>
+<div class="ctas"><a class="btn primary" href="/files/SalesHub-Defense-One-Pager.pdf" data-track="defense_onepager">Download the one-pager (PDF)</a><a class="btn ghost" href="/#demo" data-track="defense_brief">Request a pilot briefing</a></div>
+<ul class="proof"><li>Runs inside your own Salesforce org</li><li>AppExchange security reviewed</li><li>90-day pilot at one site</li></ul>
+</div>
+<div class="dh-art" aria-hidden="true">
+<svg viewBox="0 0 520 380" class="scene">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16306F"/><stop offset="1" stop-color="#0F1A3D"/></linearGradient></defs>
+<rect width="520" height="380" rx="20" fill="url(#sky)"/>
+<g fill="none" stroke="#8FB0FF" stroke-width="2" opacity=".55"><path d="M120 120 q40 -40 80 0"/><path d="M104 104 q56 -56 112 0"/><path d="M88 88 q72 -72 144 0"/></g>
+<line x1="160" y1="130" x2="160" y2="300" stroke="#C5D0F2" stroke-width="4"/><path d="M140 300 L160 140 L180 300" fill="none" stroke="#C5D0F2" stroke-width="2.5"/><path d="M146 250 H174 M150 210 H170 M154 175 H166" stroke="#C5D0F2" stroke-width="2"/>
+<rect x="40" y="250" width="90" height="70" rx="4" fill="#24326A"/><rect x="52" y="264" width="16" height="14" fill="#8FB0FF" opacity=".7"/><rect x="78" y="264" width="16" height="14" fill="#8FB0FF" opacity=".7"/><rect x="104" y="264" width="16" height="14" fill="#8FB0FF" opacity=".45"/><rect x="52" y="290" width="16" height="14" fill="#8FB0FF" opacity=".45"/><rect x="78" y="290" width="16" height="14" fill="#8FB0FF" opacity=".7"/>
+<rect x="196" y="270" width="110" height="50" rx="4" fill="#24326A"/><rect x="208" y="282" width="86" height="12" rx="2" fill="#8FB0FF" opacity=".35"/>
+<g transform="translate(250 228)"><path d="M0 0 a30 30 0 0 0 42 12 z" fill="#C5D0F2"/><line x1="21" y1="6" x2="36" y2="-12" stroke="#C5D0F2" stroke-width="3"/><circle cx="37" cy="-13" r="4" fill="#C5D0F2"/></g>
+<path d="M0 320 H520 V360 a20 20 0 0 1 -20 20 H20 a20 20 0 0 1 -20 -20 z" fill="#0B1533"/><path d="M0 320 H520" stroke="#3B4877"/>
+<g transform="translate(300 60)"><rect width="196" height="196" rx="14" fill="#fff"/><text x="16" y="30" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600" fill="#5E6B98">NETWORK CUTOVER PULSE</text><text x="16" y="56" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="#0F1A3D">Since the upgrade, how</text><text x="16" y="74" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="#0F1A3D">well does the network</text><text x="16" y="92" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="#0F1A3D">support your work?</text>
+<g font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" text-anchor="middle"><rect x="16" y="108" width="28" height="28" rx="6" fill="#FDECEC"/><text x="30" y="127" fill="#B42318">1</text><rect x="50" y="108" width="28" height="28" rx="6" fill="#B42318"/><text x="64" y="127" fill="#fff">2</text><rect x="84" y="108" width="28" height="28" rx="6" fill="#F4F7FF"/><text x="98" y="127" fill="#3B4877">3</text><rect x="118" y="108" width="28" height="28" rx="6" fill="#F4F7FF"/><text x="132" y="127" fill="#3B4877">4</text><rect x="152" y="108" width="28" height="28" rx="6" fill="#F4F7FF"/><text x="166" y="127" fill="#3B4877">5</text></g>
+<rect x="16" y="150" width="164" height="30" rx="15" fill="#002FA7"/><text x="98" y="170" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#fff">Site lead · due in 2 days</text></g>
+<g transform="translate(40 352)" font-family="IBM Plex Sans, sans-serif"><text font-size="12" fill="#97A5D6">Installation A · Building 12 · 7 days after cutover</text></g>
+</svg>
+</div>
+</div></section>
+
+<section class="band tint"><div class="wrap">
+<div class="eyebrow">Why now</div>
+<h2>The Army settled the platform question. The experience question is next.</h2>
+<div class="facts">
+<div class="fact"><b>Aug 2025</b><span>Army-wide Salesforce license agreement awarded by PEO Enterprise</span><a href="https://www.army.mil/article/287706/peo_enterprise_awards_army_wide_ela_for_crm_software" target="_blank" rel="noopener">army.mil</a></div>
+<div class="fact"><b>$5.6B</b><span>Army IDIQ for Salesforce, open to all of DoD (Jan 2026)</span><a href="https://www.salesforce.com/news/press-releases/2026/01/26/us-army-department-of-war-missionforce-announcement/" target="_blank" rel="noopener">Salesforce</a></div>
+<div class="fact"><b>9.2M</b><span>Soldiers, veterans and families HRC plans to serve with AI self-service</span><a href="https://www.salesforce.com/news/press-releases/2026/01/26/us-army-department-of-war-missionforce-announcement/" target="_blank" rel="noopener">Salesforce</a></div>
+<div class="fact"><b>10 to 12%</b><span>Response on the Army's career engagement and exit surveys today</span><a href="https://federalnewsnetwork.com/army/2026/07/army-overhauls-career-survey-gives-leaders-real-time-insight-into-retention-trends/" target="_blank" rel="noopener">Federal News Network</a></div>
+</div>
+<p class="note">Annual surveys tell leaders how people felt last year. A short question at the moment of service tells a program office this week whether its new system, AI agent or network cutover is working.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="eyebrow">For program managers and commanders</div>
+<h2>The five questions your leadership will ask, answered from Salesforce</h2>
+<div class="qs">
+<div class="q"><h3>Is the new system being used, and does it help?</h3><p>Pulse at go-live + 30, 60 and 90 days. Adoption score by unit, site and role.</p></div>
+<div class="q"><h3>Are our AI agents resolving cases well?</h3><p>Satisfaction on every closed case, split by human and AI resolution. Low AI scores go to a reviewer.</p></div>
+<div class="q"><h3>Which sites are struggling after the cutover?</h3><p>Results by installation and building, so field teams go where users are hurting first.</p></div>
+<div class="q"><h3>How fast do we fix what is broken?</h3><p>Every low score is a follow-up with an owner and due date. Time to close is tracked.</p></div>
+<div class="q"><h3>Where should the next dollar go?</h3><p>AI groups comments by cause each month, so funding follows the top problems users name.</p></div>
+</div>
+</div></section>
+
+<section class="band tint" id="army"><div class="wrap">
+<div class="eyebrow">Army use cases</div>
+<h2>Six moments the Army already records in Salesforce or on a schedule</h2>
+<div class="cases">
+<article class="case"><div class="ic">HR</div><h3>HR case resolved, by a person or an AI agent</h3><dl><dt>Trigger</dt><dd>Case status = Closed</dd><dt>Ask</dt><dd>"Did we resolve your request?" and "How easy was it?"</dd><dt>If low</dt><dd>Case reopened to a named agent, 2-day due date</dd><dt>Fits</dt><dd>Human Resources Command, personnel and pay programs</dd></dl></article>
+<article class="case"><div class="ic">RC</div><h3>Recruiting step completed</h3><dl><dt>Trigger</dt><dd>Applicant record moves stage</dd><dt>Ask</dt><dd>"How clear was the next step?"</dd><dt>If low</dt><dd>Task to the recruiter and station lead</dd><dt>Fits</dt><dd>Accessions and recruiting on Salesforce</dd></dl></article>
+<article class="case"><div class="ic">NW</div><h3>Network cutover on an installation</h3><dl><dt>Trigger</dt><dd>Cutover date + 7 and + 30 days</dd><dt>Ask</dt><dd>"Since the upgrade, how well does the network support your work?"</dd><dt>If low</dt><dd>Ticket to the site lead; results by building</dd><dt>Fits</dt><dd>Enterprise network modernization, garrison G6</dd></dl></article>
+<article class="case"><div class="ic">GO</div><h3>New system go-live</h3><dl><dt>Trigger</dt><dd>Go-live + 30, 60, 90 days</dd><dt>Ask</dt><dd>"How well does the new system support your work?"</dd><dt>If low</dt><dd>Training task to the program office</dd><dt>Fits</dt><dd>Any program office fielding software</dd></dl></article>
+<article class="case"><div class="ic">WO</div><h3>Housing or facility work order closed</h3><dl><dt>Trigger</dt><dd>Work order: Closed</dd><dt>Ask</dt><dd>"Was your repair completed to your satisfaction?"</dd><dt>If low</dt><dd>Task to the housing office, 72-hour due date</dd><dt>Fits</dt><dd>Garrison, housing and facilities teams</dd></dl></article>
+<article class="case"><div class="ic">TR</div><h3>Course or training completed</h3><dl><dt>Trigger</dt><dd>Course record: Complete</dd><dt>Ask</dt><dd>"How well did this training prepare you?"</dd><dt>If low</dt><dd>Task to the course manager</dd><dt>Fits</dt><dd>Schools, training and simulation programs</dd></dl></article>
+</div>
+</div></section>
+
+<section class="band" id="services"><div class="wrap">
+<div class="eyebrow">One pattern, every service</div>
+<h2>Built for the Army, ready for the joint force</h2>
+<p class="sub">The Army's Salesforce vehicle is open to all of DoD, and the Air Force already buys on it. The same feedback loop works wherever a service runs Salesforce.</p>
+<div class="svc">
+<div class="s"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40V22l16-10 16 10v18" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M24 12V4M20 6h8" stroke="currentColor" stroke-width="2.5"/><rect x="19" y="28" width="10" height="12" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><h3>Army</h3><p>HR cases, recruiting, network cutovers, new-system adoption, garrison services.</p></div>
+<div class="s"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 30h36l-5 8H11z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 30V20h14v10M22 20v-8" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M4 44q5-3 10 0t10 0 10 0 10 0" fill="none" stroke="currentColor" stroke-width="2"/></svg><h3>Navy</h3><p>Sailor personnel and pay cases, facility and shore-base work orders, training pipelines.</p></div>
+<div class="s"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l3 14 15 8v4l-15-4-1 10 5 4v3l-7-2-7 2v-3l5-4-1-10-15 4v-4l15-8z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><h3>Air Force</h3><p>Personnel modernization, base civil engineering requests, help desk and new-system rollouts.</p></div>
+<div class="s"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34l6-14h20l6 14z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M4 42q5-3 10 0t10 0 10 0 10 0" fill="none" stroke="currentColor" stroke-width="2"/><path d="M18 20v-6h12v6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><h3>Marine Corps</h3><p>PCS and in-processing, barracks maintenance, unit and family readiness services.</p></div>
+<div class="s"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="19" y="19" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" transform="rotate(45 24 24)"/><path d="M4 24h10M34 24h10M24 4v10M24 34v10" stroke="currentColor" stroke-width="2.5"/><rect x="2" y="20" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="38" y="20" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2"/></svg><h3>Space Force</h3><p>Guardian onboarding, mission-system adoption, IT service experience.</p></div>
+<div class="s"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l16 6v12c0 10-7 18-16 22-9-4-16-12-16-22V10z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M17 24l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><h3>Guard and Reserve</h3><p>Self-service portals, drill and readiness support, family programs.</p></div>
+</div>
+<p class="sub small">Same loop for federal civilian and state agencies: <a href="/#public-sector">see public sector</a>.</p>
+</div></section>
+
+<section class="band tint" id="loop"><div class="wrap">
+<div class="eyebrow">How it works</div>
+<h2>Every low score gets an owner, and every fix gets measured again</h2>
+<ol class="loop">
+<li><b>Service happens</b><span>Case closed, cutover done or system goes live</span></li>
+<li><b>Short survey</b><span>1 to 3 questions by email, text, link or QR</span></li>
+<li><b>Saved on the record</b><span>Answer stored in your own Salesforce org</span></li>
+<li class="hot"><b>Low score routed</b><span>Named owner and due date; AI drafts the reply</span></li>
+<li><b>Monthly review</b><span>AI groups comments by cause for the owning team</span></li>
+<li><b>Fix and re-measure</b><span>Change the process, ask the same question again</span></li>
+</ol>
+</div></section>
+
+<section class="band" id="pilot"><div class="wrap">
+<div class="eyebrow">Proposal-ready</div>
+<h2>A 90-day pilot, from install to a decision on scale</h2>
+<div class="phases">
+<div class="ph"><small>Weeks 1 to 2</small><b>Set up</b><span>Install in a sandbox. Pick one moment and one site. Start survey and privacy approvals.</span></div>
+<div class="ph"><small>Weeks 3 to 4</small><b>Configure</b><span>Surveys, routing and dashboards by site. Test sends to the pilot team.</span></div>
+<div class="ph hot"><small>Weeks 5 to 10</small><b>Live at one site</b><span>Real cases send surveys. Owners close every low score each week.</span></div>
+<div class="ph"><small>Weeks 11 to 13</small><b>Readout</b><span>Response rate, scores by site, top causes, time to follow-up. Scale, adjust or stop.</span></div>
+</div>
+<p class="note">Nothing reaches a service member before the go-live gate: approvals done and test sends passed.</p>
+</div></section>
+
+<section class="band tint" id="buy"><div class="wrap two">
+<div>
+<div class="eyebrow">Security and approvals</div>
+<h2>Inside your boundary</h2>
+<ul class="ticks">
+<li>Installs into your Salesforce org; answers never leave it for a vendor cloud</li>
+<li>Uses your org's sharing rules, field-level security and single sign-on</li>
+<li>Passed Salesforce's AppExchange security review</li>
+<li>Each survey set as anonymous or identified</li>
+<li>We work with your survey approval, privacy and records offices before any live send; ATO inheritance confirmed with your security team</li>
+</ul>
+</div>
+<div>
+<div class="eyebrow">How to buy</div>
+<h2>One price per org, unlimited users</h2>
+<table class="price"><tr><td>CX Lite</td><td>$3,500 / year</td></tr><tr><td>CX Pro</td><td>$8,500 / year</td></tr><tr><td>CX OS Insights</td><td>from $16,000 / year</td></tr></table>
+<ul class="ticks">
+<li>Government Purchase Card for CX Lite or CX Pro</li>
+<li>Carahsoft, by quote</li>
+<li>Inside a Salesforce partner's task order</li>
+</ul>
+<p class="cred">SalesHub, LLC · UEI Y8JGEMLEF9L3 · CAGE 02S16 · Salesforce ISV and consulting partner since 2018 · AUSA lifetime member · 2025 HIRE Vets Medallion Platinum</p>
+</div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2>Pick one moment and one site. We'll show you the readout in 90 days.</h2>
+<div class="ctas"><a class="btn primary" href="/files/SalesHub-Defense-One-Pager.pdf" data-track="defense_onepager_bottom">Download the one-pager</a><a class="btn ghost light" href="/#demo" data-track="defense_brief_bottom">Request a pilot briefing</a></div>
+<p>Or write to <a href="mailto:support@saleshub.info?subject=Defense%20pilot%20briefing">support@saleshub.info</a> · 1 (833) 733-2468</p>
+</div></section>
+
+<section class="srcs"><div class="wrap"><p><b>Sources:</b> <a href="https://www.army.mil/article/287706/peo_enterprise_awards_army_wide_ela_for_crm_software" target="_blank" rel="noopener">PEO Enterprise Army-wide CRM license agreement (army.mil, Aug 2025)</a>; <a href="https://www.salesforce.com/news/press-releases/2026/01/26/us-army-department-of-war-missionforce-announcement/" target="_blank" rel="noopener">U.S. Army awards Salesforce $5.6B contract (Salesforce, Jan 2026)</a>; <a href="https://www.nextgov.com/emerging-tech/2026/05/air-force-taps-salesforces-army-contract-personnel-modernization-work/413522/" target="_blank" rel="noopener">Air Force taps Salesforce's Army contract (Nextgov/FCW, May 2026)</a>; <a href="https://federalnewsnetwork.com/army/2026/07/army-overhauls-career-survey-gives-leaders-real-time-insight-into-retention-trends/" target="_blank" rel="noopener">Army overhauls career survey (Federal News Network, Jul 2026)</a>. Illustrations are representative; installation and data are fictional. No government endorsement implied.</p></div></section>
+</main><footer class="sf"><div class="sfw">
+  <div class="ftop"><a href="/" class="fbrand" aria-label="NPS Survey CX OS home"><img src="/brand/logo/nps-survey-cx-os-logo-white.svg" alt="NPS Survey, CX OS by SalesHub" width="198" height="60"></a><p class="ftag">Every human experience, connected in one place. Built on the Salesforce Platform, 100% native.</p><div class="fbadges" style="display:flex;gap:16px;align-items:center;margin-top:18px"><a href="https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3A00000FtRTKUA3&amp;utm_source=npssurveys.com&amp;utm_medium=website&amp;utm_campaign=cxos_site&amp;utm_content=footer_badge" target="_blank" rel="noopener"><img src="/brand/partners/badges/agentexchange-h-480.png" alt="Available on AgentExchange" width="129" height="56" style="height:56px;width:auto;display:block"></a></div></div>
+  <div class="fcols">
+  <div><h4>Product</h4><ul><li><a href="/#platform">Platform</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#roi">ROI calculator</a></li><li><a href="/#compare">Compare</a></li><li><a href="/#choose">Which edition is right?</a></li><li><a href="/#reviews">Reviews</a></li><li><a href="https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3A00000FtRTKUA3&tab=e&utm_source=npssurveys.com&utm_medium=website&utm_campaign=cxos_site&utm_content=footer" target="_blank" rel="noopener">AgentExchange listing</a></li></ul><h4>Switching</h4><ul><li><a href="/#switch">Switch from GetFeedback</a></li></ul></div>
+  <div><h4>Solutions</h4><ul><li><a href="/#customer-experience">Customer experience</a></li><li><a href="/#employee-experience">Employee experience</a></li><li><a href="/#brand-experience">Brand experience</a></li><li><a href="/#market-research">Market research</a></li></ul><h4>Industries</h4><ul><li><a href="/#public-sector">Public sector</a></li><li><a href="/defense/">Defense</a></li><li><a href="/#ind-healthcare">Healthcare</a></li><li><a href="/#industries">All industries</a></li></ul></div>
+  <div><h4>Learn</h4><ul><li><a href="/help/">Help Center</a></li><li><a href="/#learn">Learning Center</a></li><li><a href="/insights/">Insights blog</a></li><li><a href="/#resources">Downloads &amp; videos</a></li><li><a href="/install/">Install guide</a></li><li><a href="/tour/">Product tour</a></li><li><a href="/#demo">Book a demo</a></li></ul></div>
+  <div><h4>Company</h4><ul><li><a href="https://saleshub.info" target="_blank" rel="noopener">About SalesHub</a></li><li><a href="/#partners">Partner program</a></li><li><a href="https://app.npssurveys.com/?utm_source=npssurveys.com&amp;utm_medium=website&amp;utm_campaign=family&amp;utm_content=footer">CX360 Standalone (any CRM)</a></li><li><a href="mailto:support@saleshub.info">support@saleshub.info</a></li><li><a href="tel:+18337332468">1 (833) 733-2468</a></li></ul><p class="addr">SalesHub, LLC<br>1853 Piedmont Rd, Suite 301<br>Marietta, GA 30066</p><img src="/brand/partners/badges/sf-partner-h-480.png" alt="Salesforce Partner" width="98" height="56" style="display:block;height:56px;width:auto;margin-top:16px"></div>
+  </div>
+  <div class="fsoc"><div class="fsoci"><a href="https://www.linkedin.com/company/12673581" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z" fill="currentColor"/></svg></a><a href="https://www.youtube.com/@saleshubllc" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.8 12 4.8 12 4.8s-6.8 0-8.5.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.7.4 8.5.4 8.5.4s6.8 0 8.5-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-4.8zM9.8 15.1V8.9l5.7 3.1z" fill="currentColor"/></svg></a><a href="https://www.instagram.com/saleshub.info" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></a></div><span>&copy; 2026 SalesHub, LLC. All rights reserved.</span></div>
+  <div class="flegal"><a href="https://saleshub.info/privacy-policy" target="_blank" rel="noopener">Privacy policy</a><a href="mailto:support@saleshub.info">Contact</a><span>UEI Y8JGEMLEF9L3 · CAGE 02S16 · Salesforce, AppExchange and AgentExchange are trademarks of Salesforce, Inc., used here to describe compatibility. No government endorsement implied. Net Promoter&reg; and NPS&reg; are registered trademarks of Bain &amp; Company, Inc., NICE Systems, Inc. and Fred Reichheld.</span></div>
+</div></footer>
+<script src="/assets/track.js"></script>
+<script src="/assets/header.js?v=1" defer></script><script src="/assets/chat/chat.js" defer></script>
+</body></html>

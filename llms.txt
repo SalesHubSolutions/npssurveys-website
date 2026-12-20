@@ -20,6 +20,9 @@ Install from Salesforce AppExchange with a 15-day free trial. One price per org,
 - Executive PDF reports: Customer Loyalty, Renewal Risk, Brand Ambassador, Employee Recognition, Service Champions
 - Google review requests for promoters
 
+## Defense
+- [Defense and Army](https://www.npssurveys.com/defense/): Army-first use cases (HR cases and AI agents, recruiting, network cutovers, new-system adoption, work orders, training), multi-service view, 90-day pilot, one-pager PDF
+
 ## Company
 - Made by SalesHub, LLC, Marietta, Georgia, USA. Support: support@saleshub.info
 - [Insights blog](https://www.npssurveys.com/insights/)
