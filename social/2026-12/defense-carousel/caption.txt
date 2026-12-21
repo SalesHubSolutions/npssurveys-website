@@ -1,0 +1,15 @@
+Did it work for the Soldier?
+
+Most programs can tell you a request was closed. Far fewer can tell you it worked for the person who asked.
+
+The Army's own career and exit surveys see roughly 10 to 12 percent response. Annual surveys land months after the moment they ask about. And the case systems are already on Salesforce.
+
+What's missing is the feedback layer: one short question when a request closes, every low score routed to the site lead with a due date, and a leadership view of what got fixed.
+
+Swipe for the five-slide version, or see the defense use cases at npssurveys.com/defense
+
+Where does feedback from the people you serve get lost today: the survey, the routing, or the follow-up?
+
+#ArmyModernization #CustomerExperience #Salesforce #GovCon #PublicSector
+
+No government endorsement implied.
