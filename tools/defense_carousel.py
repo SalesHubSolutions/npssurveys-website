@@ -19,6 +19,7 @@ if mk:
     qi.paste(pad, ((qi.width - s) // 2, (qi.height - s) // 2))
 buf = io.BytesIO(); qi.save(buf, "PNG"); QR = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
 PH = lambda f: nc.uri("brand/photos/" + f)
+MIL = lambda f: nc.uri("social/2026-12/defense-carousel/" + f)
 SHOT = nc.uri("social/2026-12/defense-carousel/shot-inbox.jpg")
 BADGE = nc.uri("brand/partners/badges/agentexchange-h-960.png")
 CORAL, GREY, TEAL, KLEIN, NAVY = "#EB6665", "#98A2B3", "#267A72", "#002FA7", "#0F1A3D"
@@ -70,16 +71,16 @@ def page(n, text, stage="", note="", last=False):
 <div class="top">{nc.LOCK.replace('height:64px','height:66px')}<div class="badge"><img src="{BADGE}"></div></div>
 <div class="c">{text}</div><div class="stage">{stage}</div>{band}</body></html>"""
 SCALE = ''.join(f'<span style="flex:1;text-align:center;font-size:30px;font-weight:600;padding:14px 0;border-radius:12px;background:{c};color:{t};{o}">{n}</span>'
-                for n, c, t, o in [(1, '#FBE3E3', NAVY, ''), (2, CORAL, '#fff', 'box-shadow:0 0 0 4px ' + NAVY), (3, '#EEF0F4', NAVY, ''), (4, '#E3F1EF', TEAL, ''), (5, TEAL, '#fff', '')])
+                for n, c, t, o in [(1, '#FBE3E3', NAVY, ''), (2, '#FBE3E3', NAVY, ''), (3, '#EEF0F4', NAVY, ''), (4, '#E3F1EF', TEAL, ''), (5, TEAL, '#fff', '')])
 def tag(color, text, pos):
     return f'<div class="tag" style="{pos}"><span class="dot" style="background:{color}"></span>{text}</div>'
 ENDORSE = "No government endorsement implied."
 SLIDES = [
  # 1. Hook: an unhappy person, the question nobody asked
  dict(text='<div class="k">Defense feedback</div><h1>Did it work for the Soldier?</h1><p>Most programs can tell you a request was closed. Few can tell you it worked for the person who asked.</p>',
-      stage=f'<div class="ph" style="right:64px;top:0;width:400px;height:430px"><img src="{PH("agent-headset.jpg")}" style="object-position:center 22%"></div>'
-            f'<div class="card" style="left:64px;top:150px;width:580px"><b class="l">After the request closes</b><div style="font-size:31px;font-weight:600;margin-bottom:18px">Did this solve your problem?</div><div style="display:flex;gap:12px">{SCALE}</div></div>'
-            + tag(CORAL, 'Score 2: not solved', 'left:330px;top:50px'), note=ENDORSE),
+      stage=f'<div class="ph" style="right:64px;top:-20px;width:600px;height:440px"><img src="{MIL("photo-army.jpg")}" style="object-position:55% 35%"></div>'
+            f'<div class="card" style="left:64px;top:190px;width:540px"><b class="l">After the request closes</b><div style="font-size:31px;font-weight:600;margin-bottom:18px">Did this solve your problem?</div><div style="display:flex;gap:12px">{SCALE}</div></div>'
+            , note="U.S. Army photo by Sgt. Daphney Black (public domain). " + ENDORSE),
  # 2. The response gap: 1 in 10 answers
  dict(text='<div class="k">The response gap</div><div class="big">10–12%</div><h2 style="font-size:54px;margin-top:16px">typical response to the Army\'s career and exit surveys</h2>',
       stage='<div style="position:absolute;left:0;right:0;top:10px"><div class="ppl">' + '<div class="pp on"></div>' + '<div class="pp"></div>' * 9 + '</div>'
@@ -92,17 +93,16 @@ SLIDES = [
             f'<div class="step" style="left:726px;top:140px"><small>Month 12</small><strong>Results</strong><span>The people have moved on</span><div class="bar"><i style="width:100%;background:{CORAL}"></i></div></div>', note=ENDORSE),
  # 4. The fix, in the product: unhappy becomes happy (coral, Klein, grey, teal)
  dict(text='<div class="k">Already on Salesforce</div><h2>The case system is there. The feedback layer is not.</h2><p>A low score reaches the right person the same day.</p>',
-      stage=f'<div class="ph" style="right:64px;top:0;width:380px;height:440px"><img src="{PH("agent-smile.jpg")}" style="object-position:center 20%"></div>'
+      stage=f'<div class="ph" style="right:64px;top:0;width:380px;height:440px"><img src="{MIL("photo-navy.jpg")}" style="object-position:58% 30%"></div>'
             f'<div class="ph" style="left:64px;top:0;width:620px;height:290px;border-radius:18px;box-shadow:0 18px 50px rgba(4,11,38,.5),0 0 0 6px #fff"><img src="{SHOT}" style="object-position:left top"></div>'
             + tag(CORAL, 'Low score · not solved', 'left:64px;top:318px') + tag(KLEIN, 'Routed to the site lead', 'left:400px;top:318px')
             + tag(GREY, 'Called back · in progress', 'left:64px;top:386px') + tag(TEAL, 'Fixed · new score 5', 'left:430px;top:386px'),
-      note="Product screen with sample data. Army enterprise Salesforce: $5.6B contract vehicle (2026). " + ENDORSE),
+      note="Product screen with sample data. U.S. Navy photo by PO3 Aaron Lau (public domain). Army enterprise Salesforce: $5.6B contract vehicle (2026). " + ENDORSE),
  # 5. Pilot + one yellow button + square QR with its label underneath
  dict(text='<div class="k">Start small</div><h2>A 90 day pilot at one site</h2><p>One service line. Short pulse surveys on the records you already keep. Every low score gets an owner and a due date.</p>',
-      stage=f'<div class="step" style="left:64px;top:-10px"><small>Day 1</small><strong>Pulse</strong><span>Surveys go live on one service line</span><div class="bar"><i style="width:33%;background:{GREY}"></i></div></div>'
-            f'<div class="step" style="left:395px;top:-10px"><small>Day 30</small><strong>Fix</strong><span>Every low score has an owner</span><div class="bar"><i style="width:66%;background:{KLEIN}"></i></div></div>'
-            f'<div class="step" style="left:726px;top:-10px"><small>Day 90</small><strong>Readout</strong><span>What got fixed, for leadership</span><div class="bar"><i style="width:100%;background:{TEAL}"></i></div></div>',
-      note="100% native to Salesforce. Army, Navy, Air Force and Marine Corps use cases. " + ENDORSE, last=True),
+      stage=f'<div class="ph" style="right:64px;top:-20px;width:340px;height:330px"><img src="{MIL("photo-af.jpg")}" style="object-position:20% 30%"></div>'
+            + ''.join(f'<div class="card" style="left:64px;top:{t}px;width:580px;padding:20px 28px;display:flex;align-items:center;gap:22px"><span style="font-size:19px;font-weight:600;color:#5A6787;letter-spacing:.08em;width:96px">{d}</span><span style="font-family:IBM Plex Serif;font-weight:600;font-size:30px;flex:1">{w}</span><span class="dot" style="width:20px;height:20px;background:{c}"></span></div>' for t, d, w, c in [(-20, 'DAY 1', 'Surveys go live', GREY), (88, 'DAY 30', 'Every low score owned', KLEIN), (196, 'DAY 90', 'Readout to leadership', TEAL)]),
+      note="U.S. Air Force photo by SSgt. Daryl Knee (public domain). 100% native to Salesforce. " + ENDORSE, last=True),
 ]
 if __name__ == "__main__":
     from playwright.sync_api import sync_playwright
