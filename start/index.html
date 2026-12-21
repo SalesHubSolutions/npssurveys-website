@@ -122,6 +122,23 @@ h1,h2,.h2{font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif!important
 <link rel="stylesheet" href="/brand/scale.css"><link rel="stylesheet" href="/assets/depth.css?v=1">
 <link rel="stylesheet" href="/assets/footer.css?v=1">
 <link rel="stylesheet" href="/assets/header.css?v=1">
+<style>
+.planlink{margin:14px 0 0;font-size:.98rem}.planlink a{color:#fff;font-weight:600;text-underline-offset:3px}
+#plan{scroll-margin-top:84px}
+.planform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
+.planform .sub{margin-bottom:0}
+.plancard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 18px 40px rgba(0,47,167,.12)}
+.plancard .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.plancard label{display:block;font-size:.88rem;font-weight:600;margin:0 0 5px}
+.plancard input,.plancard select{width:100%;padding:12px;margin:0 0 14px;border:1px solid #8794B8;border-radius:10px;font:inherit;font-size:1rem;background:#fff;color:var(--ink)}
+.plancard input:focus-visible,.plancard select:focus-visible{outline:3px solid #8EA8FF;outline-offset:1px}
+.plancard button{width:100%;border:0;cursor:pointer;font-family:inherit}
+.plancard .note{font-size:.86rem;color:var(--soft);margin:12px 0 0}
+.plancard .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.plancard [hidden]{display:none}
+@media (max-width:900px){.planform{grid-template-columns:minmax(0,1fr);gap:26px}}
+@media (max-width:480px){.plancard .row{grid-template-columns:minmax(0,1fr)}}
+</style>
 <script src="/assets/track.js"></script></head>
 <body>
 <div class="sh"><div class="fam" role="navigation" aria-label="NPS Survey products"><div class="wrap"><span class="lbl">NPS Survey products</span><a href="/" aria-current="true"><span class="dot" aria-hidden="true"></span>For Salesforce <span class="tag">· native on AgentExchange</span></a><a href="https://app.npssurveys.com/?utm_source=npssurveys.com&amp;utm_medium=website&amp;utm_campaign=family&amp;utm_content=family_bar">CX360 Standalone <span class="tag">· any CRM or none</span> ↗</a><a class="help" href="/#switch">GetFeedback retires Dec 31 →</a></div></div>
@@ -161,6 +178,7 @@ h1,h2,.h2{font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif!important
    <a class="btn primary" data-appx="hero" href="#">Start your free trial</a>
    <a class="btn ghost" data-demo="hero" href="#">Book a 30-minute demo</a>
   </div>
+  <p class="planlink">Not ready for a trial? <a href="#plan">Get a setup plan and pricing by email</a></p>
   <p class="fine">Rated 5 stars on Salesforce AppExchange. Your data never leaves your org.<br>Offer for new customers who sign an annual plan by December 31, 2026. <a href="#terms" style="color:#fff">Offer terms</a></p>
  </div>
  <div class="heroimg"><img src="/start/hero-every-answer-owner.jpg" alt="Every unhappy answer gets an owner: follow-ups with owners and steps, and account health with a weighted NPS dial" width="1005" height="820" fetchpriority="high"></div>
@@ -169,6 +187,34 @@ h1,h2,.h2{font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif!important
 <div class="proof"><div class="wrap">
  <span><b>100%</b> native to Salesforce</span><span><b>NPS, CSAT, CES</b> and custom forms</span><span><b>AI</b> reads every comment</span><span>Passed AppExchange security review</span>
 </div></div>
+
+<section class="band tint" id="plan"><div class="wrap planform">
+ <div>
+  <h2>Not ready for a trial? Get a setup plan and pricing by email.</h2>
+  <p class="sub">Tell us what you use today. We will reply within one business day with a short setup plan for your Salesforce org and the plan that fits, with its price.</p>
+ </div>
+ <div class="plancard">
+  <form id="planForm" action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST" target="plan_frame" novalidate>
+   <input type="hidden" name="oid" value="00D6g000001VQio">
+   <input type="hidden" name="retURL" value="https://www.npssurveys.com/thanks.html">
+   <input type="hidden" name="lead_source" value="Web">
+   <input type="hidden" name="description" id="pl_desc" value="Setup plan and pricing request. Page: /start/">
+   <div class="row">
+    <div><label for="pl_fn">First name</label><input id="pl_fn" name="first_name" autocomplete="given-name" maxlength="40" required></div>
+    <div><label for="pl_ln">Last name</label><input id="pl_ln" name="last_name" autocomplete="family-name" maxlength="80" required></div>
+   </div>
+   <label for="pl_em">Work email</label><input id="pl_em" name="email" type="email" autocomplete="email" maxlength="80" required>
+   <label for="pl_co">Company</label><input id="pl_co" name="company" autocomplete="organization" maxlength="40" required>
+   <label for="pl_q">What do you use for customer surveys today?</label>
+   <select id="pl_q"><option>Nothing yet</option><option>GetFeedback</option><option>Another survey tool</option><option>Salesforce Surveys</option><option>Not sure</option></select>
+   <div class="hp" aria-hidden="true"><label for="pl_web">Website</label><input id="pl_web" tabindex="-1" autocomplete="off"></div>
+   <button class="btn blue" type="submit">Email me the plan and pricing</button>
+   <p class="note">We use your details only to reply to this request.</p>
+  </form>
+  <div id="planOk" role="status" tabindex="-1" hidden><h3>Thanks. Your request is in.</h3><p>We will reply within one business day. Want to move faster? <a data-demo="plan_thanks" href="#">Book a 30-minute demo</a>.</p></div>
+  <iframe name="plan_frame" title="Form response" hidden></iframe>
+ </div>
+</div></section>
 
 <section class="band" id="iris"><div class="wrap">
  <p class="kick">Meet Iris</p>
@@ -265,6 +311,22 @@ h1,h2,.h2{font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif!important
   try{if(a.dataset.appx)gtag("event","appexchange_click",{placement:a.dataset.appx,page:"start"});
       else if(a.dataset.demo)gtag("event","demo_click",{placement:a.dataset.demo,page:"start"});}catch(_){}});
  var v=document.querySelector("video");if(v)v.addEventListener("play",function(){try{gtag("event","video_play",{page:"start"})}catch(_){}},{once:true});
+})();
+</script>
+<script>
+(function(){
+ var f=document.getElementById("planForm");if(!f)return;
+ var ok=document.getElementById("planOk"),p=new URLSearchParams(location.search),bits=[];
+ ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","gclid"].forEach(function(k){if(p.get(k))bits.push(k+"="+p.get(k).slice(0,120))});
+ /* On window, so this runs before track.js appends first and last touch at the document. */
+ window.addEventListener("submit",function(e){
+  if(e.target!==f)return;
+  if(document.getElementById("pl_web").value){e.preventDefault();e.stopPropagation();return}
+  if(!f.checkValidity()){e.preventDefault();e.stopPropagation();f.reportValidity();return}
+  document.getElementById("pl_desc").value="Setup plan and pricing request. Survey tool today: "+document.getElementById("pl_q").value+". Page: /start/"+(bits.length?". "+bits.join("&"):"");
+  setTimeout(function(){f.hidden=true;ok.hidden=false;ok.focus();
+   try{window.gtag("event","generate_lead",{form:"start_setup_plan"})}catch(x){}},300);
+ },true);
 })();
 </script>
 <script src="/assets/chat/chat.js" defer></script>
