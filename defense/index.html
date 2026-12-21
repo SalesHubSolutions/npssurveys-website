@@ -32,7 +32,42 @@ figure.fig{margin:28px 0;}figure.fig svg{width:100%;height:auto;display:block;bo
 .card h2{font-size:1.2rem;margin:0;line-height:1.3}.card p{color:var(--fg-soft);margin:0;font-size:.95rem}.tag{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--link)}
 .card .more{margin-top:auto;font-weight:700;color:var(--link);font-size:.9rem}
 footer{border-top:1px solid var(--line);padding:28px 0;font-size:.85rem;color:var(--fg-mute)}
-.lead-ph{margin:-34px 0 0}.lead-ph img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px;box-shadow:0 18px 44px rgba(4,11,38,.18)}.card{overflow:hidden}.card .cimg{display:block;margin:-22px -22px 8px;width:calc(100% + 44px);max-width:none;aspect-ratio:16/9;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}.card:hover .cimg{transform:scale(1.04)}</style><link rel="stylesheet" href="/assets/depth.css?v=1"><link rel="stylesheet" href="/assets/footer.css?v=1"><link rel="stylesheet" href="/assets/header.css?v=1"><style>
+.lead-ph{margin:-34px 0 0}.lead-ph img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px;box-shadow:0 18px 44px rgba(4,11,38,.18)}.card{overflow:hidden}.card .cimg{display:block;margin:-22px -22px 8px;width:calc(100% + 44px);max-width:none;aspect-ratio:16/9;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}.card:hover .cimg{transform:scale(1.04)}.svc{padding:72px 0;background:#fff}.svc h2{font-size:clamp(1.6rem,2.8vw,2.2rem);line-height:1.2;margin:0 0 10px;max-width:820px;color:#0F1A3D}.svc .lede{color:#3B4877;max-width:720px;margin:0 0 28px}
+.svc-grid{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 1fr;gap:16px;min-height:560px}
+.svc-tile{position:relative;overflow:hidden;border-radius:18px;margin:0;background:#0F1A3D}.svc-tile.big{grid-row:1/3}
+.svc-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}.svc-tile:hover img{transform:scale(1.03)}
+.svc-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,47,167,0) 35%,rgba(0,34,122,.55) 62%,rgba(15,26,61,.92) 100%)}
+.svc-tile figcaption{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:22px 24px;color:#fff}
+.svc-tile .br{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#002FA7;border-radius:6px;padding:4px 10px;margin-bottom:10px}
+.svc-tile b{display:block;font-family:'IBM Plex Serif',Georgia,serif;font-size:1.35rem;line-height:1.25;margin-bottom:6px}.svc-tile.big b{font-size:1.75rem}
+.svc-tile span.t{display:block;color:#DCE4F7;font-size:.95rem;line-height:1.45;max-width:46ch}
+.svc-tile small{display:block;margin-top:10px;color:#97A5D6;font-size:.72rem}
+@media (max-width:820px){.svc-grid{grid-template-columns:1fr;grid-template-rows:none;min-height:0}.svc-tile,.svc-tile.big{grid-row:auto;min-height:340px}}
+@media (prefers-reduced-motion:reduce){.svc-tile img{transition:none}}
+.mq{position:relative;margin-top:30px;padding:34px 18px 46px 34px;border-radius:28px;background:linear-gradient(160deg,#4F7BFF 0%,#1E4FD6 45%,#0F2A86 100%);box-shadow:0 40px 80px rgba(0,0,0,.35)}
+.mq:before{content:"";position:absolute;inset:0;border-radius:28px;background:radial-gradient(400px 200px at 80% 0%,rgba(255,255,255,.35),transparent 60%);pointer-events:none}
+.mq-win{position:relative;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 20px 40px rgba(8,20,70,.35);font-size:11px;color:#0F1A3D}
+.mq-top{display:flex;align-items:center;gap:14px;white-space:nowrap;overflow:hidden;padding:10px 14px;border-bottom:1px solid #E6ECF8}.mq-top b{font-size:12px;margin-right:6px}.mq-top em{font-style:normal;color:#5E6B98}.mq-top em.on{color:#002FA7;font-weight:700;border-bottom:2px solid #002FA7;padding-bottom:2px}
+.mq-dot{width:14px;height:14px;border-radius:50%;border:3px solid #002FA7}
+.mq-body{display:grid;grid-template-columns:112px 1fr}.mq-side{background:#002FA7;padding:10px 8px;display:flex;flex-direction:column;gap:4px}
+.mq-side i{white-space:nowrap;font-style:normal;color:#DCE4F7;padding:5px 6px;border-radius:6px;font-size:10px;display:flex;justify-content:space-between}.mq-side i.on{background:rgba(255,255,255,.18);color:#fff;font-weight:700}.mq-side s{text-decoration:none;background:#F46767;color:#0F1A3D;border-radius:8px;padding:0 5px;font-size:9px}
+.mq-main{padding:12px;background:#F4F7FF}.mq-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mq-kpis div{background:#fff;border:1px solid #E6ECF8;border-radius:10px;padding:8px}.mq-kpis small,.mq-chart small{color:#5E6B98;font-size:9.5px;display:block}.mq-kpis b{font-size:20px;display:block;line-height:1.2}.mq-kpis b span{font-size:11px;color:#5E6B98}.mq-kpis u{text-decoration:none;font-size:9px;color:#5E6B98}
+.mq-chart{margin-top:8px;background:#fff;border:1px solid #E6ECF8;border-radius:10px;padding:10px}.mq-chart p{display:grid;grid-template-columns:78px 1fr 26px;align-items:center;gap:6px;margin:6px 0 0;font-size:10px}
+.mq-chart p em{display:block;height:8px;border-radius:4px;background:#1E4FD6}.mq-chart p em.r{background:#F46767}.mq-chart p b{text-align:right}
+.mq-card{position:absolute;background:#fff;border-radius:14px;box-shadow:0 18px 40px rgba(8,20,70,.35);color:#0F1A3D}
+.mq-card.c1{left:-26px;bottom:-18px;display:flex;gap:10px;align-items:center;padding:10px 14px}.mq-card.c1 small{display:block;font-size:10px;color:#5E6B98}.mq-card.c1 b{font-size:12.5px}
+.av{width:34px;height:34px;border-radius:50%;background:#002FA7;color:#fff;font-weight:700;font-size:12px;display:grid;place-items:center}
+.mq-card.c2{right:-26px;top:-48px;width:200px;padding:12px}.mq-card.c2 small{font-size:9px;font-weight:700;letter-spacing:.07em;color:#002FA7}.mq-card.c2 b{display:block;font-size:12.5px;line-height:1.3;margin:4px 0 8px}
+.mq-card .sc{display:flex;gap:4px}.mq-card .sc span{flex:1;text-align:center;padding:4px 0;border-radius:6px;background:#F4F7FF;font-weight:700;font-size:11px}.mq-card .sc .bad{background:#F46767;color:#0F1A3D}
+.mq-shield{position:absolute;left:-20px;top:40px;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.22);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.5);display:grid;place-items:center}.mq-shield svg{width:30px;height:30px}
+.mq-cap{position:absolute;right:20px;bottom:12px;margin:0;font-size:10.5px;color:#DCE4F7}
+.trust{background:#fff;border-bottom:1px solid var(--line)}.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding-block:22px}
+.tr{display:flex;gap:12px;align-items:flex-start;color:#002FA7}.tr svg{width:26px;height:26px;flex:none}.tr span{font-size:.85rem;color:var(--fg-soft)}.tr b{display:block;color:var(--fg);font-size:.92rem}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .trust{background:var(--bg)}}
+@media (max-width:960px){.trust .wrap{grid-template-columns:1fr 1fr}.mq-card.c1{left:0}.mq-card.c2{right:0}.mq-shield{display:none}}
+@media (max-width:600px){.trust .wrap{grid-template-columns:1fr}.mq{padding:18px}.mq-body{grid-template-columns:1fr}.mq-side{display:none}.mq-top em:nth-of-type(n+3){display:none}.mq-card.c1,.mq-card.c2{position:static;width:auto;margin-top:10px}.mq-cap{position:static;margin-top:8px}}
+</style><link rel="stylesheet" href="/assets/depth.css?v=1"><link rel="stylesheet" href="/assets/footer.css?v=1"><link rel="stylesheet" href="/assets/header.css?v=1"><style>
 .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--link);margin-bottom:10px}.eyebrow.light{color:#8FB0FF}
 .btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:600;text-decoration:none;font-size:.98rem}.ctas{display:flex;flex-wrap:wrap;gap:12px}
 .dh{background:radial-gradient(1200px 500px at 80% 20%,#1B3A86 0,#0F1A3D 60%);color:#fff;padding:64px 0 60px}
@@ -70,8 +105,8 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.85rem;color:va
 .phone:before{content:"";position:absolute;top:10px;left:50%;width:60px;height:5px;border-radius:3px;background:#3B4877;transform:translateX(-50%)}
 .phone>*{background:#fff}.phone small{display:block;border-radius:14px 14px 0 0;padding:14px 16px 0;font-weight:700;font-size:.7rem;letter-spacing:.08em;color:#002FA7}
 .phone p{margin:0;padding:8px 16px 10px;font-weight:600;font-size:.98rem;line-height:1.35}.phone p.s2{padding-top:12px}
-.phone .yn,.phone .sc{display:flex;gap:6px;padding:0 16px 10px}.phone .yn span{flex:1;text-align:center;padding:8px;border-radius:8px;background:#F4F7FF;font-weight:600;font-size:.9rem}.phone .yn .no{background:#B42318;color:#fff}
-.phone .sc span{flex:1;text-align:center;padding:8px 0;border-radius:8px;background:#F4F7FF;font-weight:600;font-size:.9rem}.phone .sc .on{background:#002FA7;color:#fff}.phone .sc .bad{background:#B42318;color:#fff}
+.phone .yn,.phone .sc{display:flex;gap:6px;padding:0 16px 10px}.phone .yn span{flex:1;text-align:center;padding:8px;border-radius:8px;background:#F4F7FF;font-weight:600;font-size:.9rem}.phone .yn .no{background:#F46767;color:#0F1A3D}
+.phone .sc span{flex:1;text-align:center;padding:8px 0;border-radius:8px;background:#F4F7FF;font-weight:600;font-size:.9rem}.phone .sc .on{background:#002FA7;color:#fff}.phone .sc .bad{background:#F46767;color:#0F1A3D}
 .phone textarea{display:block;width:calc(100% - 32px);margin:0 16px 0;border:1px solid #DCE4F7;border-radius:8px;font:inherit;font-size:.82rem;padding:8px;resize:none;height:56px;color:#3B4877}
 .phone .chip{margin:0;padding:4px 16px 16px}.phone .chip:before{content:"Routed: ";font-weight:700}.phone .chip{font-size:.82rem;color:#002FA7;border-radius:0 0 14px 14px}
 .phone>*:last-child{border-radius:0 0 14px 14px;padding-bottom:16px}
@@ -118,29 +153,6 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.85rem;color:va
 .who{display:flex;gap:14px;align-items:center}.av{width:56px;height:56px;border-radius:50%;background:#002FA7;border:2px solid #8FB0FF;display:grid;place-items:center;font-weight:700;font-size:1.1rem}.who b{display:block;font-size:1.1rem}.who span{color:#C5D0F2;font-size:.9rem}
 .qk{display:flex;flex-direction:column;gap:8px}.qk a{display:block;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.08);text-decoration:none;font-weight:600}.qk a:first-child{background:#fff;color:#002FA7}
 @media (max-width:960px){.kgrid{grid-template-columns:1fr}.ins{grid-template-columns:1fr}.jl li{grid-template-columns:1fr}}
-.mq{position:relative;margin-top:30px;padding:34px 18px 46px 34px;border-radius:28px;background:linear-gradient(160deg,#4F7BFF 0%,#1E4FD6 45%,#0F2A86 100%);box-shadow:0 40px 80px rgba(0,0,0,.35)}
-.mq:before{content:"";position:absolute;inset:0;border-radius:28px;background:radial-gradient(400px 200px at 80% 0%,rgba(255,255,255,.35),transparent 60%);pointer-events:none}
-.mq-win{position:relative;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 20px 40px rgba(8,20,70,.35);font-size:11px;color:#0F1A3D}
-.mq-top{display:flex;align-items:center;gap:14px;white-space:nowrap;overflow:hidden;padding:10px 14px;border-bottom:1px solid #E6ECF8}.mq-top b{font-size:12px;margin-right:6px}.mq-top em{font-style:normal;color:#5E6B98}.mq-top em.on{color:#002FA7;font-weight:700;border-bottom:2px solid #002FA7;padding-bottom:2px}
-.mq-dot{width:14px;height:14px;border-radius:50%;border:3px solid #002FA7}
-.mq-body{display:grid;grid-template-columns:112px 1fr}.mq-side{background:#002FA7;padding:10px 8px;display:flex;flex-direction:column;gap:4px}
-.mq-side i{white-space:nowrap;font-style:normal;color:#DCE4F7;padding:5px 6px;border-radius:6px;font-size:10px;display:flex;justify-content:space-between}.mq-side i.on{background:rgba(255,255,255,.18);color:#fff;font-weight:700}.mq-side s{text-decoration:none;background:#E5484D;color:#fff;border-radius:8px;padding:0 5px;font-size:9px}
-.mq-main{padding:12px;background:#F4F7FF}.mq-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.mq-kpis div{background:#fff;border:1px solid #E6ECF8;border-radius:10px;padding:8px}.mq-kpis small,.mq-chart small{color:#5E6B98;font-size:9.5px;display:block}.mq-kpis b{font-size:20px;display:block;line-height:1.2}.mq-kpis b span{font-size:11px;color:#5E6B98}.mq-kpis u{text-decoration:none;font-size:9px;color:#2E7D5B}
-.mq-chart{margin-top:8px;background:#fff;border:1px solid #E6ECF8;border-radius:10px;padding:10px}.mq-chart p{display:grid;grid-template-columns:78px 1fr 26px;align-items:center;gap:6px;margin:6px 0 0;font-size:10px}
-.mq-chart p em{display:block;height:8px;border-radius:4px;background:#1E4FD6}.mq-chart p em.r{background:#E5484D}.mq-chart p b{text-align:right}
-.mq-card{position:absolute;background:#fff;border-radius:14px;box-shadow:0 18px 40px rgba(8,20,70,.35);color:#0F1A3D}
-.mq-card.c1{left:-26px;bottom:-18px;display:flex;gap:10px;align-items:center;padding:10px 14px}.mq-card.c1 small{display:block;font-size:10px;color:#5E6B98}.mq-card.c1 b{font-size:12.5px}
-.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#FFB547,#FF7A45);color:#fff;font-weight:700;font-size:12px;display:grid;place-items:center}
-.mq-card.c2{right:-26px;top:-48px;width:200px;padding:12px}.mq-card.c2 small{font-size:9px;font-weight:700;letter-spacing:.07em;color:#002FA7}.mq-card.c2 b{display:block;font-size:12.5px;line-height:1.3;margin:4px 0 8px}
-.mq-card .sc{display:flex;gap:4px}.mq-card .sc span{flex:1;text-align:center;padding:4px 0;border-radius:6px;background:#F4F7FF;font-weight:700;font-size:11px}.mq-card .sc .bad{background:#B42318;color:#fff}
-.mq-shield{position:absolute;left:-20px;top:40px;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.22);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.5);display:grid;place-items:center}.mq-shield svg{width:30px;height:30px}
-.mq-cap{position:absolute;right:20px;bottom:12px;margin:0;font-size:10.5px;color:#DCE4F7}
-.trust{background:#fff;border-bottom:1px solid var(--line)}.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding-block:22px}
-.tr{display:flex;gap:12px;align-items:flex-start;color:#002FA7}.tr svg{width:26px;height:26px;flex:none}.tr span{font-size:.85rem;color:var(--fg-soft)}.tr b{display:block;color:var(--fg);font-size:.92rem}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .trust{background:var(--bg)}}
-@media (max-width:960px){.trust .wrap{grid-template-columns:1fr 1fr}.mq-card.c1{left:0}.mq-card.c2{right:0}.mq-shield{display:none}}
-@media (max-width:600px){.trust .wrap{grid-template-columns:1fr}.mq{padding:18px}.mq-body{grid-template-columns:1fr}.mq-side{display:none}.mq-top em:nth-of-type(n+3){display:none}.mq-card.c1,.mq-card.c2{position:static;width:auto;margin-top:10px}.mq-cap{position:static;margin-top:8px}}
 .srcs{padding:26px 0;font-size:.82rem;color:var(--fg-mute)}.srcs a{color:var(--fg-mute)}
 @media (max-width:960px){.dh-grid,.two,.qgrid,.jgrid,.lgrid,.cgrid{grid-template-columns:1fr}.tl{grid-template-columns:1fr 1fr}.tl:before{display:none}.xp{grid-template-columns:1fr}.xtabs{flex-direction:row;flex-wrap:wrap}.xp1.on{grid-template-columns:1fr}.dash svg{transform:none}.ruler{display:none}.bars{grid-template-columns:1fr 1fr}.gates{grid-template-columns:1fr}.gates .g1,.gates .g2{grid-column:auto;text-align:left}.readout{grid-template-columns:1fr}.cgrid{justify-items:start}.thumb{max-width:220px}}
 @media (max-width:600px){.tl,.tiers,.readout ul,.bars{grid-template-columns:1fr}.gap{flex-direction:column;align-items:flex-start}.xtabs button{flex:1 1 45%}}
@@ -189,7 +201,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.85rem;color:va
 <div class="mq-card c1"><div class="av">SL</div><div><small>Low score routed</small><b>Site lead · due in 2 days</b></div></div>
 <div class="mq-card c2"><small>NETWORK CUTOVER PULSE</small><b>How well does the network support your work?</b><div class="sc"><span>1</span><span class="bad">2</span><span>3</span><span>4</span><span>5</span></div></div>
 <div class="mq-shield"><svg viewBox="0 0 40 40"><path d="M20 4l13 5v9c0 9-6 15-13 18-7-3-13-9-13-18V9z" fill="#fff"/><path d="M13 20l5 5 9-10" fill="none" stroke="#002FA7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<p class="mq-cap">Illustrative data. Installations are fictional.</p>
+
 </div></div>
 </div></section>
 <nav class="jump" aria-label="On this page"><div class="wrap"><span>On this page</span><a href="#why">Why now</a><a href="#questions">Leadership questions</a><a href="#army">Army use cases</a><a href="#services">Joint force</a><a href="#loop">How it works</a><a href="#pilot">90-day pilot</a><a href="#buy">Security and buying</a><a href="#contact">Get in touch</a></div></nav>
@@ -205,6 +217,16 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.85rem;color:va
 <li><span class="when">May 2026</span><span class="dot"></span><b>Air Force buys on the Army vehicle</b><span class="what">$72M for personnel modernization. <a href="https://www.nextgov.com/emerging-tech/2026/05/air-force-taps-salesforces-army-contract-personnel-modernization-work/413522/" target="_blank" rel="noopener">Nextgov</a></span></li>
 </ol>
 <div class="gap"><div class="big">10 to 12%</div><p>Response on the Army's career engagement and exit surveys today (<a href="https://federalnewsnetwork.com/army/2026/07/army-overhauls-career-survey-gives-leaders-real-time-insight-into-retention-trends/" target="_blank" rel="noopener">Federal News Network</a>). Annual surveys say how people felt last year. A short question at the moment of service says this week whether a new system, AI agent or cutover is working.</p></div>
+</div></section>
+
+<section class="svc" id="people"><div class="wrap">
+<h2>Behind every case is a service member, and a family</h2>
+<p class="lede">A pay case that drags, a move that goes wrong, a network that drops at the worst moment: each one lands on someone serving and the people waiting at home. Hearing them in time, and closing the loop, is how readiness and retention hold.</p>
+<div class="svc-grid">
+<figure class="svc-tile big"><img src="https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/1908/5676836/1000w_q95.jpg" alt="A Soldier hugs his daughter after a homecoming ceremony at Fort Carson, Colorado" loading="lazy"><figcaption><span class="br">Army</span><b>Soldiers and families heard at every step</b><span class="t">HR cases, PCS moves, recruiting and network cutovers, each followed by a short pulse and an owner for every low score.</span><small>U.S. Army photo by Sgt. Daphney Black</small></figcaption></figure>
+<figure class="svc-tile"><img src="https://media.defense.gov/2021/Jul/18/2002804927/1200/800/0/210717-N-GF955-1475.JPG" alt="A Sailor reunites with his family on the pier after a deployment" loading="lazy"><figcaption><span class="br">Navy</span><b>Sailors home, cases closed</b><span class="t">Personnel, pay and shore-base work orders, followed up while the ship is still in port.</span><small>U.S. Navy photo by Petty Officer 3rd Class Aaron Lau</small></figcaption></figure>
+<figure class="svc-tile"><img src="https://media.defense.gov/2013/Sep/23/2000910688/1200/857/0/130921-F-JZ627-097.JPG" alt="An Airman hugs his daughter after returning from deployment" loading="lazy"><figcaption><span class="br">Air Force</span><b>Airmen who feel taken care of stay</b><span class="t">Personnel modernization and base requests, measured from the Airman's side.</span><small>U.S. Air Force photo by Staff Sgt. Daryl Knee</small></figcaption></figure>
+</div>
 </div></section>
 
 <section class="band" id="questions"><div class="wrap qgrid">
@@ -227,10 +249,10 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.85rem;color:va
 <g font-family="IBM Plex Sans, sans-serif">
 <rect x="20" y="64" width="152" height="78" rx="10" fill="#F4F7FF"/><text x="34" y="88" font-size="11" fill="#5E6B98">Adoption pulse</text><text x="34" y="124" font-size="28" font-weight="700" fill="#0F1A3D">3.9<tspan font-size="13" fill="#5E6B98"> / 5</tspan></text>
 <rect x="184" y="64" width="152" height="78" rx="10" fill="#F4F7FF"/><text x="198" y="88" font-size="11" fill="#5E6B98">Case CSAT, AI vs human</text><text x="198" y="124" font-size="22" font-weight="700" fill="#002FA7">84%</text><text x="254" y="124" font-size="22" font-weight="700" fill="#0F1A3D">88%</text>
-<rect x="348" y="64" width="152" height="78" rx="10" fill="#FDECEC"/><text x="362" y="88" font-size="11" fill="#B42318">Low scores open</text><text x="362" y="124" font-size="28" font-weight="700" fill="#B42318">7</text><text x="388" y="124" font-size="12" fill="#B42318">all owned</text>
+<rect x="348" y="64" width="152" height="78" rx="10" fill="#F46767"/><text x="362" y="88" font-size="11" fill="#0F1A3D">Low scores open</text><text x="362" y="124" font-size="28" font-weight="700" fill="#0F1A3D">7</text><text x="388" y="124" font-size="12" fill="#0F1A3D">all owned</text>
 <text x="20" y="176" font-size="12" font-weight="600" fill="#0F1A3D">Network pulse by building, 7 days after cutover</text>
 <g font-size="11" fill="#3B4877">
-<text x="20" y="204">Bldg 12</text><rect x="86" y="194" width="140" height="14" rx="4" fill="#B42318"/><text x="234" y="205">2.1</text>
+<text x="20" y="204">Bldg 12</text><rect x="86" y="194" width="140" height="14" rx="4" fill="#F46767"/><text x="234" y="205">2.1</text>
 <text x="20" y="228">Bldg 4</text><rect x="86" y="218" width="250" height="14" rx="4" fill="#002FA7"/><text x="344" y="229">3.8</text>
 <text x="20" y="252">Bldg 31</text><rect x="86" y="242" width="300" height="14" rx="4" fill="#002FA7"/><text x="394" y="253">4.4</text>
 <text x="20" y="276">Bldg 7</text><rect x="86" y="266" width="280" height="14" rx="4" fill="#002FA7"/><text x="374" y="277">4.2</text>
@@ -242,7 +264,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.85rem;color:va
 <rect x="20" y="370" width="230" height="30" rx="15" fill="#EDF1FB"/><text x="36" y="389">Printer mapping lost · 6</text>
 <rect x="260" y="370" width="240" height="30" rx="15" fill="#EDF1FB"/><text x="276" y="389">Help desk wait time · 5</text>
 </g>
-<text x="20" y="440" font-size="10.5" fill="#97A5D6">Illustrative data. Built from standard Salesforce reports and dashboards.</text>
+<text x="20" y="440" font-size="10.5" fill="#97A5D6">Built from standard Salesforce reports and dashboards.</text>
 </g></svg>
 </figure>
 </div></section>
@@ -364,7 +386,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.85rem;color:va
 <rect x="166" y="54" width="126" height="56" rx="10" fill="#fff" stroke="#DCE4F7"/><text x="229" y="80" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#0F1A3D">Cases, contacts,</text><text x="229" y="96" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#0F1A3D">answers</text>
 <rect x="30" y="126" width="262" height="56" rx="10" fill="#fff" stroke="#DCE4F7"/><text x="161" y="150" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#0F1A3D">Your sharing rules, field security,</text><text x="161" y="166" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#0F1A3D">single sign-on and audit trail</text>
 <rect x="350" y="70" width="96" height="64" rx="12" fill="#fff" stroke="#DCE4F7"/><text x="398" y="98" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11.5" fill="#97A5D6">Vendor</text><text x="398" y="114" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11.5" fill="#97A5D6">cloud</text>
-<path d="M312 102 H346" stroke="#B42318" stroke-width="2"/><path d="M322 92 l14 20 M336 92 l-14 20" stroke="#B42318" stroke-width="2.5"/>
+<path d="M312 102 H346" stroke="#F46767" stroke-width="2"/><path d="M322 92 l14 20 M336 92 l-14 20" stroke="#F46767" stroke-width="2.5"/>
 </svg>
 <ul class="ticks">
 <li>Answers never leave your org for a vendor cloud</li>
@@ -415,7 +437,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.85rem;color:va
 </aside>
 </div></section>
 
-<section class="srcs"><div class="wrap"><p><b>Sources:</b> <a href="https://www.army.mil/article/287706/peo_enterprise_awards_army_wide_ela_for_crm_software" target="_blank" rel="noopener">PEO Enterprise Army-wide CRM license agreement (army.mil, Aug 2025)</a>; <a href="https://www.salesforce.com/news/press-releases/2026/01/26/us-army-department-of-war-missionforce-announcement/" target="_blank" rel="noopener">U.S. Army awards Salesforce $5.6B contract (Salesforce, Jan 2026)</a>; <a href="https://www.nextgov.com/emerging-tech/2026/05/air-force-taps-salesforces-army-contract-personnel-modernization-work/413522/" target="_blank" rel="noopener">Air Force taps Salesforce's Army contract (Nextgov/FCW, May 2026)</a>; <a href="https://federalnewsnetwork.com/army/2026/07/army-overhauls-career-survey-gives-leaders-real-time-insight-into-retention-trends/" target="_blank" rel="noopener">Army overhauls career survey (Federal News Network, Jul 2026)</a>. Illustrations, installations and dashboard data are fictional. No government endorsement implied.</p></div></section>
+<section class="srcs"><div class="wrap"><p><b>Sources:</b> <a href="https://www.army.mil/article/287706/peo_enterprise_awards_army_wide_ela_for_crm_software" target="_blank" rel="noopener">PEO Enterprise Army-wide CRM license agreement (army.mil, Aug 2025)</a>; <a href="https://www.salesforce.com/news/press-releases/2026/01/26/us-army-department-of-war-missionforce-announcement/" target="_blank" rel="noopener">U.S. Army awards Salesforce $5.6B contract (Salesforce, Jan 2026)</a>; <a href="https://www.nextgov.com/emerging-tech/2026/05/air-force-taps-salesforces-army-contract-personnel-modernization-work/413522/" target="_blank" rel="noopener">Air Force taps Salesforce's Army contract (Nextgov/FCW, May 2026)</a>; <a href="https://federalnewsnetwork.com/army/2026/07/army-overhauls-career-survey-gives-leaders-real-time-insight-into-retention-trends/" target="_blank" rel="noopener">Army overhauls career survey (Federal News Network, Jul 2026)</a>. Photos: U.S. Army, U.S. Navy and U.S. Air Force (public domain, credited on each photo). Installations and dashboard data are fictional. No government endorsement implied.</p></div></section>
 <script>(function(){var t=document.querySelectorAll('.xtabs button'),p=document.querySelectorAll('.xp1');t.forEach(function(b){b.addEventListener('click',function(){t.forEach(function(x){x.setAttribute('aria-selected','false')});p.forEach(function(x){x.classList.remove('on')});b.setAttribute('aria-selected','true');p[+b.dataset.x].classList.add('on')})})})();</script>
 </main><footer class="sf"><div class="sfw">
   <div class="ftop"><a href="/" class="fbrand" aria-label="NPS Survey CX OS home"><img src="/brand/logo/nps-survey-cx-os-logo-white.svg" alt="NPS Survey, CX OS by SalesHub" width="198" height="60"></a><p class="ftag">Every human experience, connected in one place. Built on the Salesforce Platform, 100% native.</p><div class="fbadges" style="display:flex;gap:16px;align-items:center;margin-top:18px"><a href="https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3A00000FtRTKUA3&amp;utm_source=npssurveys.com&amp;utm_medium=website&amp;utm_campaign=cxos_site&amp;utm_content=footer_badge" target="_blank" rel="noopener"><img src="/brand/partners/badges/agentexchange-h-480.png" alt="Available on AgentExchange" width="129" height="56" style="height:56px;width:auto;display:block"></a></div></div>
