@@ -1,0 +1,14 @@
+Your unhappiest customers never fill out the survey.
+
+They ignore it. They stop replying. Their champion leaves and nobody notices. They are not detractors, because they never gave you a score. They are just quiet, and quiet is not the same as happy.
+
+In issue 04 of Close the Loop:
+• Why surveys miss the customers you most need to hear from
+• Six silent signals already sitting in your Salesforce org
+• The silent account sweep: four steps, one afternoon, every week
+
+Free for readers: the silent account sweep on one page.
+
+How do you spot a customer who is about to leave without saying anything? Share your best early warning sign in the comments.
+
+#Salesforce #SalesforceAdmin #CustomerExperience #NPS #CX
