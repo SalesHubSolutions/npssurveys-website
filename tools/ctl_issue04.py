@@ -2,6 +2,7 @@
 Cover + gift (the silent account sweep worksheet, one Letter page)."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ICONS = {'01': '<path d="M4 5h16v11H8l-4 4z"/><path d="M9 9l6 4M15 9l-6 4"/>', '02': '<path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/>', '03': '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>', '04': '<circle cx="10" cy="8" r="4"/><path d="M3 20c0-4 3-6 7-6M16 15l5 5M21 15l-5 5"/>', '05': '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v4"/>', '06': '<path d="M3 6h18v12H3z"/><path d="M3 6l9 7 9-7"/><path d="M2 22L22 2"/>'}
 import plexfont, brandprint, newsletter_covers as nc
 ROOT = nc.ROOT
 SP = sys.argv[1] if len(sys.argv) > 1 else "/tmp"
@@ -16,7 +17,7 @@ SIG = [
  ("05", "Renewal soon", "Opportunity", "Renewal closes inside 90 days and no meeting is booked"),
  ("06", "Gone dark", "Activity", "No reply to anyone on your team in 30 days"),
 ]
-rows = "".join(f'<tr><td class="n">{n}</td><td><b>{s}</b><span>{o}</span></td><td>{r}</td><td class="bx"><i></i></td></tr>' for n, s, o, r in SIG)
+rows = "".join(f'<tr><td class="n"><span class="ic"><svg viewBox="0 0 24 24">{ICONS[n]}</svg></span></td><td><b>{s}</b><span>{o}</span></td><td>{r}</td><td class="bx"><i></i></td></tr>' for n, s, o, r in SIG)
 STEPS = [("Build one report", "Accounts with two or more signals. Start with renewals, reopened or slow Cases and quiet Contacts."),
          ("Sort by revenue", "Give the top ten accounts a named owner by Friday."),
          ("Call, do not survey", "Ask one question: \u201cWhat would make working with us easier?\u201d"),
@@ -34,11 +35,11 @@ th{{text-align:left;font-size:7.5pt;font-weight:600;letter-spacing:.08em;text-tr
 td{{background:rgba(255,255,255,.07);padding:9px 8px;vertical-align:middle;color:#D6E2FF}}
 td:first-child{{border-radius:10px 0 0 10px}}td:last-child{{border-radius:0 10px 10px 0}}
 td b{{display:block;font-family:"IBM Plex Serif";font-size:11pt;color:#fff}}td span{{display:block;font-size:8pt;color:#9DB4F5;margin-top:2px}}
-td.n{{font-family:"IBM Plex Serif";font-weight:600;font-size:18pt;color:#9DB4F5;width:.45in}}
+td.n{{width:.55in;border-left:3px solid #EB6665}}.ic{{display:flex;width:30px;height:30px;border-radius:50%;background:rgba(235,102,101,.16);align-items:center;justify-content:center}}.ic svg{{width:17px;height:17px;fill:none;stroke:#F3A3A2;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}}
 td.bx{{width:.7in;text-align:center}}td.bx i{{display:inline-block;width:14px;height:14px;border:1.5px solid #9DB4F5;border-radius:3px}}
-.rule{{margin-top:8px;background:rgba(255,255,255,.12);border-radius:12px;padding:10px 13px;font-size:10pt;line-height:1.4;color:#D6E2FF}}.rule b{{font-family:"IBM Plex Serif";font-size:12pt;color:#fff}}
-.sw{{margin-top:14px}}.sts{{display:flex;gap:8px;margin-top:7px}}.st{{flex:1;background:rgba(255,255,255,.07);border-radius:12px;padding:10px 11px;font-size:9pt;line-height:1.35;color:#D6E2FF}}
-.st em{{display:block;font-style:normal;font-family:"IBM Plex Serif";font-weight:600;font-size:16pt;color:#9DB4F5}}.st b{{display:block;font-family:"IBM Plex Serif";font-size:11pt;color:#fff;margin:2px 0 4px}}
+.rule{{margin-top:8px;border-left:3px solid #EB6665;background:rgba(255,255,255,.12);border-radius:12px;padding:10px 13px;font-size:10pt;line-height:1.4;color:#D6E2FF}}.rule b{{font-family:"IBM Plex Serif";font-size:12pt;color:#fff}}
+.sw{{margin-top:14px}}.sts{{display:flex;gap:8px;margin-top:7px}}.st{{flex:1;background:rgba(0,10,60,.28);border-radius:12px;padding:10px 11px;font-size:9pt;line-height:1.35;color:#D6E2FF}}
+.st em{{display:flex;width:26px;height:26px;border-radius:50%;background:#fff;color:#002FA7;align-items:center;justify-content:center;font-style:normal;font-family:"IBM Plex Serif";font-weight:600;font-size:12pt}}.st:last-child{{border-top:3px solid #267A72}}.st:last-child em{{background:#267A72;color:#fff}}.st b{{display:block;font-family:"IBM Plex Serif";font-size:11pt;color:#fff;margin:2px 0 4px}}
 .log{{margin-top:12px;display:flex;gap:8px}}.lg{{flex:1;border-left:3px solid #9DB4F5;padding:2px 0 2px 10px;font-size:9pt;line-height:1.4;color:#D6E2FF}}.lg b{{display:block;color:#fff;font-size:9.5pt}}.lg u{{display:block;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35);height:16px}}
 .cta{{margin-top:auto;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px}}
 .cta p{{flex:1;font-size:9.5pt;line-height:1.4;color:#D6E2FF}}.cta p b{{font-family:"IBM Plex Serif";font-size:11pt;color:#fff;display:block}}
