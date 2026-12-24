@@ -1,0 +1,91 @@
+<!--META
+{"slug": "ai-prompts-salesforce-admins-survey-comments", "title": "5 copy-paste AI prompts for Salesforce admins with survey comments to deal with", "description": "Sort the comments, answer the unhappy customer, brief your boss, plan the Flow and fix the survey. Free to copy.", "date": "2026-12-24", "author": "SalesHub", "tags": ["Salesforce admins", "AI"], "read": "6 min", "cta": "trial", "photo": "/brand/photos/insights/admin-prompts-cover.jpg", "photo_alt": "Survey comments sorted into themes, then turned into a follow-up task with an owner and a due date"}
+META-->
+<style>.pr{position:relative;margin:16px 0}.pr pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:58px 22px 22px;border:1px solid var(--line);border-radius:16px;background:var(--bg-tint);color:var(--fg);font:400 .95rem/1.6 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}.pr button{position:absolute;top:12px;right:12px;border:0;border-radius:999px;background:#002FA7;color:#fff;font:600 .88rem "IBM Plex Sans",system-ui,sans-serif;padding:9px 16px;cursor:pointer}.pr button:focus-visible{outline:3px solid #8FB0FF;outline-offset:2px}</style>
+<p><b>Your customers answered. These five prompts help you do something about it.</b> Copy one, change anything in [brackets], and paste it into the AI tool your company has approved.</p>
+<h2>Before you paste anything</h2><p>Take out customer names, emails and phone numbers. Use the 18-character record ID instead, so you can match the answers back in Salesforce. The 15-character ID in a normal report can mix up two records in Excel, because Excel treats upper and lower case as the same.</p>
+<h2>1. Sort the comments into themes</h2><p>Use it when you have a report full of comments and no time to read them all. Export the record ID, score and comment.</p><div class="pr"><button type="button">Copy prompt</button><pre>You are helping a Salesforce admin make sense of survey comments.
+
+Below is a list with three columns: record ID, score (0 to 10), comment.
+
+1. Group the comments into 5 to 8 themes. Name each theme in plain words a customer would use. Keep praise and complaints in separate themes, even when they are about the same thing.
+2. For each theme, give me: every record ID with its score, how many comments, the scores added up, the average, and two short example comments. Work out the average from the scores you listed, so I can check it.
+3. List separately any comment that mentions leaving, cancelling, a refund, a legal issue or a safety issue. These need a person today. Give them a theme as well.
+4. If a comment fits two themes, count it in the main one and tell me.
+5. If a comment is unclear, put it under "Not sure". If it is clear but fits no theme, put it under "Other". Do not guess.
+
+Finish with a table: record ID, theme. Every record ID must appear exactly once. Tell me how many rows I gave you and how many are in your table. If the two numbers differ, fix it before you answer.
+
+[paste your list here]</pre></div><p>Why it asks for the sums: when we tried an earlier version in ChatGPT on 24 made-up comments, two of the averages came back wrong. Once it had to show the scores, every average was right. Still, check them in a Salesforce report before you share them.</p>
+<h2>2. Reply to an unhappy customer</h2><p>Use it when someone scored you 0 to 6 and the account owner doesn't know what to say.</p><div class="pr"><button type="button">Copy prompt</button><pre>Help me write a reply to a customer who gave us a low score.
+
+Score: [0 to 6]
+What they wrote: [comment]
+What we know: [open cases, recent order, how long they have been a customer]
+What we can offer: [a call, a fix, a date, or nothing yet]
+
+Write an email under 90 words that:
+- names the specific problem in their words
+- says sorry once, without excuses
+- gives one next step with a day and a person's name
+- asks one question that helps us understand what happened
+
+Do not promise anything I did not list, and do not say we have done something I did not list. If I have nothing to offer yet, leave the next step as [fill in] so I can add it. Do not mention our internal details, such as queues or case owners. Do not offer a discount. Do not ask them to change their score.
+
+Then give me a 30-second version I can say on the phone.</pre></div><p>Read it out loud before you send it. If it doesn't sound like you, change it.</p>
+<h2>3. Turn the results into one page for your boss</h2><p>Use it when you're asked for "the summary".</p><div class="pr"><button type="button">Copy prompt</button><pre>Write a one-page summary of our survey results for [job title], who has two minutes.
+
+This period: [number] responses. [number] scored 9 or 10, [number] scored 7 or 8, [number] scored 0 to 6.
+Last period: [same numbers, plus surveys sent, or "none"]
+Surveys sent this period: [number]
+Top themes: [paste from prompt 1]
+
+Work out the NPS as the percent who scored 9 or 10 minus the percent who scored 0 to 6. Show the math.
+
+Use this order:
+1. One sentence: are we better, worse or the same, and what unhappy customers mention most.
+2. The score, the change and the response rate.
+3. The three things customers most want fixed, with counts.
+4. One thing customers love.
+5. Two decisions we need from [job title].
+
+If there are fewer than 30 responses, say the score can swing a lot and should not be treated as a trend. Do not invent a cause that the comments do not support.</pre></div><p>The two decisions are its suggestions, not yours. Swap in what you actually need.</p>
+<h2>4. Plan the follow-up Flow</h2><p>Use it before you open Flow Builder. It finds the duplicate tasks and missing owners first.</p><div class="pr"><button type="button">Copy prompt</button><pre>Act as a senior Salesforce admin. Help me plan a record-triggered Flow. Do not build it yet.
+
+Goal: when a survey response comes in with a score of 6 or lower, the right person follows up within [24 hours, or a number of working days].
+
+Our setup:
+- Survey responses are stored in: [object name]
+- Score field: [field API name]
+- It links to: [Contact, Account or Case]
+- Who should own the follow-up: [account owner, case owner or a queue]
+
+First ask me up to five questions about anything missing. Wait for my answers.
+
+Then give me:
+1. The trigger and entry conditions.
+2. Each step in order, in plain words.
+3. What happens if there is no owner, the owner is inactive, or the contact or score is blank.
+4. How to avoid a second task when the same customer answers twice.
+5. What happens if nobody acts in time, including weekends and holidays.
+6. A test list: at least six cases, with the expected result.
+
+Tell me which parts to check in a sandbox because you are not certain.</pre></div><p>Be exact about time. "24 business hours" is three working days on a 9-to-5 calendar, not one. And check any example dates it gives you by hand.</p>
+<h2>5. Fix the survey before you send the next one</h2><p>Use it when few people answer, or the answers don't tell you anything.</p><div class="pr"><button type="button">Copy prompt</button><pre>Review my survey before I send it.
+
+Why we are sending it: [the decision we will make with the answers]
+Who gets it: [customers, and at what moment]
+How it is sent: [email, text, link or QR code]
+Questions: [paste them]
+What we do today after a low, middle and high score: [describe it, or "nothing yet"]
+
+1. Tell me which questions to cut because no answer would change what we do.
+2. Flag any question that leads the customer, asks two things at once or uses our internal words. Rewrite it.
+3. Get it down to three questions or fewer, with one open question.
+4. Tell me if this is the right moment to ask, and suggest a better one if not.
+5. Write a subject line and a two-sentence invitation in plain words.
+6. List what must happen after a low score, a middle score and a high score. If I have no plan for one of them, say so.</pre></div><p>If it says you have no plan for a middle or high score, sort that out before you send.</p>
+<h2>Doing this every week?</h2><p>The prompts work well for one batch. If you're copying comments out of Salesforce every Monday, let Salesforce do it. NPS Survey CX OS sends the survey, saves the answer on the customer's record and gives the follow-up an owner, all inside Salesforce. You can <a href="{{TRIAL}}" target="_blank" rel="noopener">try it free for 15 days</a>.</p>
+<p>If a prompt doesn't work on your data, tell us at <a href="mailto:support@saleshub.info">support@saleshub.info</a> and we'll fix it.</p>
+{{CTA}}
+<script>document.querySelectorAll('.pr button').forEach(function(b){b.addEventListener('click',function(){var p=b.parentNode.querySelector('pre'),done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy prompt'},1800)},sel=function(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected: press copy'};if(navigator.clipboard)navigator.clipboard.writeText(p.textContent).then(done,sel);else sel()})})</script>
