@@ -1,0 +1,32 @@
+<!--META
+{"slug": "contained-is-not-resolved", "title": "Your bot says the problem is solved. Did anyone ask the customer?", "description": "Containment tells you no agent stepped in. One short question tells you if the problem got fixed, and who still needs a call.", "date": "2026-12-24", "author": "SalesHub", "tags": ["Customer service", "CSAT"], "read": "4 min", "cta": "trial", "photo": "/brand/photos/insights/contained-not-resolved-cover.jpg", "photo_alt": "A dashboard showing 90 percent of chats contained, next to customers' own answers: 70 percent say their problem was solved, 20 percent partly, 10 percent no"}
+META-->
+<p><b>A customer asks your chatbot where her refund is.</b> The bot says five to seven days. She closes the window. Your dashboard counts that as a success, because no agent had to step in.</p>
+<p>Ten days later there's still no refund, and nobody at your company knows.</p>
+<h2>AWS is saying it too</h2>
+<p>Pasquale DeMaio, who runs Amazon Connect at AWS, took aim at this in a post titled <a href="https://aws.amazon.com/blogs/contact-center/deflection-is-dead-resolution-is-king/" target="_blank" rel="noopener">Deflection is Dead. Resolution is King.</a> His point: a high containment rate can sit right next to good customers quietly leaving. He'd rather know if the problem was solved, and if the customer is still around months later.</p>
+<p>We agree. That leaves a practical question. Who decides it was solved?</p>
+<h2>Your system can't answer that one</h2>
+<p>These three numbers often get read as "fixed". None of them comes from the customer.</p>
+<div class="tw"><table><tr><th>What you count</th><th>What it tells you</th><th>What it can hide</th></tr>
+<tr><td>Contained</td><td>The chat or call ended without an agent</td><td>The customer gave up</td></tr>
+<tr><td>Case closed</td><td>Your team finished its steps</td><td>The fix didn't work</td></tr>
+<tr><td>No repeat contact</td><td>They haven't come back about it</td><td>They went to someone else</td></tr></table></div>
+<p>Keep all three. They're useful for cost and workload. Just don't call them resolution.</p>
+<h2>Ask one question</h2>
+<p>"Did we solve your problem?" Yes, partly or no.</p>
+<p>If the answer is partly or no, ask one more: "What's still open?" Then stop. You have what you need to act.</p>
+<p>Timing matters more than wording. Ask when the work is really finished, not when the chat window closes. For the refund, that's after the money should have landed.</p>
+<h2>What the gap looks like</h2>
+<p>Here's an example with made-up numbers. Your bot handles 1,000 chats and 900 end without an agent, so containment is 90%. You ask those 900 customers the question, and 180 answer.</p>
+<ul><li>126 say yes. That's 70%.</li><li>36 say partly. That's 20%.</li><li>18 say no. That's 10%.</li></ul>
+<p>So 54 people who were logged as handled just told you they weren't. You know their names, and you can call them today.</p>
+<p>Be careful with the rest. Those 180 are the ones who chose to answer, so don't assume the other 720 feel the same way. Report how many people answered next to the result, every time.</p>
+<h2>Then do something about every "no"</h2>
+<ol><li><b>Reopen it.</b> Use the original case, so the customer doesn't have to explain everything again.</li><li><b>Give it one owner and a date.</b> A shared queue isn't an owner.</li><li><b>Ask again after the fix.</b> It isn't done until the customer says so.</li></ol>
+<p>Once a month, read the "What's still open?" answers together. If the same reason keeps coming up, that's the thing to fix first.</p>
+<h2>If your cases are in Salesforce</h2>
+<p>You can do this with whatever runs your phones and chat, as long as the case ends up in Salesforce. Send the question after the case closes, save the answer on the customer's record, and create a follow-up task for every low answer.</p>
+<p>You can build it yourself in Flow. NPS Survey CX OS comes with it: the survey sends itself, the answer lands on the record, and an unhappy customer gets an owner. You can <a href="{{TRIAL}}" target="_blank" rel="noopener">try it free for 15 days</a>. Our guide to <a href="/insights/csat-survey-on-case-close-salesforce/">sending a survey when a case closes</a> walks through the setup.</p>
+{{CTA}}
+<p class="src">Source: Pasquale DeMaio, "Deflection is Dead. Resolution is King.", AWS Contact Center Blog, June 17, 2026. SalesHub is not affiliated with or endorsed by Amazon Web Services. Amazon Connect and AWS are trademarks of Amazon.com, Inc. or its affiliates.</p>
