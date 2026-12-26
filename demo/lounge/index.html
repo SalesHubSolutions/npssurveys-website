@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lounge feedback, reimagined</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Play the guest: a clickable concept for airport lounge feedback by NPS Survey CX OS.">
+<link rel="icon" href="/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--k:#002FA7;--d:#00237D;--t1:#EAF0FF;--t2:#C9D7FF;--ink:#0F1A3D;--mut:#5A6787;--coral:#F46767;--grey:#E7E7E7;--teal:#037A72;--y:#FFD60A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'IBM Plex Serif',Georgia,serif;font-weight:600;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+p{margin:0}button,textarea,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #6F93FF;outline-offset:2px}
+.band{padding:clamp(40px,6vw,76px) max(5vw,18px)}.in{max-width:1120px;margin:auto}
+h2{font-size:clamp(29px,4.4vw,42px)}
+.cta{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:26px;background:var(--y);color:var(--ink);font-weight:600;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:radial-gradient(circle at 78% 30%,#1C4FD0 0,var(--k) 46%,var(--d) 100%);color:#fff;padding-top:20px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:600;font-size:18px;line-height:1.15}.logo small{display:block;font-weight:400;font-size:13px}
+.logo svg{width:38px;flex:none}
+.hero h1{font-size:clamp(33px,5vw,52px);margin-top:4px}
+.lead{max-width:56ch;margin-top:14px;font-size:18px}
+.demo{display:grid;gap:22px 56px;margin-top:26px;grid-template-columns:minmax(0,1fr) 372px;grid-template-areas:"head ph" "pick ph" "steps ph" "say ph";grid-template-rows:auto auto auto 1fr}.head{grid-area:head;margin-bottom:10px}
+.pick{grid-area:pick}.steps{grid-area:steps}.say{grid-area:say}.ph{grid-area:ph}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--d);border-radius:14px;padding:4px;margin-top:8px;max-width:520px}
+.seg button{border:0;background:none;color:#fff;min-height:46px;border-radius:11px;font-weight:500;font-size:16px}
+.seg [aria-pressed=true]{background:#fff;color:var(--k);font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:520px}
+.steps button{border:1px solid #7F9EF5;background:none;color:#fff;border-radius:12px;min-height:46px;padding:4px 8px;font-size:15px;line-height:1.2}
+.steps [aria-current]{background:#fff;color:var(--k);border-color:#fff;font-weight:600}
+.say{max-width:520px}.say h3{font-size:25px;margin-bottom:8px}
+.ph{width:100%;max-width:372px;margin:auto}
+.dev{background:#0A2A86;border:1px solid #7F9EF5;border-radius:46px;padding:10px;box-shadow:0 28px 60px -18px #001652}
+.scr{background:#fff;color:var(--ink);border-radius:37px;height:640px;overflow:auto;overscroll-behavior:auto;scrollbar-width:none;font-size:16px}
+.nav{display:flex;gap:10px;margin-top:14px}.nav button{flex:1;min-height:48px;border-radius:24px;border:1px solid #fff;background:none;color:#fff;font-weight:600}.nav #next{background:#fff;color:var(--k)}.nav button:disabled{opacity:.45}
+@media(max-width:860px){.demo{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"head" "pick" "ph" "say" "steps"}.steps,.say,.seg{max-width:none}}
+/* inside the phone */
+.top{display:flex;align-items:center;gap:9px;padding:18px 20px 12px;font-weight:600;color:var(--k)}.top span{margin-left:auto;font-weight:400;font-size:14px;color:var(--mut)}
+.pic{display:block;width:100%}.pad{padding:20px 20px 28px;display:grid;gap:14px}
+.pad h3{font-size:25px}.pad .q{font-size:22px}
+.nps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}.nps button{border:0;background:var(--t1);color:var(--k);border-radius:11px;min-height:46px;font-weight:600;font-size:17px;padding:0}
+.on,.nps .on,.chips .on{background:var(--k)!important;color:#fff!important;border-color:var(--k)!important}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-top:-6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border:1.5px solid var(--t2);background:#fff;border-radius:23px;min-height:46px;padding:0 15px;font-weight:500}
+textarea,.pad input{width:100%;border:1.5px solid var(--t2);border-radius:14px;padding:12px 14px;background:#fff;font-size:16px}
+.go{border:0;background:var(--k);color:#fff;border-radius:25px;min-height:50px;font-weight:600;width:100%}
+.opt{display:flex;justify-content:space-between;align-items:center;text-align:left;border:1.5px solid var(--t2);background:#fff;border-radius:16px;padding:14px 16px;min-height:60px;font-weight:600;width:100%}.opt small{display:block;font-weight:400;font-size:14px}
+.card{background:var(--t1);border-radius:18px;padding:16px 18px;display:grid;gap:6px}.card b.n{font:600 38px/1 'IBM Plex Serif',Georgia,serif;color:var(--k)}
+.blue{background:var(--k);color:#fff}.blue .go{background:#fff;color:var(--k);margin-top:6px}
+.fine{font-size:14px;color:var(--mut)}.blue .fine{color:#fff}
+.close{text-align:center;background:var(--t1);padding:26px 20px 24px}.close svg{width:92px;display:block;margin:0 auto 14px}.close h3{font-size:27px}.close p{margin-top:8px}
+.close circle:first-child{stroke-dasharray:226;animation:ring 1s ease-out both}.close circle:last-child{animation:dot .4s 1s cubic-bezier(.3,1.6,.6,1) both}
+@keyframes ring{from{stroke-dashoffset:226}to{stroke-dashoffset:0}}@keyframes dot{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+.trk{list-style:none;margin:0;padding:0;display:grid;gap:12px}.trk li{display:grid;grid-template-columns:24px 1fr;gap:10px}.trk i{width:22px;height:22px;border-radius:50%;background:var(--grey);margin-top:1px;display:grid;place-items:center}.trk .ok{background:var(--teal)}.trk .now{background:var(--k)}
+.chev{display:flex;gap:3px}.chev span{flex:1;padding:9px 4px 9px 14px;font-size:14px;font-weight:600;text-align:center;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,0 100%,9px 50%)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:500;text-align:right}
+</style>
+<header class="hero band"><div class="in">
+<div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="46" r="34" fill="none" stroke="#fff" stroke-width="15" stroke-dasharray="172 42" transform="rotate(125 50 46)"/><circle cx="50" cy="82" r="9" fill="#fff"/></svg><div>NPS Survey<small>CX OS by SalesHub</small></div></div>
+<div class="demo">
+<div class="head"><h1>A lounge survey guests are glad they answered</h1>
+<p class="lead">Play the guest. Tap a score and watch the questions, the thank-you page and the follow-up change with it.</p></div>
+<div class="pick"><div id="pl">Choose a guest</div><div class="seg" role="group" aria-labelledby="pl" id="seg"></div></div>
+<div class="ph"><div class="dev"><div class="scr" id="scr" tabindex="0" aria-label="Guest's phone" aria-live="polite"></div></div><div class="nav"><button id="back">Back</button><button id="next">Next</button></div></div>
+<nav class="steps" id="steps" aria-label="Steps"></nav>
+<div class="say" id="say"></div>
+</div></div></header>
+
+<style>
+.cmp{display:grid;gap:14px;margin-top:30px}.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);border-radius:20px;overflow:hidden}
+.row>div{padding:22px 24px}.a{background:var(--grey)}.b{background:var(--k);color:#fff}.row small{display:block;font-size:15px;margin-bottom:4px}.row b{font-weight:600;font-size:19px;line-height:1.3;display:block}.row p{margin-top:6px}
+@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr)}.row>div{padding:18px 20px}}
+</style>
+<section class="band"><div class="in"><h2>A guest scored staff 1 out of 5. The survey said “Thank you for your time!”</h2>
+<p class="lead">That was a real visit to an American Express lounge in Atlanta. The guest gave a 7 for recommending, so on paper nothing looked urgent. Here is what the Qualtrics survey showed them, and what we would do with the same few seconds.</p>
+<div class="cmp" id="cmp"></div></div></section>
+
+<style>
+.beat{background:var(--k);color:#fff}.beat .three h3{color:#fff;font-size:26px}.beat .lead b{font-weight:600}
+</style>
+<section class="band beat"><div class="in"><h2>Qualtrics collects the answer. We’d finish the job.</h2>
+<p class="lead">Qualtrics is a deep research platform, and it has tickets and reward add-ons that a team can set up. We start from the other end: what happens to the guest after they press Submit.</p>
+<div class="three">
+<div><h3>It lives in Salesforce</h3><p>The answer, the guest’s history and the follow-up sit on one customer record. There is no second system to keep in step.</p></div>
+<div><h3>Follow-up is the starting point</h3><p>A poor score opens a record with an owner and a due time. Closing it means asking the guest again.</p></div>
+<div><h3>Iris gets the reply started</h3><p>The AI agent reads the feedback and drafts the response, so a lounge manager can answer between flights.</p></div>
+</div></div></section>
+
+<style>
+.fair{background:var(--t1)}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 34px;margin-top:28px}.three h3{font-size:23px;margin-bottom:8px;color:var(--k)}
+@media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band fair"><div class="in"><h2>Rewards that keep the feedback honest</h2>
+<div class="three">
+<div><h3>Same points for a 2 or a 10</h3><p>Guests are thanked for answering, never for a high score, so the numbers stay true.</p></div>
+<div><h3>Referrals wait for the right moment</h3><p>Happy guests can invite a friend straight away. Let-down guests are only asked once they say it has been put right.</p></div>
+<div><h3>Your program, your rules</h3><p>Points and passes are issued by your own rewards program, connected during setup. You set the amounts and the limits.</p></div>
+</div></div></section>
+
+<style>
+.end{background:linear-gradient(160deg,var(--k),var(--d));color:#fff}.end a:not(.cta){color:#fff}
+.endg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}.qr{width:148px;background:#fff;color:var(--ink);text-align:center}.qr svg{display:block;width:148px}.qrw p{font-size:14px;margin-top:8px;text-align:center}
+.acts{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:24px}
+.foot{border-top:1px solid #7F9EF5;margin-top:44px;padding-top:24px;display:grid;gap:12px;font-size:15px}.foot .l{display:flex;flex-wrap:wrap;gap:6px 22px}
+@media(max-width:640px){.endg{grid-template-columns:minmax(0,1fr)}.qrw{width:148px}}
+</style>
+<footer class="band end"><div class="in"><div class="endg"><div><h2>See it with your own lounge</h2><p class="lead">We will set up your questions, your brand and your follow-up rules, and walk your team through it live.</p>
+<div class="acts"><a class="cta" href="https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3A00000FtRTKUA3">Start your free 15-day trial</a><a href="mailto:support@saleshub.info">support@saleshub.info</a></div></div>
+<div class="qrw"><div class="qr"><svg role="img" aria-label="QR code to the AppExchange listing" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" class="segno"><path fill="#fff" d="M0 0h41v41h-41z"/><path class="qrline" stroke="#002fa7" d="M2 2.5h7m3 0h4m2 0h2m2 0h2m6 0h1m1 0h7m-37 1h1m5 0h1m2 0h2m2 0h3m11 0h2m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h5m6 0h1m1 0h4m1 0h2m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m3 0h3m1 0h2m3 0h1m2 0h2m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h4m1 0h1m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h5m3 0h1m3 0h2m3 0h3m2 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m1 0h1m1 0h1m2 0h1m1 0h5m4 0h1m-28 1h1m1 0h5m3 0h1m1 0h1m2 0h2m2 0h2m4 0h2m3 0h5m-22 1h1m1 0h1m1 0h2m1 0h6m2 0h1m2 0h1m2 0h2m-34 1h2m2 0h1m1 0h3m1 0h2m1 0h3m4 0h1m1 0h4m2 0h2m1 0h4m-37 1h2m3 0h1m1 0h1m1 0h1m1 0h5m4 0h2m1 0h1m3 0h4m1 0h1m3 0h1m-37 1h8m1 0h2m3 0h4m4 0h6m1 0h2m1 0h5m-37 1h3m1 0h2m3 0h1m1 0h2m1 0h1m1 0h6m1 0h1m4 0h2m1 0h1m-32 1h1m2 0h2m1 0h1m4 0h1m3 0h4m1 0h2m2 0h6m1 0h3m1 0h2m-37 1h3m1 0h1m2 0h3m5 0h1m3 0h1m1 0h1m4 0h1m3 0h3m2 0h2m-36 1h1m1 0h1m2 0h2m2 0h1m2 0h2m5 0h1m2 0h2m1 0h3m1 0h1m1 0h1m1 0h1m-35 1h1m4 0h1m1 0h2m3 0h5m2 0h2m1 0h1m5 0h2m1 0h1m3 0h1m-33 1h1m1 0h3m1 0h4m5 0h1m3 0h1m1 0h5m1 0h2m2 0h3m-32 1h1m1 0h2m5 0h1m1 0h1m2 0h4m1 0h1m1 0h1m3 0h1m5 0h1m-35 1h1m1 0h1m1 0h5m1 0h3m2 0h1m4 0h1m1 0h4m1 0h2m1 0h2m-31 1h1m1 0h1m4 0h5m1 0h1m2 0h5m1 0h1m2 0h2m3 0h1m-32 1h6m6 0h2m5 0h1m5 0h1m1 0h1m1 0h3m1 0h2m-37 1h4m4 0h3m1 0h5m2 0h3m2 0h1m1 0h2m1 0h1m1 0h2m3 0h1m-37 1h2m1 0h1m2 0h3m1 0h1m1 0h3m4 0h1m5 0h2m1 0h3m1 0h1m1 0h3m-37 1h2m1 0h1m1 0h1m1 0h3m1 0h2m1 0h2m2 0h1m1 0h5m3 0h1m2 0h1m-32 1h1m1 0h5m1 0h1m1 0h1m1 0h4m2 0h1m7 0h3m1 0h1m2 0h1m1 0h2m-37 1h1m3 0h1m3 0h8m2 0h1m2 0h1m2 0h1m1 0h2m2 0h2m3 0h2m-37 1h1m1 0h2m2 0h2m2 0h2m3 0h1m1 0h1m4 0h1m1 0h2m2 0h7m1 0h1m-29 1h2m1 0h6m2 0h1m1 0h1m1 0h1m4 0h1m3 0h2m1 0h1m-36 1h7m2 0h1m5 0h1m2 0h1m1 0h2m4 0h1m1 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h4m3 0h1m4 0h2m1 0h2m3 0h1m3 0h2m1 0h1m-36 1h1m1 0h3m1 0h1m1 0h4m2 0h1m2 0h2m1 0h1m3 0h2m1 0h6m1 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m2 0h3m3 0h1m1 0h3m1 0h2m2 0h2m1 0h1m2 0h2m-37 1h1m1 0h3m1 0h1m1 0h1m5 0h3m1 0h1m6 0h2m8 0h2m-37 1h1m5 0h1m2 0h3m6 0h1m2 0h2m4 0h3m2 0h1m3 0h1m-37 1h7m1 0h1m6 0h3m4 0h2m1 0h2m3 0h1m1 0h1m1 0h3"/></svg>
+</div><p>Find us on AppExchange</p></div></div>
+<div class="foot"><div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="46" r="34" fill="none" stroke="#fff" stroke-width="15" stroke-dasharray="172 42" transform="rotate(125 50 46)"/><circle cx="50" cy="82" r="9" fill="#fff"/></svg><div>NPS Survey<small>CX OS by SalesHub</small></div></div>
+<div class="l"><a href="https://npssurveys.com">npssurveys.com</a><a href="https://www.youtube.com/@saleshubllc">YouTube</a><span>(833) 733-2468</span><span>1853 Piedmont Rd NE, Suite 301, Marietta, GA 30066</span></div>
+<p>This is a design concept by SalesHub, LLC. It is not affiliated with or endorsed by American Express or Qualtrics. The comparison is based on one guest’s survey screens from December 2026. The guest, staff, points and offers in the phone are invented.</p></div>
+</div></footer>
+
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const P={low:{score:3,picks:['Staff','Food and drinks'],why:'Felt ignored',contact:'call'},mid:{score:7,picks:['Staff','Check-in'],why:'Abrupt tone',contact:'call'},high:{score:10,picks:['Food and drinks','Staff'],why:'',contact:''}};
+const N=['Invite','Tell us more','Your choice','Thank-you page','Follow-up email','Manager’s view'];
+let s={step:0,note:'',star:'',right:'',copied:0,...P.mid};
+const kind=()=>s.score<7?'low':s.score<9?'mid':'high';
+const top=t=>`<div class="top"><svg width="26" viewBox="0 0 24 24" fill="none" stroke="#002FA7" stroke-width="2" aria-hidden="true"><path d="M5 11V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM6 18v2M18 18v2"/></svg>The Lounge, Atlanta<span>${t}</span></div>`;
+const pic=`<svg class="pic" viewBox="0 0 350 170" role="img" aria-label="Armchair and lamp by a lounge window, a plane climbing outside"><defs><linearGradient id="sk" x2="0" y2="1"><stop stop-color="#002FA7"/><stop offset="1" stop-color="#8FAEFF"/></linearGradient></defs><path fill="url(#sk)" d="M0 0h350v170H0z"/><path fill="#C9D7FF" d="M0 118q60-16 130-6t220-10v68H0z"/><path fill="#7F9EF5" d="M0 128h350v42H0z"/><g transform="translate(196 52) rotate(-14)" fill="#fff"><path d="M-48 0q4-7 16-7h66q16 1 20 7-4 6-20 6h-66q-12 0-16-6z"/><path fill="#C9D7FF" d="M-6 3h20l-20 26h-9zM-44-3l-10-18h9l15 15z"/><path fill="#EAF0FF" d="M2-6h14l-14-16h-7z"/></g><path stroke="#00237D" stroke-width="5" d="M118 0v142M236 0v142"/><path fill="#00237D" d="M0 140h350v30H0z"/><g><path fill="#037A72" d="M34 92q0-20 20-20h34q20 0 20 20v34H34z"/><path fill="#02605A" d="M24 108q0-9 9-9t9 9v18h58v-18q0-9 9-9t9 9v40H24z"/><path stroke="#C9D7FF" stroke-width="4" d="M34 148v12M108 148v12"/></g><g><path stroke="#EAF0FF" stroke-width="3" d="M306 66v92M292 158h28"/><path fill="#fff" d="M294 38h24l11 30h-46z"/></g></svg>`;
+const mark=`<svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="42" r="32" fill="none" stroke="#002FA7" stroke-width="13" stroke-dasharray="226" transform="rotate(90 46 42)"/><circle cx="46" cy="75" r="11" fill="#037A72" stroke="#EAF0FF" stroke-width="4"/></svg>`;
+const tick='<svg width="13" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2"><path d="M2 6.5 5 9l5-6"/></svg>';
+const why=()=>s.picks.includes('Staff')&&kind()!='high';
+const act=()=>s.contact=='call'?'call you':'email you';
+const topic=()=>(s.picks[0]||'your visit').toLowerCase();
+const refer=()=>`<div class="card blue"><h3>Bring a friend next time</h3><p>Send them a guest pass. You each get 2,500 points when they visit.</p><button class="go" data-a="copy">${s.copied?'Pass ready to share':'Share a guest pass'}</button></div>`;
+const V=[
+()=>top('9:01 AM')+pic+`<div class="pad"><h3>Alex, how was your visit?</h3><p>Tap a number and you’re halfway done. It takes about 20 seconds.</p><p><b>How likely are you to recommend the lounge to a friend?</b></p><div class="nps">${[...Array(11).keys()].map(n=>`<button data-a="score" data-v="${n}" class="${n==s.score?'on':''}" aria-pressed="${n==s.score}">${n}</button>`).join('')}</div><div class="ends"><span>0, not likely</span><span>10, very likely</span></div><p class="fine">You’ll get 500 points for answering, whatever you score.</p></div>`,
+()=>top('Almost done')+`<div class="pad"><h3>${{low:'We’re sorry. What let you down?',mid:`What kept it from being a 10?`,high:'Lovely to hear! What made it great?'}[kind()]}</h3><div class="chips">${['Check-in','Staff','Food and drinks','Seating','Cleanliness','Wi-Fi'].map(c=>`<button data-a="pick" data-v="${c}" class="${s.picks.includes(c)?'on':''}" aria-pressed="${s.picks.includes(c)}">${c}</button>`).join('')}</div>${why()?`<p class="q"><b>What happened with our team?</b></p><div class="chips">${['Felt ignored','Abrupt tone','Slow to help','Something else'].map(c=>`<button data-a="why" data-v="${c}" class="${s.why==c?'on':''}" aria-pressed="${s.why==c}">${c}</button>`).join('')}</div>`:''}<label for="note">Anything you’d like to add?</label><textarea id="note" rows="3" placeholder="Optional">${esc(s.note)}</textarea><button class="go" data-a="next">Continue</button></div>`,
+()=>top('Last step')+(kind()=='high'?`<div class="pad"><h3>Did someone make your visit?</h3><p>Name them and we’ll pass on your thanks today.</p><label for="star">Their name, or where they were working</label><input id="star" placeholder="Priya at the front desk" value="${esc(s.star)}"><button class="go" data-a="next">Send my thanks</button></div>`:`<div class="pad"><h3>Can we put this right?</h3><p>Dana runs the Atlanta lounge and will see your answer herself.</p>${[['call','Call me','Within one working day'],['email','Email me','Within one working day'],['none','No need','Just pass it on']].map(o=>`<button class="opt ${s.contact==o[0]?'on':''}" data-a="contact" data-v="${o[0]}" aria-pressed="${s.contact==o[0]}"><span>${o[1]}<small>${o[2]}</small></span></button>`).join('')}<button class="go" data-a="next">Send</button></div>`),
+()=>top('Sent')+`<div class="close">${mark}<h3>${{low:'Thank you, Alex. We’ll fix this.',mid:'Thank you, Alex. We heard you.',high:'Thank you, Alex. You made our day.'}[kind()]}</h3><p>${kind()=='high'?`${s.star?esc(s.star):'The team'} will hear about it today.`:s.contact=='none'?`Dana has your note about ${topic()}.`:`Dana will ${act()} about ${topic()} by tomorrow evening.`}</p></div><div class="pad">${kind()=='high'?refer():`<ul class="trk"><li><i class="ok">${tick}</i><span><b>Received</b><br>Just now</span></li><li><i class="now"></i><span><b>With Dana, lounge manager</b><br>${s.contact=='none'?'She reviews it with the team':'She’ll be in touch by tomorrow evening'}</span></li><li><i></i><span><b>Put right</b><br>We’ll tell you what changed</span></li></ul>`}<div class="card"><b class="n">+500</b><span>points for your time, on their way to your account</span></div></div>`,
+()=>top(kind()=='high'?'Same day':'Four days later')+(kind()=='high'?pic+`<div class="pad"><h3>Your points are in, Alex</h3><div class="card"><b class="n">+500</b><span>added to your account</span></div><p>${s.star?esc(s.star):'The Atlanta team'} got your message this morning. Thank you for taking the time to send it.</p>${refer()}</div>`:`<div class="pad"><h3>Here’s what we changed</h3><p>Alex, you told us about ${topic()}. ${{'Staff':'Dana has spoken with the team and added a host at the door for busy hours.','Check-in':'Dana has opened a second desk for the morning rush.','Food and drinks':'Dana has changed the refill times, so the buffet stays full through the evening.','Seating':'Dana has added seats by the window and a quiet corner.','Cleanliness':'Dana has doubled the clearing rounds at busy times.','Wi-Fi':'Dana has had the signal near the gates repaired.'}[s.picks[0]]||'Dana has gone through your note with the team.'}</p><div class="card"><b class="n">+500</b><span>points added to your account</span></div><p class="q"><b>Have we put it right?</b></p><div class="chips">${['Yes, thank you','Not yet'].map(c=>`<button data-a="right" data-v="${c}" class="${s.right==c?'on':''}" aria-pressed="${s.right==c}">${c}</button>`).join('')}</div>${s.right=='Not yet'?'<p>Thank you for telling us. This is back with Dana, and she’ll contact you today.</p>':s.right?refer():''}</div>`),
+()=>`<div class="top">Follow-up record<span>Manager’s view</span></div><div class="pad"><div class="chev">${[['Open','--coral'],['In progress','--grey'],['Closed','--teal']].map(c=>`<span style="background:var(${c[1]});color:${c[0]=='Closed'?'#fff':'#0F1A3D'}">${c[0]}</span>`).join('')}</div><h3>${kind()=='high'?'Pass on a guest’s thanks':'Guest needs a reply'}</h3><dl class="kv"><dt>Guest</dt><dd>Alex, Atlanta</dd><dt>Score</dt><dd>${s.score} of 10</dd><dt>About</dt><dd>${s.picks.join(', ')||'Not given'}</dd>${why()&&s.why?`<dt>Detail</dt><dd>${s.why}</dd>`:''}${s.note?`<dt>Note</dt><dd>${esc(s.note)}</dd>`:''}<dt>Owner</dt><dd>Dana</dd><dt>${kind()=='high'?'Recognize':'Guest wants'}</dt><dd>${kind()=='high'?(esc(s.star)||'The team'):{call:'A call',email:'An email',none:'No contact'}[s.contact]}</dd><dt>Status</dt><dd>${s.right=='Yes, thank you'?'Closed':s.right?'Open again':kind()=='high'?'Open':'Open, due tomorrow'}</dd></dl><div class="card"><b>Draft from Iris, your AI agent</b><p>${kind()=='high'?`“A guest took a moment to thank ${s.star?esc(s.star):'the team'} today. Please share it at the shift briefing.”`:`“Alex, I’m Dana, and I run the Atlanta lounge. I read what you said about ${topic()}, and I’m sorry. I’d like to hear what happened.”`}</p></div></div>`];
+const S=[
+()=>['The score is in the email','No link to hunt for and no grid to face. One tap records the answer, even if the guest stops there. The scale runs from 0 to 10, the standard for Net Promoter Score.'],
+()=>['The question follows the score',{low:'A low score gets an apology first, then one short question.',mid:'A 7 is where most surveys stop listening. This one asks what was missing, and choosing Staff opens the question that matters.',high:'A happy guest is asked what to keep doing, not marched through six ratings.'}[kind()]+' Change the choices and see.'],
+()=>kind()=='high'?['Praise reaches the person who earned it','The guest can name someone in a few words, and the thanks goes to that person’s manager the same day.']:['The guest decides what happens next','A call, an email or nothing at all. The promise names a person and a time.'],
+()=>kind()=='high'?['Delight turns into an introduction','This is the moment a guest most wants to tell someone. The invitation is right there, with points already thanked for.']:['The thank-you page makes a promise','The guest sees who has the problem, what happens next and the points for their time. No referral is asked for here, because it hasn’t been earned yet.'],
+()=>kind()=='high'?['Points land, and the friend gets a pass','One warm email confirms the points, says the praise was delivered and offers the guest pass again.']:['Proof that somebody listened','The email says what changed and asks one more question. Tap “Yes, thank you” and the referral appears. Tap “Not yet” and it goes back to the manager.'],
+()=>['The lounge manager has it already','Every answer that needs a person becomes a follow-up with an owner and a due time. Iris drafts the reply, and Dana edits and sends it.']];
+const draw=(top0=1)=>{const y=$('scr').scrollTop;$('scr').innerHTML=V[s.step]();$('scr').scrollTop=top0?0:y;
+$('seg').innerHTML=[['low','Let down'],['mid','In between'],['high','Delighted']].map(g=>`<button data-g="${g[0]}" aria-pressed="${kind()==g[0]}">${g[1]}</button>`).join('');
+$('steps').innerHTML=N.map((n,i)=>`<button data-i="${i}" ${i==s.step?'aria-current="step"':''}>${n}</button>`).join('');
+const t=S[s.step]();$('say').innerHTML=`<h3>${t[0]}</h3><p>${t[1]}</p>`;$('back').disabled=!s.step;$('next').textContent=s.step==5?'Start again':'Next'};
+const go=i=>{s.step=(i+6)%6;draw()};
+const load=k=>Object.assign(s,{note:'',star:'',right:'',copied:0},P[k],{picks:[...P[k].picks]});
+$('seg').onclick=e=>{const b=e.target.closest('button');if(b){load(b.dataset.g);draw()}};
+$('steps').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+$('next').onclick=()=>go(s.step+1);$('back').onclick=()=>s.step&&go(s.step-1);
+$('scr').oninput=e=>{if(e.target.id in s)s[e.target.id]=e.target.value};
+$('scr').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
+if(a=='next')return go(s.step+1);
+if(a=='score'){const n=+v,k=n<7?'low':n<9?'mid':'high';if(k!=kind())load(k);s.score=n;return go(1)}
+if(a=='pick')s.picks=s.picks.includes(v)?s.picks.filter(x=>x!=v):[...s.picks,v];
+if(a=='why'||a=='contact'||a=='right')s[a]=v;if(a=='copy')s.copied=1;draw(0)};
+$('cmp').innerHTML=[
+['Six ratings in a grid','One tap, then one question that fits','The first answer comes from inside the email.'],
+['Staff rated 1 of 5, then straight on to the next rating','“What happened with our team?”','A poor rating opens a follow-up on the spot.'],
+['A 7 to recommend, on a scale that starts at 1','A 7 with a staff problem gets a reply','The follow-up is triggered by the problem, not only by the score. The scale is the standard 0 to 10.'],
+['“Thank you for your time!”','A name, a promise and a thank-you','Guests see who has it, when they’ll hear back and the points they’ve earned.'],
+['The last screen offered no next step','Fix it, confirm it, then invite a friend','The referral comes when the guest says the visit was put right.']
+].map(r=>`<div class="row"><div class="a"><small>The Qualtrics survey they got</small><b>${r[0]}</b></div><div class="b"><small>How we’d do it</small><b>${r[1]}</b><p>${r[2]}</p></div></div>`).join('');
+draw();
+}</script></body></html>
