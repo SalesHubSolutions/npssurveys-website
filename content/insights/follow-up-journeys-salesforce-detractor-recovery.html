@@ -1,0 +1,47 @@
+<!--META
+{"slug": "follow-up-journeys-salesforce-detractor-recovery", "title": "The four follow-up journeys to switch on first in Salesforce", "description": "Detractor recovery, high-effort rescue, low CSAT follow-up and promoter referrals: what each journey does, the score that starts it, and how to roll them out in January.", "date": "2026-12-28", "author": "SalesHub", "tags": ["CX playbook", "Product deep dive"], "read": "6 min", "cta": "trial"}
+META-->
+<p><b>Start with four follow-up journeys: detractor recovery, high-effort rescue, low CSAT follow-up, and promoter thank-you and referral.</b> Between them they cover every answer that needs a person to act: the unhappy customer, the customer who had to work too hard, the one bad interaction, and the happy customer you should ask for a referral. Everything else can wait until these four run on their own.</p>
+<p>Most survey programs stall at the same point. The answers come in, someone builds a report, and the follow-up depends on who happens to read it. A journey removes that step. When an answer matches a condition, the steps run: a case opens, an email goes out, the right people hear about it.</p>
+<h2>What a journey is, in plain terms</h2>
+<p>A journey is a short list of steps that starts when something happens in Salesforce, usually when a survey answer arrives. The available steps are the ones a CX team already does by hand: send a survey, send an email, wait, open a case, ask for an approval, and post an alert to Slack or Microsoft Teams.</p>
+<p>In NPS Survey CX OS there are 18 ready-made journeys, from first purchase to renewal and advocacy. You switch one on, change any step to fit your process, and it runs. Your admin doesn't build a new Flow for each scenario. You can see each one in the <a href="/tour/#journeys">product tour</a>.</p>
+<p>Here are the four to start with, in the order we'd switch them on.</p>
+<h2>1. Detractor recovery</h2>
+<p><b>Starts when:</b> an NPS answer of 6 or less arrives.</p>
+<p><b>What it does:</b> opens a high-priority case, alerts the team, sends the customer a recovery email and marks the contact as a detractor.</p>
+{{FIG:detractor-journey|The detractor recovery journey, step by step}}
+<p>This is the one that pays for the program. A detractor who hears back quickly has a reason to give you another chance. A detractor who hears nothing has a reason to start looking elsewhere, and usually nobody notices until the renewal.</p>
+<p>Two choices to make before you switch it on:</p>
+<ul><li><b>Who owns the case.</b> The account owner, a CX queue or the support lead for that region. Pick one. A shared inbox is not an owner.</li><li><b>How fast they act.</b> Agree on a time, such as one business day for the first call, and hold the team to it. The <a href="/insights/close-the-loop-board-user-guide/">Close the Loop board</a> shows every open follow-up with how long it has waited.</li></ul>
+<p>Read the recovery email before it goes live. It should say you read their answer, name the person who will call, and not ask them to fill in another survey.</p>
+<h2>2. High-effort rescue</h2>
+<p><b>Starts when:</b> a Customer Effort Score (CES) answer of 3 or less arrives.</p>
+<p><b>What it does:</b> opens a medium-priority case and sends a high-effort follow-up email.</p>
+<p>A high-effort answer often comes from a customer who is not angry yet. They got what they needed, but it took three calls, a lost form or a long wait. That is the cheapest moment to fix it, because the customer is still talking to you.</p>
+<p>The case is medium priority on purpose. It needs an owner and a reply, but it should not jump ahead of a detractor. Once a month, read the comments on these cases together. If the same step keeps coming up, such as a portal login or a hand-off between teams, that is a process fix, not a customer call.</p>
+<h2>3. Low CSAT follow-up</h2>
+<p><b>Starts when:</b> a CSAT answer of 2 or less arrives.</p>
+<p><b>What it does:</b> creates a follow-up and sends a low CSAT follow-up email.</p>
+<p>CSAT usually measures one interaction, often a closed case. A low score here is about that one request, so the follow-up should go to the person or team who handled it. If you already send a survey when a case closes, this journey is the missing half. Our guide to <a href="/insights/csat-survey-on-case-close-salesforce/">sending a CSAT survey on case close</a> covers the first half.</p>
+<p>Keep the email short. Acknowledge the request by name, say what you will do next, and give a direct way to reply. If the follow-up shows the case was closed too early, reopen the original case rather than starting a new one, so the customer doesn't have to explain it twice.</p>
+<h2>4. Promoter thank-you and referral</h2>
+<p><b>Starts when:</b> an NPS answer of 9 or 10 arrives.</p>
+<p><b>What it does:</b> marks the contact as an advocate, sends a thank-you email, waits 7 days, then sends a referral request.</p>
+{{FIG:promoter-journey|The promoter journey: thanks first, the ask a week later}}
+<p>Most teams ignore promoters because nothing is broken. That leaves your happiest customers with no next step. The week between the thank-you and the ask matters: the first email is only gratitude, and the second one asks for something specific, such as a referral, a review or a reference call.</p>
+<p>The advocate flag is useful beyond this journey. Sales and marketing can filter on it when they need a reference, instead of asking around.</p>
+<h2>A simple rollout for January</h2>
+<div class="tw"><table><tr><th>Week</th><th>Switch on</th><th>Decide first</th></tr>
+<tr><td>1</td><td>Detractor recovery</td><td>Case owner, response time, the wording of the recovery email</td></tr>
+<tr><td>2</td><td>Low CSAT follow-up</td><td>Who gets the follow-up: the case owner or a team lead</td></tr>
+<tr><td>3</td><td>High-effort rescue</td><td>Which queue the medium-priority cases go to</td></tr>
+<tr><td>4</td><td>Promoter thank-you and referral</td><td>What you ask for in the second email</td></tr></table></div>
+<p>One journey a week gives each team time to see real cases before the next one starts. Test each one in a sandbox first: submit a test answer with the right score and check that the case, the email and the alert all show up where you expect.</p>
+<h2>Three mistakes to avoid</h2>
+<ul><li><b>Switching on all 18 at once.</b> Your team gets a wave of new cases and emails with no agreed owner. Start with the four above.</li><li><b>Leaving the emails generic.</b> The ready-made emails are a starting point. Put them in your own words and your brand before they go to customers.</li><li><b>Never checking if it worked.</b> A journey that runs is not the same as a customer who feels heard. Ask again after the fix, and watch the share of follow-ups closed on time.</li></ul>
+<h2>Doing this in your own Salesforce org</h2>
+<p>You can build each of these as a Flow. Many admins do, and then maintain four Flows, four email templates and the alert logic as the process changes. NPS Survey CX OS includes them as journeys you switch on, with the cases, emails and alerts kept on the Salesforce records your team already uses.</p>
+<p>You can <a href="{{TRIAL}}" target="_blank" rel="noopener">try every journey free for 15 days</a> in your own org, or see them first in the <a href="/tour/#journeys">product tour</a>. For the bigger picture of which moments to survey in the first place, download the whitepaper <a href="/files/docs/NPS-Survey-Customer-Journey-Mapping.pdf">Reimagining the customer journey</a>.</p>
+{{CTA}}
+<p class="src">Sources: NPS Survey CX OS product tour, Journeys (npssurveys.com/tour/#journeys); "Reimagining the customer journey" whitepaper (npssurveys.com/files/docs/NPS-Survey-Customer-Journey-Mapping.pdf). Net Promoter, NPS and Net Promoter Score are registered trademarks of Bain &amp; Company, Inc., NICE Systems, Inc. and Fred Reichheld. Salesforce, Slack and Microsoft Teams are trademarks of their respective owners.</p>

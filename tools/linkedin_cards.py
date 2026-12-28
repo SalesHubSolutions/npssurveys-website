@@ -106,6 +106,10 @@ CARDS = {
 <div class="li"><div class="row" style="gap:20px"><div class="ic">1</div><div><div class="n" style="font-size:25px">Reminder 1</div><div class="m">Day 1 · only because there's no answer yet</div></div></div><span class="chip">Sent</span></div>
 <div class="li"><div class="row" style="gap:20px"><div class="ck">"""+CHECK+"""</div><div><div class="n" style="font-size:25px">Answered</div><div class="m">Day 1 · reminders stop for this survey</div></div></div><span class="chip grn">Done</span></div>
 </div><div class="hr"></div><div class="row" style="justify-content:space-between"><span class="n" style="font-size:23px">Reminder 2</span><span class="chip">Never sent</span></div>""",520,"npssurveys.com/insights","The 24-hour rule, reminder limits, and Live vs. Snapshot mode."),
+"journeys": page("CX playbook","Four follow-ups to switch on first.","""
+<div class="row" style="justify-content:space-between"><span class="lab">Journeys · start when a survey answer arrives</span><span class="chip">Inside Salesforce</span></div>
+<div style="margin-top:8px">"""+"".join(f'<div class="li"><div class="row" style="gap:20px"><div class="ic">{i+1}</div><div><div class="n" style="font-size:25px">{a}</div><div class="m">{b}</div></div></div><span class="chip">{c}</span></div>' for i,(a,b,c) in enumerate([("Detractor recovery","High-priority case, alert, recovery email","NPS 0-6"),("High-effort rescue","Medium case, follow-up email","CES 3 or less"),("Low CSAT follow-up","Follow-up and email to the customer","CSAT 2 or less"),("Promoter referral","Thank-you now, referral ask in 7 days","NPS 9-10")]))+"""
+</div>""",520,"npssurveys.com/insights","What each journey does and a one-a-week rollout plan."),
 "csat-case-close": page("Admin how-to","Ask about the case while it's fresh. Once.","""
 <div class="row" style="justify-content:space-between"><span class="lab">Case 00012874 · Billing question</span><span class="chip grn">Closed</span></div>
 <div class="hr"></div><div class="lab">CSAT survey · sent once, to the case contact</div>

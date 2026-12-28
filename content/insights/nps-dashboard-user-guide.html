@@ -1,0 +1,49 @@
+<!--META
+{"slug": "nps-dashboard-user-guide", "title": "User guide: reading the NPS Dashboard and Survey Response Analytics", "description": "What each part of the NPS Dashboard shows, a five-minute review routine, and when to switch to Survey Response Analytics for detail. For CX owners and Salesforce admins.", "date": "2026-12-28", "author": "SalesHub", "tags": ["Knowledge center", "User guide"], "read": "5 min", "cta": "trial"}
+META-->
+<p><b>Use the NPS Dashboard for the monthly picture and Survey Response Analytics when you need to explain it.</b> The dashboard shows the score, who answered, what drives the result and whether follow-ups are moving. Response Analytics lets you pick an exact set of responses and break it down by company, region, account, contact and month.</p>
+<p>This guide is for CX owners, service and success leaders and the Salesforce admins who support them. It follows the analytics section of the <a href="/files/docs/NPS-Survey-CX-OS-Dashboards-Quick-Guide.pdf">Getting Started guide</a>.</p>
+<h2>Part 1: the NPS Dashboard</h2>
+<h3>Filters</h3>
+<p>Every number on the dashboard follows four filters at the top:</p>
+<div class="tw"><table><tr><th>Filter</th><th>Use it to</th></tr>
+<tr><td>Time Period</td><td>Set the reporting window, such as last month or last quarter</td></tr>
+<tr><td>Account</td><td>Look at one customer account</td></tr>
+<tr><td>Contact</td><td>Focus on one person, for example before a call</td></tr>
+<tr><td>Survey Form</td><td>Look at one NPS survey, such as a relationship survey or an onboarding survey</td></tr></table></div>
+<p>Check the filters first, every time. Most "the number looks wrong" questions come from a filter left on one account or one survey.</p>
+<h3>The core NPS view</h3>
+<p>The main panel shows your overall NPS for the filters you chose, with the count and share of promoters (9 or 10), passives (7 or 8) and detractors (0 to 6). NPS is the share of promoters minus the share of detractors, so it runs from -100 to 100.</p>
+<p>Look at the mix, not only the score. Two months with the same NPS can hide very different stories: fewer detractors but also fewer promoters, for example.</p>
+<h3>Contact Response Rate</h3>
+<p>This shows the share of surveyed contacts who answered. The dashboard can also show a low-response notification, so you know when more outreach, such as a reminder, may help. A score based on a handful of answers is a signal to ask more people, not a result to present.</p>
+<h3>Key Drivers, Delivery Stats and summaries</h3>
+<ul><li><b>Key Drivers of Loyalty</b> summarizes the experience topics that come up across promoter, passive and detractor feedback. Use it to answer "why did the score move?"</li><li><b>Delivery Stats</b> shows how surveys were sent and answered. If responses drop, check here before you blame the survey questions.</li><li><b>Account and Contact summaries</b> show survey activity and NPS for each customer relationship and each person.</li><li><b>Close-the-Loop summaries</b> show the status of the follow-up cases opened from survey feedback.</li></ul>
+<h3>Transactional NPS Comments</h3>
+<p>Comments are grouped as All, Promoters, Passives, Detractors and Other. You can expand an account to see its contacts and their responses. Read detractor comments first, then passives: passives are often one bad experience away from becoming detractors.</p>
+<h2>A five-minute review routine</h2>
+{{FIG:dashboard-review|A suggested order for a monthly NPS Dashboard review}}
+<ol><li><b>Set the filters</b> to last month and all survey forms.</li><li><b>Read the score and the mix.</b> Note what moved since last month.</li><li><b>Check the response rate.</b> If it is low, plan a reminder before drawing conclusions.</li><li><b>Read the detractor comments.</b> Pick the two themes that come up most.</li><li><b>Check the loop status.</b> Every detractor should have a follow-up case that is moving. If cases are stuck, that is the first thing to raise.</li></ol>
+<p>The full follow-up routine is in our <a href="/insights/close-the-loop-board-user-guide/">Close the Loop board user guide</a>.</p>
+<h2>Part 2: Survey Response Analytics</h2>
+<p>Switch to Survey Response Analytics when someone asks a question the dashboard can't answer at a glance, such as "how did the West region do in November?" or "which accounts pulled the score down?"</p>
+<h3>Filters</h3>
+<div class="tw"><table><tr><th>Filter</th><th>Purpose</th></tr>
+<tr><td>From / To</td><td>Choose the date range for the responses</td></tr>
+<tr><td>Account</td><td>Narrow to one account</td></tr>
+<tr><td>Contact</td><td>Narrow to one contact</td></tr>
+<tr><td>Response Type</td><td>Choose the response or scoring type to analyze</td></tr>
+<tr><td>Survey Form</td><td>Focus on one survey form</td></tr>
+<tr><td>Refresh Data</td><td>Apply your choices and refresh the view</td></tr></table></div>
+<p>Click <b>Refresh Data</b> after changing filters to apply them.</p>
+<h3>Summary cards and Account Breakdown</h3>
+<p>The summary cards show how many accounts, contacts and survey responses are in your selection, plus the NPS when you are looking at NPS responses. The Account Breakdown lists the accounts in that selection and expands so you can move from the total down to one customer.</p>
+<h3>Dimension summaries</h3>
+<p>The same set of responses can be summarized by Company, Region, Account, Contact and Month, each with responses, promoters, passives, detractors, promoter %, detractor % and NPS. Use the From and To dates to compare any window you need, such as a campaign period or one month against the next.</p>
+<h2>Questions we hear</h2>
+<p><b>Why is the NPS different on two screens?</b> Almost always the filters: a different time period, account or survey form. Set both to the same selection and the numbers match.</p>
+<p><b>Where are the CSAT views?</b> The CSAT Director and Manager views are still in the navigation. A detailed guide will follow the redesigned CSAT experience.</p>
+<p><b>Who can see the dashboards?</b> Access follows the permission sets your admin assigns. See the <a href="/files/docs/NPS-Survey-CX-OS-Getting-Started-Guide.pdf">Getting Started guide</a> for roles.</p>
+<p>Not using NPS Survey CX OS yet? You can <a href="{{TRIAL}}" target="_blank" rel="noopener">try it free for 15 days</a> in your own Salesforce org, or see the <a href="/tour/#executive-dashboard">executive dashboard in the product tour</a>.</p>
+{{CTA}}
+<p class="src">Source: NPS Survey CX OS Getting Started Guide, section 6, Analytics (npssurveys.com/files/docs/NPS-Survey-CX-OS-Dashboards-Quick-Guide.pdf). Net Promoter, NPS and Net Promoter Score are registered trademarks of Bain &amp; Company, Inc., NICE Systems, Inc. and Fred Reichheld. Salesforce is a trademark of Salesforce, Inc.</p>

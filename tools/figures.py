@@ -53,7 +53,9 @@ IC={"calc":'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7.5h8
 STEP_IC={"Enter 4 inputs":"calc","See the risk":"risk","See payback":"trend","Send to your CFO":"send","Case closes":"case","Survey sends":"send","They rate it":"star","Answer saved":"db","Owner acts":"user",
  "Pick it up":"inbox","Read first":"eye","Reach out":"phone","Fix it":"fix","Close loop":"done","Deal won":"trophy","Onboarded":"rocket","Case closed":"case","Portal task":"form","Twice a year":"cal",
  "They answer":"chat","Saved":"db","Follow-up":"bell","Discover":"search","Export":"export","Rebuild":"layers","Cut over":"swap","Hand over":"team","Basic info":"info","Survey setup":"settings","Reminders":"bell",
- "Conditions":"filter","Review":"done","Answer":"chat","Save":"db","Roll up":"bars","Band":"gauge","Act":"bolt","Open":"window","Check":"gauge","Read":"ai","Deal closes":"trophy","Buyer answers":"chat","Saved on deal":"db","Team acts":"team","Shortlist":"search","Test the loop":"bolt","Decide":"done"}
+ "Conditions":"filter","Review":"done","Answer":"chat","Save":"db","Roll up":"bars","Band":"gauge","Act":"bolt","Open":"window","Check":"gauge","Read":"ai","Deal closes":"trophy","Buyer answers":"chat","Saved on deal":"db","Team acts":"team","Shortlist":"search","Test the loop":"bolt","Decide":"done",
+ "Score 0 to 6":"chat","High case":"case","Team alert":"bell","Recovery email":"send","Tagged":"user","Score 9 or 10":"star","Advocate":"trophy","Thank-you":"send","Wait 7 days":"cal","Referral ask":"team",
+ "Set filters":"filter","Read the score":"gauge","Response rate":"bars","Comments":"chat","Loop status":"done"}
 def tile(x,y,key,num=None,size=46):
     k=size/24*0.78; o=(size-24*k)/2
     g=f'<rect x="{x}" y="{y+4}" width="{size}" height="{size}" rx="13" fill="#2450E6" opacity=".28" filter="url(#fxGlow)"/>'
@@ -411,6 +413,22 @@ def loop_board_routine():
         [("Pick it up","Filter the board|to Past due or|Mine","OPEN"),("Read first","Open the card:|comment, score,|time waiting",""),("Reach out","Call or email,|then click|Log outreach","IN PROGRESS"),("Close loop","Write what you|did, then click|Close The Loop","CLOSED")],
         "Four steps on the Close the Loop board: pick up an open loop, read the card, reach out and log outreach so it moves to in progress, then write what you did and close the loop")
 
-FIGS={"loop-board-routine":loop_board_routine,"switch-week":switch_week,"switch-scorecard":switch_scorecard,"win-loss-flow":win_loss_flow,"win-loss-questions":win_loss_questions,"static-vs-automation":static_vs_automation,"cx-panel-routine":cx_panel_routine,"health-flow":health_flow,"health-bands":health_bands,"migration-phases":migration_phases,"sow-scope":sow_scope,"resident-311-flow":resident_311_flow,"city-311-dashboard":city_311_dashboard,"metric-compare":metric_compare,"moment-map":moment_map,"detractor-case":detractor_case,"case-close-flow":case_close_flow,"case-close-checklist":case_close_checklist,"business-case-flow":business_case,"partner-tracks":partner_tracks,"switch-timeline":timeline,"native-vs-boltOn":architecture,"service-loop":loop,"score-routing":routing,"closed-loop-dashboard":dashboard,"reminder-wizard":reminder_wizard,"reminder-timeline":reminder_timeline,"reminder-modes":reminder_modes}
+
+def detractor_journey():
+    return flow("Detractor recovery: what runs after a score of 0 to 6","The journey starts the moment the answer is saved in Salesforce",
+        [("Score 0 to 6","An NPS answer|of 6 or less|arrives","NPS"),("High case","A high-priority|case opens with|an owner",""),("Team alert","The team is|alerted, so no|one waits",""),("Recovery email","A recovery email|goes to the|customer",""),("Tagged","The contact is|marked as a|detractor","")],
+        "Detractor recovery journey in five steps: an NPS answer of 6 or less arrives, a high-priority case opens with an owner, the team is alerted, a recovery email goes to the customer, and the contact is marked as a detractor")
+
+def promoter_journey():
+    return flow("Promoter thank-you and referral: turn a 9 or 10 into a next step","Two emails, one week apart, so the ask never comes before the thanks",
+        [("Score 9 or 10","An NPS answer|of 9 or 10|arrives","NPS"),("Advocate","The contact is|marked as an|advocate",""),("Thank-you","A thank-you|email goes out|right away",""),("Wait 7 days","The journey|waits one|week",""),("Referral ask","A referral|request email|follows","")],
+        "Promoter thank-you and referral journey in five steps: an NPS answer of 9 or 10 arrives, the contact is marked as an advocate, a thank-you email goes out, the journey waits seven days, and a referral request email follows")
+
+def dashboard_review():
+    return flow("A five-minute review of the NPS Dashboard","Work top to bottom, then open Survey Response Analytics for detail",
+        [("Set filters","Time period,|account, contact|or survey form",""),("Read the score","NPS with|promoter, passive|and detractor mix",""),("Response rate","How many|surveyed contacts|answered",""),("Comments","Read detractor|comments first,|then passives",""),("Loop status","Check the|follow-up cases|are moving","")],
+        "Five steps to review the NPS Dashboard: set the filters, read the score and the promoter, passive and detractor mix, check the contact response rate, read detractor comments, and check close-the-loop follow-up status")
+
+FIGS={"detractor-journey":detractor_journey,"promoter-journey":promoter_journey,"dashboard-review":dashboard_review,"loop-board-routine":loop_board_routine,"switch-week":switch_week,"switch-scorecard":switch_scorecard,"win-loss-flow":win_loss_flow,"win-loss-questions":win_loss_questions,"static-vs-automation":static_vs_automation,"cx-panel-routine":cx_panel_routine,"health-flow":health_flow,"health-bands":health_bands,"migration-phases":migration_phases,"sow-scope":sow_scope,"resident-311-flow":resident_311_flow,"city-311-dashboard":city_311_dashboard,"metric-compare":metric_compare,"moment-map":moment_map,"detractor-case":detractor_case,"case-close-flow":case_close_flow,"case-close-checklist":case_close_checklist,"business-case-flow":business_case,"partner-tracks":partner_tracks,"switch-timeline":timeline,"native-vs-boltOn":architecture,"service-loop":loop,"score-routing":routing,"closed-loop-dashboard":dashboard,"reminder-wizard":reminder_wizard,"reminder-timeline":reminder_timeline,"reminder-modes":reminder_modes}
 if __name__=="__main__":
     for k,f in FIGS.items(): open(os.path.join(OUT,k+".svg"),"w").write(f()); print(k)
