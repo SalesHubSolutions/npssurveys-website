@@ -1,0 +1,14 @@
+Your 2027 CX plan does not need 30 slides. It needs one page.
+
+Most CX plans fail because they try to do everything in Q1: new survey, new dashboard, new team, new tool. By summer there is more feedback than ever and nothing has changed.
+
+In issue 05 of Close the Loop:
+• Plan the year in the order value arrives: listen, act, measure, expand
+• One stage per quarter, three moves each, one line that says done
+• How to run all four stages inside Salesforce
+
+Free for readers: the 2027 CX roadmap on one page, ready to fill in and pin up.
+
+What is the one CX goal you will hold your team to in 2027? Share it in the comments.
+
+#Salesforce #SalesforceAdmin #CustomerExperience #CX #NPS
