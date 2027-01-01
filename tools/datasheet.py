@@ -72,9 +72,9 @@ P2 = f"""<div class="pg"><div class="bd" style="padding-top:.32in">
 
 <div class="k2" style="margin-top:12px">Editions</div><h2>Priced per company, not per user</h2>
 <div class="c3" style="margin-top:8px">
-<div class="ed"><h3>CX Lite</h3><div class="pr">$3,500 <small>/year</small></div><ul><li>NPS and CSAT by email and link</li><li>Close the loop on every low score</li><li>Standard dashboards</li><li>3 active surveys</li></ul></div>
-<div class="ed"><h3>CX Pro</h3><div class="pr">$8,500 <small>/year</small></div><ul><li>Everything in CX Lite</li><li>CES, custom forms and branching</li><li>Review requests and nurture</li><li>Translations, events and QR</li><li>AI comment summaries</li><li>15 active surveys</li></ul></div>
-<div class="ed rec"><span class="tag">Recommended</span><h3>CX OS Insights</h3><div class="pr"><small>from </small>$16,000 <small>/year</small></div><ul><li>Everything in CX Pro</li><li>Revenue CX: renewals at risk</li><li>Account CX panels and Command Center</li><li>AI digital workers and Programs</li><li>Unlimited active surveys</li></ul></div></div>
+<div class="ed"><h3>CX Lite</h3><div class="pr">$3,500 <small>/year</small></div><ul><li>NPS and CSAT by email and link</li><li>Close the loop on every low score</li><li>Scores on deals and accounts</li><li>Dashboards, 3 active surveys</li></ul></div>
+<div class="ed"><h3>CX Pro</h3><div class="pr">$8,500 <small>/year</small></div><ul><li>Everything in CX Lite</li><li>CES, forms and branching</li><li>Survey rules and approvals</li><li>Review requests and nurture</li><li>Translations, events and QR</li><li>15 active surveys</li></ul></div>
+<div class="ed rec"><span class="tag">Recommended</span><h3>CX OS Insights</h3><div class="pr"><small>from </small>$16,000 <small>/year</small></div><ul><li>Everything in CX Pro</li><li>Revenue CX: renewals at risk</li><li>One-page account reviews</li><li>Iris and AI digital workers</li><li>Unlimited active surveys</li></ul></div></div>
 <p style="font-size:8pt;color:#5A6787;margin-top:8px">Nonprofit discounts available. Public sector can buy through Carahsoft. Current pricing is on AppExchange.</p>
 
 <div class="k2" style="margin-top:12px">Technical details</div>

@@ -296,10 +296,10 @@ dict(slug="trial-and-plans", topic="admin", kind="howto", minutes=2, img=None,
 <h2 id="trial">How the trial works</h2>
 <p>Every install starts with a 15-day free trial with every feature switched on. No credit card is needed.</p>
 <h2 id="plans">Choose a plan</h2>
-<div class="tw"><table><tr><th>Plan</th><th>Price</th></tr>
-<tr><td>CX Lite</td><td>$3,500 per company per year</td></tr>
-<tr><td>CX Pro</td><td>$8,500 per company per year</td></tr>
-<tr><td><b>CX OS Insights</b> (recommended)</td><td>$16,000 per company per year</td></tr></table></div>
+<div class="tw"><table><tr><th>Plan and price</th><th>What it includes</th></tr>
+<tr><td><b>CX Lite</b><br>$3,500 per company per year</td><td>NPS and CSAT surveys, follow-up on every low score, customer scores on accounts, contacts, deals and cases, standard dashboards, 3 active surveys</td></tr>
+<tr><td><b>CX Pro</b><br>$8,500 per company per year</td><td>Everything in CX Lite, plus survey rules on any record, answers sent to the right person, answer tags, approvals, late follow-up alerts, team email changes, up to 4 review sites, 15 active surveys</td></tr>
+<tr><td><b>CX OS Insights</b> (recommended)<br>$16,000 per company per year</td><td>Everything in CX Pro, plus Revenue CX, one-page account reviews, Iris the AI agent, AI digital workers, AI translation of comments, more than one brand kit, unlimited active surveys</td></tr></table></div>
 <p>All plans include support and upgrades, and come in the same package: move up a plan any time with no reinstall and nothing lost. We switch your license from trial to paid within one business day.</p>
 <p>Prefer an invoice and order form, or a nonprofit or multi-year price? Email <a href="mailto:support@saleshub.info">support@saleshub.info</a>.</p>
 <p><a href="/install/#trial">Buy a plan by card</a></p>

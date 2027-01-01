@@ -176,8 +176,8 @@ build(k, c, G, "Our last note for now.", "ONE LAST NOTE", "Should we", "close yo
 # ---------- Trial drip (prospect installed a free trial from AppExchange) ----------
 def plans(rec="CX OS Insights"):
     P=[("CX Lite","$3,500","per org, per year","NPS and CSAT by email and link, Close the Loop on every low score, 3 active surveys"),
-       ("CX Pro","$8,500","per org, per year","Everything in Lite, plus CES, branching, review requests, translations and AI comment summaries; 15 active surveys"),
-       ("CX OS Insights","from $16,000","per org, per year","Everything in Pro, plus renewals at risk, Account CX panels, AI digital workers and unlimited surveys")]
+       ("CX Pro","$8,500","per org, per year","Everything in Lite, plus CES, branching, survey rules, approvals, review requests and translations; 15 active surveys"),
+       ("CX OS Insights","from $16,000","per org, per year","Everything in Pro, plus renewals at risk, one-page account reviews, AI digital workers and unlimited surveys")]
     tds=""
     for n,p,per,d in P:
         hot=n==rec
