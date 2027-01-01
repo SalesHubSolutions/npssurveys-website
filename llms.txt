@@ -19,7 +19,7 @@ Install from Salesforce AppExchange with a 15-day free trial. One price per org,
 - Account, Contact, Opportunity (Revenue CX) and Case CX panels with experience health, AI summary and next best actions
 - Service Desk, Automation Center and AI digital workers (survey dispatch, follow-ups, reminders, leader digests)
 - Executive PDF reports: Customer Loyalty, Renewal Risk, Brand Ambassador, Employee Recognition, Service Champions
-- Google review requests for promoters
+- Google review invitations for every customer
 
 ## Defense
 - [Defense and Army](https://www.npssurveys.com/defense/): Army-first use cases (HR cases and AI agents, recruiting, network cutovers, new-system adoption, work orders, training), multi-service view, 90-day pilot, one-pager PDF
