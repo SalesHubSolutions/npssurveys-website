@@ -7,6 +7,7 @@ Install from Salesforce AppExchange with a 15-day free trial. One price per org,
 ## Product
 - [Platform overview](https://www.npssurveys.com/#platform): Listen, Understand, Act; six suites (Brand Kit, Marketing, Service, Sales, Customer Journey, CX Intelligence)
 - [Brand Kit](https://www.npssurveys.com/#brand-kit): scans a company website and builds branded surveys and emails, including footer, social links and Google review link
+- [For sales teams](https://www.npssurveys.com/sales-teams/): customer scores and risks on every deal today; a pipeline view and meeting pages are planned for 2027
 - [Pricing](https://www.npssurveys.com/#pricing)
 - [Switch from GetFeedback](https://www.npssurveys.com/#switch): GetFeedback Direct shut down on December 31, 2026
 - [AppExchange listing](https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3A00000FtRTKUA3)
