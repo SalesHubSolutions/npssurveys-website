@@ -47,6 +47,6 @@ for f in glob.glob('**/*.html',recursive=True)+glob.glob('assets/**/*.css',recur
     s=re.sub(r'IBM Plex Serif([\'"]?)\s*,\s*(Georgia\s*,\s*)?([\'"]?Times New Roman[\'"]?\s*,\s*)?serif',r'IBM Plex Sans\1,Arial,sans-serif',s).replace('IBM Plex Serif','IBM Plex Sans')
     s=s.replace('nps-survey-cx-os-mark-white.svg" alt=""><span>NPS Survey','nps-survey-cx-os-mark.svg" alt=""><span>NPS Survey')
     s=re.sub(r'<link[^>]*fonts\.googleapis\.com/css2\?family=IBM\+Plex[^>]*>','',s)
-    if '/assets/premium.css' not in s and '</head>' in s and 'http-equiv="refresh"' not in s: s=s.replace('</head>','<link rel="stylesheet" href="/assets/premium.css"></head>',1)
+    if '/assets/premium.css' not in s and '</head>' in s and 'http-equiv="refresh"' not in s: s=s.replace('</head>','<link rel="stylesheet" href="/assets/premium.css?v=3"></head>',1)
   if s!=o: open(f,'w').write(s);n+=1
 print('changed',n)
