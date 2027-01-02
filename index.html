@@ -2701,7 +2701,7 @@ ${editionBand("platform")}
   ["How is it priced?","Per company, per year: CX Lite $3,500, CX Pro $8,500, CX OS Insights from $16,000. Not per user. Nonprofit and multi-year discounts are available."],
   ["Is there a free trial?","Yes. Every edition starts with a 15-day free trial from the AppExchange listing. No credit card is needed to install."],
   ["Which surveys can we run?","NPS, CSAT, CES, voice of the customer and any custom form, with 131 templates, 67 question types and branching logic."],
-  ["What happens after someone answers?","Detractors open a P1 case with an owner, passives start a 30-day nurture, and promoters get a review request. Leaders see loop closure in CX OS dashboards."]
+  ["What happens after someone answers?","Detractors open a P1 case with an owner, passives start a 30-day nurture, and promoters get a thank-you. Leaders see loop closure in CX OS dashboards."]
  ].map(([q,a])=>`<details class="qa"><summary>${q}</summary><p>${a}</p></details>`).join("")}</div>
 </div></section>
 <section class="band tint" id="platform-form"><div class="wrap leadwrap"><div><div class="eyebrow">Talk to us</div><h2 class="h2">See it in your Salesforce org</h2><ul class="why"><li>A walkthrough built around your industry</li><li>Migration help if you're leaving GetFeedback or Delighted</li><li>Straight answers on pricing and security review</li></ul></div>${leadForm("platform","Product demo","Talk to our team","Tell us a little about you. We reply within one business day.")}</div></section><section class="band"><div class="wrap">
@@ -2712,7 +2712,7 @@ ${editionBand("platform")}
   ["form","131 ready-made templates","NPS, CSAT, CES, voice of the customer and custom forms, with 67 question types and branching logic."],
   ["mail","Every channel","Branded email from 97 ready-made templates, QR codes for counters and events, and your Experience Cloud site."],
   ["grid","Answers on the record","Every response maps to the Account, Contact, Case or Opportunity it belongs to. No exports."],
-  ["route","Automatic follow-up","Detractors open a P1 case, passives start a 30-day nurture, promoters get a review request."],
+  ["route","Automatic follow-up","Detractors open a P1 case, passives start a 30-day nurture, promoters get a thank-you."],
   ["chart","CX OS dashboards","NPS trend, response rate and loop closure by rep, team and region, in real time."],
   ["lock","Built for security review","Permission sets, audit logs and GDPR/CCPA controls. Data never leaves Salesforce."],
   ["brief","Priced per org","One annual price per company, not per user, with nonprofit discounts."]
@@ -2896,7 +2896,7 @@ V.learn = () => `${hero("", "Learning Center", "Role-based learning paths, setup
 <h3>4. Set the trigger</h3>
 <p>Choose the Salesforce event that sends the survey, for example <code>Case: Status = Closed</code> or <code>Opportunity: Closed Won</code>. Set the audience, the schedule or recurrence, and when the survey auto-closes.</p>
 <h3>5. Map answers and turn on the loop</h3>
-<ol><li>Map the score to fields on the Account, Contact, Case or Opportunity.</li><li>Turn on routing: detractors open a P1 case, passives enter a 30-day nurture, promoters get a review request.</li><li>Send a test to yourself, check the record, then go live.</li></ol>
+<ol><li>Map the score to fields on the Account, Contact, Case or Opportunity.</li><li>Turn on routing: detractors open a P1 case, passives enter a 30-day nurture, promoters get a thank-you.</li><li>Send a test to yourself, check the record, then go live.</li></ol>
 
 <h2 id="howto">How-to guides</h2>
 <p>Step-by-step guides for admins and CX teams. New guides are added every week.</p>
@@ -3139,7 +3139,7 @@ function roiWire(root){
       <div class="pc-cols"><div><h3>Your inputs</h3><table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table></div>
       <div><h3>Annual value</h3><table>${st.mode==="rev"?`<tr><td>Revenue at risk from churn today</td><td>${money(st._risk)}</td></tr>`:""}<tr><td>${mainLbl}</td><td>${money(main)}</td></tr><tr><td>Time given back</td><td>${money(time)}</td></tr><tr><td>Tools retired</td><td>${money(tool)}</td></tr><tr><td>${plan.name}, per year</td><td>−${money(plan.price)}</td></tr><tr class="tot"><td>Net first-year value</td><td>${money(net)}</td></tr></table></div></div>
       <div class="be">${be.replace(/<[^>]+>/g,"")}</div>
-      <div class="pc-cols"><div><h3>What changes</h3><ul><li>Surveys send themselves from Salesforce events (case closed, deal won, renewal coming up).</li><li>Every answer lands on the Account, Contact, Case or Opportunity.</li><li>Detractors open a P1 case with an owner and a due date; passives get a 30-day nurture; promoters get a review request.</li><li>CX OS dashboards show scores and follow-up for every team. Data never leaves Salesforce.</li></ul></div>
+      <div class="pc-cols"><div><h3>What changes</h3><ul><li>Surveys send themselves from Salesforce events (case closed, deal won, renewal coming up).</li><li>Every answer lands on the Account, Contact, Case or Opportunity.</li><li>Detractors open a P1 case with an owner and a due date; passives get a 30-day nurture; promoters get a thank-you.</li><li>CX OS dashboards show scores and follow-up for every team. Data never leaves Salesforce.</li></ul></div>
       <div><h3>Next steps</h3><ul><li>Start the 15-day free trial on Salesforce AgentExchange.</li><li>Run one survey on one moment for 30 days and measure response rate, follow-up time and saves.</li><li>Confirm the savings assumption with your own results.</li></ul><p style="margin:8px 0 0;font-size:9.5pt">www.npssurveys.com · support@saleshub.info · 1 (833) 733-2468</p></div></div>
       <div class="foot">Estimate based only on the inputs above; the prevention rate is an assumption, not a guarantee of results. Prices per org from the Salesforce AgentExchange listing. Salesforce, AppExchange and AgentExchange are trademarks of Salesforce, Inc., used here to describe compatibility. Net Promoter®, NPS® and the NPS-related emoticons are registered trademarks of Bain & Company, Inc., NICE Systems, Inc. and Fred Reichheld.</div>`; }
     try{ const {_risk,...save}=st; localStorage.setItem("cxos_roi",JSON.stringify(save)); }catch(e){}
@@ -3215,7 +3215,7 @@ return `${hero("", "GetFeedback Direct shut down on <em>December 31, 2026.</em> 
  <div class="eyebrow">Why teams are moving now</div><h2 class="h2">Don't let your feedback program go dark in January</h2>
  <div class="grid3" style="margin-top:28px">
   <div class="card"><div class="ibox">${ic("lock")}</div><h3>Stay native to Salesforce</h3><p>Responses, follow-ups and dashboards live on your Accounts, Contacts, Cases and Opportunities. No new vendor cloud to review.</p></div>
-  <div class="card"><div class="ibox">${ic("route")}</div><h3>Keep closing the loop</h3><p>Low scores still open a case with an owner and a due date. Passives get a nurture, promoters get a review request.</p></div>
+  <div class="card"><div class="ibox">${ic("route")}</div><h3>Keep closing the loop</h3><p>Low scores still open a case with an owner and a due date. Passives get a nurture, promoters get a thank-you.</p></div>
   <div class="card"><div class="ibox">${ic("chart")}</div><h3>One price for the org</h3><p>From $3,500 a year per org, not per user, with a 15-day free trial on AgentExchange.</p></div>
  </div>
 </div></section>
