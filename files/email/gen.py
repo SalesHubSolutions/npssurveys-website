@@ -80,7 +80,7 @@ def build(key, camp, label, preheader, kicker, head, hl, greet, body_html, hero=
 </tr></table></td></tr>
 <tr><td style="background:#071338;padding:16px 32px 26px 32px;border-radius:0 0 16px 16px;{F}font-size:12px;line-height:19px;color:#8E9CC9;">
 <div style="border-top:1px solid #24305A;padding-top:14px;"><a href="{u(APPX,camp,key,"footer")}" style="color:#C9D6FF;text-decoration:none;font-weight:bold;">AppExchange</a> &nbsp;&middot;&nbsp; <a href="{u(SITE+"/insights/",camp,key,"blog")}" style="color:#C9D6FF;text-decoration:none;font-weight:bold;">Insights</a> &nbsp;&middot;&nbsp; <a href="https://www.youtube.com/@saleshubllc" style="color:#C9D6FF;text-decoration:none;font-weight:bold;">YouTube</a> &nbsp;&middot;&nbsp; <a href="https://www.linkedin.com/company/12673581" style="color:#C9D6FF;text-decoration:none;font-weight:bold;">LinkedIn</a> &nbsp;&middot;&nbsp; <a href="https://saleshub.info/privacy-policy" style="color:#C9D6FF;text-decoration:none;font-weight:bold;">Privacy</a><br>
-&copy; 2026 SalesHub, LLC &middot; Georgia-certified small business. Salesforce and AppExchange are trademarks of Salesforce, Inc.<br>Not the right fit? Reply &ldquo;unsubscribe&rdquo; and we won&rsquo;t email you again.</div></td></tr>
+&copy; 2027 SalesHub, LLC &middot; Georgia-certified small business. Salesforce and AppExchange are trademarks of Salesforce, Inc.<br>Not the right fit? Reply &ldquo;unsubscribe&rdquo; and we won&rsquo;t email you again.</div></td></tr>
 </table></td></tr></table></body></html>
 '''
     (D / f"{key}.html").write_text(out)
