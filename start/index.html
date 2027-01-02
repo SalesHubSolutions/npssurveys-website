@@ -13,7 +13,7 @@
 <meta property="og:title" content="Start your free trial of NPS Survey CX OS">
 <meta property="og:image" content="https://www.npssurveys.com/share.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BF2FDR6KMM"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-BF2FDR6KMM",{linker:{domains:["saleshub.info","npssurveys.com"]}});gtag("config","G-M9VNR10ZPP");</script>
 <style>
@@ -23,10 +23,10 @@ body{margin:0;font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--ink);
 img,video{max-width:100%;display:block}
 a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:1rem;padding:15px 24px;border-radius:999px;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:1rem;padding:15px 24px;border-radius:999px;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s;white-space:nowrap}
 .btn:focus-visible{outline:3px solid #8EA8FF;outline-offset:3px}
-.btn.primary{background:#fff;color:var(--blue);box-shadow:none}
-.btn.primary:hover{transform:none}
+.btn.primary{background:#fff;color:var(--blue);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.btn.primary:hover{transform:translateY(-1px)}
 .btn.blue{background:var(--blue);color:#fff}.btn.blue:hover{background:var(--blue2)}
 .btn.ghost{border:1.5px solid rgba(255,255,255,.55);color:#fff}
 .btn.ghost.dark{border-color:var(--line);color:var(--blue)}
@@ -36,17 +36,17 @@ a{color:inherit}
 .top img{height:30px}
 .top .btn{padding:10px 18px;font-size:.92rem}
 /* hero */
-.hero{background:#002FA7;color:#fff;padding:56px 0 72px}
+.hero{background:radial-gradient(1200px 500px at 85% -10%,#002FA7 0,rgba(30,84,232,0) 60%),linear-gradient(160deg,#002FA7 0%,#00227A 70%,#0F1A3D 100%);color:#fff;padding:56px 0 72px}
 .hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
 .pill{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:6px 14px;border-radius:999px;font-size:.85rem;font-weight:600}
-h1{font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:1.06;letter-spacing:-.02em;margin:18px 0 16px;font-weight:600}
+h1{font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:1.06;letter-spacing:-.02em;margin:18px 0 16px;font-weight:800}
 .lead{font-size:1.14rem;color:#D6E0FF;max-width:34em;margin:0 0 26px}
 .offer{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:10px}
 .offer li{position:relative;padding-left:32px;font-weight:500}
 .offer svg{position:absolute;left:0;top:3px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .fine{font-size:.86rem;color:#B9C8F5;margin-top:14px}
-.vid{position:relative;border-radius:18px;overflow:hidden;box-shadow:none;border:1px solid rgba(255,255,255,.18);background:#002FA7;aspect-ratio:16/9}
+.vid{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18);background:#00185C;aspect-ratio:16/9}
 .vid video{width:100%;height:100%;object-fit:cover}
 /* proof strip */
 .proof{border-bottom:1px solid var(--line)}
@@ -54,28 +54,28 @@ h1{font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:1.06;letter-spacing:-.02em;m
 .proof b{color:var(--blue)}
 /* sections */
 section.band{padding:72px 0}section.tint{background:var(--tint)}
-h2{font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.12;letter-spacing:-.015em;margin:0 0 12px;font-weight:600}
+h2{font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.12;letter-spacing:-.015em;margin:0 0 12px;font-weight:800}
 .sub{color:var(--soft);font-size:1.08rem;max-width:40em;margin:0 0 34px}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.shots figure{margin:0;border-radius:16px;overflow:hidden;box-shadow:none;background:#002FA7}
+.shots figure{margin:0;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(0,47,167,.14);background:#002FA7}
 .shots img{width:100%;height:auto;display:block}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
 .step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
-.step .n{width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:600;margin-bottom:14px}
+.step .n{width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:14px}
 .step h3{margin:0 0 6px;font-size:1.12rem}.step p{margin:0;color:var(--soft)}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .plan{border:1px solid var(--line);border-radius:18px;padding:26px;background:#fff;display:flex;flex-direction:column}
-.plan.rec{border:2px solid var(--blue);box-shadow:none}
-.plan .tag{align-self:flex-start;background:var(--blue);color:#fff;font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:999px;margin-bottom:10px}
-.plan h3{margin:0;font-size:1.2rem}.plan .price{font-size:2rem;font-weight:600;margin:8px 0 2px;letter-spacing:-.02em}.plan .per{color:var(--soft);font-size:.9rem;margin-bottom:14px}
+.plan.rec{border:2px solid var(--blue);box-shadow:0 18px 40px rgba(0,47,167,.14)}
+.plan .tag{align-self:flex-start;background:var(--blue);color:#fff;font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.plan h3{margin:0;font-size:1.2rem}.plan .price{font-size:2rem;font-weight:800;margin:8px 0 2px;letter-spacing:-.02em}.plan .per{color:var(--soft);font-size:.9rem;margin-bottom:14px}
 .plan ul{padding-left:18px;margin:0 0 20px;color:var(--soft)}.plan li{margin:4px 0}
 .plan .btn{margin-top:auto}
 .faq{max-width:780px}
 details{border-bottom:1px solid var(--line);padding:16px 0}
-summary{font-weight:600;cursor:pointer;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::after{content:"+";color:var(--blue);font-weight:600}details[open] summary::after{content:"–"}
+summary{font-weight:700;cursor:pointer;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--blue);font-weight:800}details[open] summary::after{content:"–"}
 details p{color:var(--soft);margin:10px 0 0}
-.final{background:#002FA7;color:#fff;text-align:center;padding:72px 0}
+.final{background:linear-gradient(160deg,#002FA7,#0F1A3D);color:#fff;text-align:center;padding:72px 0}
 .final h2{color:#fff}.final .sub{color:#D6E0FF;margin:0 auto 28px}
 .final .ctas{justify-content:center}
 footer{padding:28px 0;color:var(--soft);font-size:.86rem;text-align:center}
@@ -103,21 +103,21 @@ footer a{color:var(--blue)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .hero,.final{background:#002FA7}
 /* Iris + money sections (Dec 2026, ad landing) */
-.heroimg img{width:100%;height:auto;display:block;border-radius:18px;box-shadow:none;border:1px solid rgba(255,255,255,.18)}
+.heroimg img{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 30px 70px -30px rgba(0,8,40,.7);border:1px solid rgba(255,255,255,.18)}
 .vid.demo{max-width:900px;margin:24px auto 28px}
-.kick{font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:#002FA7;margin:0 0 8px;text-align:center}
+.kick{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#002FA7;margin:0 0 8px;text-align:center}
 .money .kick{text-align:left}
-figure.wide{margin:28px 0 0}figure.wide img{width:100%;height:auto;border-radius:18px;display:block;box-shadow:none}
+figure.wide{margin:28px 0 0}figure.wide img{width:100%;height:auto;border-radius:18px;display:block;box-shadow:0 30px 60px -30px rgba(0,47,167,.45)}
 .ctas.center{justify-content:center;margin-top:24px}
 .money{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
-.money figure{margin:0}.money figure img{width:100%;height:auto;border-radius:18px;display:block;box-shadow:none}
+.money figure{margin:0}.money figure img{width:100%;height:auto;border-radius:18px;display:block;box-shadow:0 30px 60px -30px rgba(0,47,167,.45)}
 .calc{background:#fff;border:1px solid #DCE4F7;border-left:5px solid #FFD43B;border-radius:12px;padding:16px 18px;margin:18px 0 22px}
 .calc b{color:#0F1A3D}.calc span{display:block;margin-top:6px;color:#33405F}.calc small{display:block;margin-top:6px;color:#5E6B98}
-.gfbar{background:#FFF7D6;border-top:1px solid #F3E2A0;border-bottom:1px solid #F3E2A0;padding:14px 0;text-align:center;font-size:15px;color:#3A3100}.gfbar a{color:#002FA7;font-weight:600}
+.gfbar{background:#FFF7D6;border-top:1px solid #F3E2A0;border-bottom:1px solid #F3E2A0;padding:14px 0;text-align:center;font-size:15px;color:#3A3100}.gfbar a{color:#002FA7;font-weight:700}
 @media (max-width:900px){.money{grid-template-columns:1fr;gap:24px}}
 
-/* Brand type: IBM Plex Sans headlines, IBM Plex Sans text (Nov 2026) */
-h1,h2,.h2{font-family:"IBM Plex Sans",Arial,sans-serif!important;font-weight:600!important;letter-spacing:-.012em!important}
+/* Brand type: IBM Plex Serif headlines, IBM Plex Sans text (Nov 2026) */
+h1,h2,.h2{font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif!important;font-weight:600!important;letter-spacing:-.012em!important}
 </style>
 <link rel="stylesheet" href="/brand/scale.css"><link rel="stylesheet" href="/assets/depth.css?v=1">
 <link rel="stylesheet" href="/assets/footer.css?v=1">
@@ -127,7 +127,7 @@ h1,h2,.h2{font-family:"IBM Plex Sans",Arial,sans-serif!important;font-weight:600
 #plan{scroll-margin-top:84px}
 .planform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
 .planform .sub{margin-bottom:0}
-.plancard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:none}
+.plancard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 18px 40px rgba(0,47,167,.12)}
 .plancard .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
 .plancard label{display:block;font-size:.88rem;font-weight:600;margin:0 0 5px}
 .plancard input,.plancard select{width:100%;padding:12px;margin:0 0 14px;border:1px solid #8794B8;border-radius:10px;font:inherit;font-size:1rem;background:#fff;color:var(--ink)}
@@ -139,15 +139,15 @@ h1,h2,.h2{font-family:"IBM Plex Sans",Arial,sans-serif!important;font-weight:600
 @media (max-width:900px){.planform{grid-template-columns:minmax(0,1fr);gap:26px}}
 @media (max-width:480px){.plancard .row{grid-template-columns:minmax(0,1fr)}}
 </style>
-<script src="/assets/track.js"></script><link rel="stylesheet" href="/assets/premium.css?v=3"></head>
+<script src="/assets/track.js"></script></head>
 <body>
-<div class="sh"><div class="fam" role="navigation" aria-label="NPS Survey products"><div class="wrap"><span class="lbl">NPS Survey products</span><a href="/" aria-current="true"><span class="dot" aria-hidden="true"></span>For Salesforce <span class="tag">· native on AgentExchange</span></a><a href="https://app.npssurveys.com/?utm_source=npssurveys.com&amp;utm_medium=website&amp;utm_campaign=family&amp;utm_content=family_bar">CX360 Standalone <span class="tag">· any CRM or none</span> ↗</a><a class="help" href="/#switch">GetFeedback Direct has shut down. Switch</a></div></div>
+<div class="sh"><div class="fam" role="navigation" aria-label="NPS Survey products"><div class="wrap"><span class="lbl">NPS Survey products</span><a href="/" aria-current="true"><span class="dot" aria-hidden="true"></span>For Salesforce <span class="tag">· native on AgentExchange</span></a><a href="https://app.npssurveys.com/?utm_source=npssurveys.com&amp;utm_medium=website&amp;utm_campaign=family&amp;utm_content=family_bar">CX360 Standalone <span class="tag">· any CRM or none</span> ↗</a><a class="help" href="/#switch">GetFeedback Direct has shut down. Switch →</a></div></div>
 
 <div class="nav" role="banner"><div class="wrap">
-  <a class="logo" href="/"><img src="/brand/logo/nps-survey-cx-os-mark.svg" alt=""><span>NPS Survey<small>CX OS by SalesHub</small></span></a>
+  <a class="logo" href="/"><img src="/brand/logo/nps-survey-cx-os-mark-white.svg" alt=""><span>NPS Survey<small>CX OS by SalesHub</small></span></a>
   <ul id="navlinks">
-    <li class="dd"><button type="button" class="ddb" aria-expanded="false">Product</button><div class="ddm wide"><div><h6>Suites</h6><a href="/#survey-studio">Survey Studio</a><a href="/#service">Service</a><a href="/#journeys">Customer Journey</a><a href="/#revenue">Sales: Revenue CX</a><a href="/sales-teams/">For sales teams</a><a href="/#intelligence">CX Intelligence & AI workers</a><a href="/#brand-kit">Brand Kit & Marketing</a><a class="all" href="/#platform">Platform overview</a></div><div><h6>Choose and compare</h6><a href="/tour/"><b>Product tour</b><span>Every feature and the problem it solves</span></a><a href="/#compare"><b>Compare</b><span>Native vs. bolt-on survey tools</span></a><a href="/#reviews"><b>Reviews</b><span>Rated 5 stars on AppExchange</span></a><a href="/#switch"><b>Switch from GetFeedback</b><span>Move your surveys into Salesforce</span></a><a href="/#choose"><b>Which edition is right for me?</b><span>Salesforce-native or standalone, compared</span></a><a href="https://app.npssurveys.com/?utm_source=npssurveys.com&amp;utm_medium=website&amp;utm_campaign=family&amp;utm_content=nav_dd"><b>CX360 Standalone ↗</b><span>Not on Salesforce? AI surveys, service desk and AI agent for any CRM</span></a></div></div></li>
-    <li class="dd"><button type="button" class="ddb" aria-expanded="false">Solutions</button><div class="ddm wide"><div><h6>Experiences</h6><a href="/#customer-experience">Customer experience</a><a href="/#employee-experience">Employee experience</a><a href="/#brand-experience">Brand experience</a><a href="/#market-research">Market research</a></div><div><h6>Industries</h6><a href="/#ind-commercial">B2B, SaaS & Technology</a><a href="/#ind-financial">Financial Services & Insurance</a><a href="/#ind-healthcare">Healthcare & Health-tech</a><a href="/#ind-manufacturing">Manufacturing & Distribution</a><a href="/#ind-consulting">Consulting & Professional Services</a><a href="/#ind-nonprofit">Nonprofit</a><a href="/#ind-education">Education</a><a class="all" href="/#industries">All industry blueprints</a></div><div><h6>Public sector</h6><a href="/#public-sector">Public sector overview</a><a href="/#ind-sled">State & Local Government</a><a href="/#ind-federal">Federal Civilian Agencies</a><a href="/defense/">Defense</a></div></div></li>
+    <li class="dd"><button type="button" class="ddb" aria-expanded="false">Product</button><div class="ddm wide"><div><h6>Suites</h6><a href="/#survey-studio">Survey Studio</a><a href="/#service">Service</a><a href="/#journeys">Customer Journey</a><a href="/#revenue">Sales: Revenue CX</a><a href="/sales-teams/">For sales teams</a><a href="/#intelligence">CX Intelligence & AI workers</a><a href="/#brand-kit">Brand Kit & Marketing</a><a class="all" href="/#platform">Platform overview →</a></div><div><h6>Choose and compare</h6><a href="/tour/"><b>Product tour</b><span>Every feature and the problem it solves</span></a><a href="/#compare"><b>Compare</b><span>Native vs. bolt-on survey tools</span></a><a href="/#reviews"><b>Reviews</b><span>Rated 5 stars on AppExchange</span></a><a href="/#switch"><b>Switch from GetFeedback</b><span>Move your surveys into Salesforce</span></a><a href="/#choose"><b>Which edition is right for me?</b><span>Salesforce-native or standalone, compared</span></a><a href="https://app.npssurveys.com/?utm_source=npssurveys.com&amp;utm_medium=website&amp;utm_campaign=family&amp;utm_content=nav_dd"><b>CX360 Standalone ↗</b><span>Not on Salesforce? AI surveys, service desk and AI agent for any CRM</span></a></div></div></li>
+    <li class="dd"><button type="button" class="ddb" aria-expanded="false">Solutions</button><div class="ddm wide"><div><h6>Experiences</h6><a href="/#customer-experience">Customer experience</a><a href="/#employee-experience">Employee experience</a><a href="/#brand-experience">Brand experience</a><a href="/#market-research">Market research</a></div><div><h6>Industries</h6><a href="/#ind-commercial">B2B, SaaS & Technology</a><a href="/#ind-financial">Financial Services & Insurance</a><a href="/#ind-healthcare">Healthcare & Health-tech</a><a href="/#ind-manufacturing">Manufacturing & Distribution</a><a href="/#ind-consulting">Consulting & Professional Services</a><a href="/#ind-nonprofit">Nonprofit</a><a href="/#ind-education">Education</a><a class="all" href="/#industries">All industry blueprints →</a></div><div><h6>Public sector</h6><a href="/#public-sector">Public sector overview</a><a href="/#ind-sled">State & Local Government</a><a href="/#ind-federal">Federal Civilian Agencies</a><a href="/defense/">Defense</a></div></div></li>
     <li class="dd"><button type="button" class="ddb" aria-expanded="false">Resources</button><div class="ddm wide"><div><h6>Help &amp; Learning</h6><a href="/help/"><b>Help Center</b><span>Search fixes, how-tos and answers</span></a><a href="/#learn"><b>Learning Center</b><span>Learning paths by role, glossary, NPS calculator</span></a><a href="/help/#guides"><b>Guides &amp; videos</b><span>Admin and user guides, 4K walkthroughs</span></a><a href="/release-notes/"><b>What&#8217;s new</b><span>Every release, newest first</span></a><a href="/help/#contact"><b>Contact support</b><span>support@saleshub.info · 1 (833) 733-2468</span></a></div><div><h6>Insights &amp; tools</h6><a href="/insights/"><b>Insights blog</b><span>Playbooks for real CX problems, every week</span></a><a href="/#roi"><b>ROI calculator</b><span>Build your business case in 60 seconds</span></a><a href="/cx-health/"><b>CX health check</b><span>Score your feedback loop in 2 minutes</span></a><a href="/close-the-loop/"><b>Free PDF: the CFO business case</b><span>Close the Loop, Issue 01</span></a><a href="/#resources"><b>Offering sheets &amp; blueprints</b><span>Industry and public-sector downloads</span></a></div></div></li>
     <li><a href="/#partners">Partners</a></li><li><a href="/#pricing">Pricing</a></li>
   </ul>
@@ -235,7 +235,7 @@ h1,h2,.h2{font-family:"IBM Plex Sans",Arial,sans-serif!important;font-weight:600
  <figure><img loading="lazy" src="/start/revenue-cx-864.jpg" alt="Revenue CX view: $785K renews in the next 120 days, accounts to protect and grow, and AI workers acting every hour" width="864" height="1080"></figure>
 </div></section>
 
-<div class="gfbar"><div class="wrap"><b>Using GetFeedback Direct?</b> It shut down December 31, 2026. We help you move your surveys into Salesforce. <a href="/#switch">See the switch plan</a></div></div>
+<div class="gfbar"><div class="wrap"><b>Using GetFeedback Direct?</b> It shut down December 31, 2026. We help you move your surveys into Salesforce. <a href="/#switch">See the switch plan →</a></div></div>
 
 <section class="band"><div class="wrap">
  <h2>See what happens after a low score</h2>

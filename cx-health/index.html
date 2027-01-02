@@ -16,18 +16,18 @@
 <meta property="og:image" content="https://www.npssurveys.com/files/newsletter/issue-01-og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BF2FDR6KMM"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-BF2FDR6KMM",{linker:{domains:["saleshub.info","npssurveys.com"]}});gtag("config","G-M9VNR10ZPP");</script>
 <style>
 :root{--blue:#002FA7;--blue2:#1A43B5;--navy:#0F1A3D;--ink:#0F1A3D;--muted:#5A6787;--soft:#B9C8F0;--line:#D3DCF3;--tint:#EEF3FF;--yel:#FFD60A;--red:#C62828;
---sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--serif:"IBM Plex Sans",Arial,sans-serif}
+--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--serif:"IBM Plex Serif",Georgia,"Times New Roman",serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--tint);line-height:1.55;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}a{color:inherit}
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 h1,h2,h3.s{font-family:var(--serif);font-weight:600;letter-spacing:-.012em;margin:0}
-.kick{font-size:.78rem;font-weight:600;letter-spacing:0;text-transform:none}
+.kick{font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
 .top{background:var(--blue)}.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}.logo b{display:block;font-size:1.02rem;line-height:1.1}.logo small{display:block;font-size:.72rem;color:var(--soft)}
 .top nav a{color:#fff;text-decoration:none;font-weight:600;font-size:.92rem;margin-left:22px}
@@ -42,25 +42,25 @@ h1 em{font-style:normal;color:inherit}
 .inside svg{flex:none;width:34px;height:34px;padding:7px;border-radius:50%;background:#1A43B5;stroke:#fff}
 .inside b{display:block}.inside span{color:var(--soft);font-size:.86rem}
 .cover{display:flex;gap:18px;align-items:flex-end}
-.cover img.main{width:260px;border-radius:6px;box-shadow:none;transform:rotate(-2deg)}
-.thumbs{display:flex;gap:10px;flex-wrap:wrap}.thumbs img{width:92px;border-radius:4px;box-shadow:none}
-.card{background:#fff;color:var(--ink);border-radius:18px;padding:30px;box-shadow:none}
+.cover img.main{width:260px;border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.35);transform:rotate(-2deg)}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap}.thumbs img{width:92px;border-radius:4px;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.card{background:#fff;color:var(--ink);border-radius:18px;padding:30px;box-shadow:0 30px 70px rgba(4,18,70,.35)}
 .card h2{font-size:1.65rem;line-height:1.15;margin-bottom:6px}.card .sub{color:var(--muted);font-size:.95rem;margin:0 0 18px}
 .lgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.lf.full{grid-column:1/-1}
 .lf label{display:block;font-size:.82rem;font-weight:600;margin-bottom:5px}
 .lf input,.lf select{width:100%;font:inherit;font-size:.98rem;padding:12px 13px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
-.lf input:focus,.lf select:focus{outline:none;border-color:var(--blue);box-shadow:none}
+.lf input:focus,.lf select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,47,167,.15)}
 .lf .err{display:none;color:var(--red);font-size:.8rem;margin-top:4px}.lf.bad input{border-color:var(--red)}.lf.bad .err{display:block}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:600;font-size:1rem;padding:15px 24px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s}
-.btn:hover{transform:none}.btn:focus-visible{outline:3px solid #8EA8FF;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:1rem;padding:15px 24px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}.btn:focus-visible{outline:3px solid #8EA8FF;outline-offset:3px}
 .btn.yel{background:var(--yel);color:var(--blue)}.btn.blue{background:var(--blue);color:#fff}.btn.line{border:1.5px solid var(--line);color:var(--blue);background:#fff}
 .card .btn.yel{width:100%;margin-top:18px}
 .fine{font-size:.78rem;color:var(--muted);margin:12px 0 0}.fine a{color:var(--blue)}
 .done{display:none;text-align:left}.sent form{display:none}.sent .done{display:block}
-.done .ok{width:48px;height:48px;border-radius:50%;background:var(--tint);color:var(--blue);display:grid;place-items:center;font-size:1.4rem;font-weight:600;margin-bottom:12px}
+.done .ok{width:48px;height:48px;border-radius:50%;background:var(--tint);color:var(--blue);display:grid;place-items:center;font-size:1.4rem;font-weight:700;margin-bottom:12px}
 .done .row{display:grid;gap:10px;margin-top:18px}.done .btn{width:100%}
 .done .step{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line);font-size:.93rem}.done .step b{display:block}
-.done .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-size:.8rem;font-weight:600;display:grid;place-items:center}
+.done .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-size:.8rem;font-weight:700;display:grid;place-items:center}
 section.band{padding:72px 0}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
 .stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}.stat b{display:block;font-family:var(--serif);font-weight:600;font-size:2.4rem;color:var(--blue);line-height:1.1}.stat span{color:var(--muted);font-size:.9rem}
@@ -71,17 +71,17 @@ h2.big{font-size:clamp(1.8rem,3.2vw,2.5rem);line-height:1.12;max-width:22ch}
 .more a{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;text-decoration:none}
 .more a:hover{border-color:var(--blue)}.more b{display:block;font-family:var(--serif);font-weight:600;font-size:1.2rem;margin:8px 0 4px}.more span{color:var(--muted);font-size:.92rem}
 .more .kick{color:var(--blue);font-size:.7rem}
-footer{background:#002FA7;color:var(--soft);padding:36px 0;font-size:.88rem}
+footer{background:var(--navy);color:var(--soft);padding:36px 0;font-size:.88rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}footer a{color:#fff;text-decoration:none}
 @media(max-width:900px){.grid{grid-template-columns:1fr;gap:36px}.stats{grid-template-columns:1fr 1fr}.more{grid-template-columns:1fr}.inside{grid-template-columns:1fr}.top nav a.hide{display:none}.cover img.main{width:200px}}
 @media(max-width:520px){.lgrid{grid-template-columns:1fr}.card{padding:22px}}
 
 .qwrap{max-width:820px;margin:-56px auto 0;position:relative}
-.qcard{background:#fff;border-radius:20px;box-shadow:none;padding:34px}
+.qcard{background:#fff;border-radius:20px;box-shadow:0 30px 70px rgba(4,18,70,.25);padding:34px}
 .prog{height:6px;background:var(--tint);border-radius:9px;overflow:hidden;margin-bottom:22px}.prog i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
 .qn{color:var(--muted);font-size:.85rem;font-weight:600}.qt{font-family:var(--serif);font-weight:600;font-size:1.6rem;line-height:1.2;margin:6px 0 20px}
 .opts{display:grid;gap:10px}.opt{display:flex;gap:14px;align-items:center;text-align:left;font:inherit;font-size:1rem;padding:15px 18px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
-.opt:hover{border-color:var(--blue);background:var(--tint)}.opt i{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-weight:600;font-size:.8rem;color:var(--blue)}
+.opt:hover{border-color:var(--blue);background:var(--tint)}.opt i{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.8rem;color:var(--blue)}
 .back{background:none;border:0;color:var(--muted);font:inherit;font-size:.88rem;margin-top:16px;cursor:pointer;padding:0}
 .res{display:none}.res.on{display:block}.q.off{display:none}
 .rtop{display:grid;grid-template-columns:200px 1fr;gap:30px;align-items:center}
@@ -89,7 +89,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 .dial div{width:150px;height:150px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center}
 .dial b{font-family:var(--serif);font-weight:600;font-size:3.2rem;color:var(--blue);line-height:1}.dial span{font-size:.78rem;color:var(--muted)}
 .band-l{font-family:var(--serif);font-weight:600;font-size:1.7rem;margin:4px 0 6px}
-.gap{display:flex;gap:14px;padding:16px 0;border-top:1px solid var(--line)}.gap .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:600;font-size:.85rem;display:grid;place-items:center}
+.gap{display:flex;gap:14px;padding:16px 0;border-top:1px solid var(--line)}.gap .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:.85rem;display:grid;place-items:center}
 .gap b{display:block}.gap p{margin:2px 0 0;color:var(--muted);font-size:.93rem}
 .locked{position:relative}.locked .gap{filter:blur(5px);user-select:none}.unlocked .locked .gap{filter:none}
 .gate{margin-top:20px;background:var(--tint);border-radius:16px;padding:24px}.unlocked .gate form{display:none}
@@ -100,15 +100,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <link rel="stylesheet" href="/brand/scale.css"><link rel="stylesheet" href="/assets/depth.css?v=1">
 <link rel="stylesheet" href="/assets/footer.css?v=1">
 <link rel="stylesheet" href="/assets/header.css?v=1">
-<script src="/assets/track.js"></script><link rel="stylesheet" href="/assets/premium.css?v=3"></head>
+<script src="/assets/track.js"></script></head>
 <body>
-<div class="sh"><div class="fam" role="navigation" aria-label="NPS Survey products"><div class="wrap"><span class="lbl">NPS Survey products</span><a href="/" aria-current="true"><span class="dot" aria-hidden="true"></span>For Salesforce <span class="tag">· native on AgentExchange</span></a><a href="https://app.npssurveys.com/?utm_source=npssurveys.com&amp;utm_medium=website&amp;utm_campaign=family&amp;utm_content=family_bar">CX360 Standalone <span class="tag">· any CRM or none</span> ↗</a><a class="help" href="/#switch">GetFeedback Direct has shut down. Switch</a></div></div>
+<div class="sh"><div class="fam" role="navigation" aria-label="NPS Survey products"><div class="wrap"><span class="lbl">NPS Survey products</span><a href="/" aria-current="true"><span class="dot" aria-hidden="true"></span>For Salesforce <span class="tag">· native on AgentExchange</span></a><a href="https://app.npssurveys.com/?utm_source=npssurveys.com&amp;utm_medium=website&amp;utm_campaign=family&amp;utm_content=family_bar">CX360 Standalone <span class="tag">· any CRM or none</span> ↗</a><a class="help" href="/#switch">GetFeedback Direct has shut down. Switch →</a></div></div>
 
 <div class="nav" role="banner"><div class="wrap">
-  <a class="logo" href="/"><img src="/brand/logo/nps-survey-cx-os-mark.svg" alt=""><span>NPS Survey<small>CX OS by SalesHub</small></span></a>
+  <a class="logo" href="/"><img src="/brand/logo/nps-survey-cx-os-mark-white.svg" alt=""><span>NPS Survey<small>CX OS by SalesHub</small></span></a>
   <ul id="navlinks">
-    <li class="dd"><button type="button" class="ddb" aria-expanded="false">Product</button><div class="ddm wide"><div><h6>Suites</h6><a href="/#survey-studio">Survey Studio</a><a href="/#service">Service</a><a href="/#journeys">Customer Journey</a><a href="/#revenue">Sales: Revenue CX</a><a href="/sales-teams/">For sales teams</a><a href="/#intelligence">CX Intelligence & AI workers</a><a href="/#brand-kit">Brand Kit & Marketing</a><a class="all" href="/#platform">Platform overview</a></div><div><h6>Choose and compare</h6><a href="/tour/"><b>Product tour</b><span>Every feature and the problem it solves</span></a><a href="/#compare"><b>Compare</b><span>Native vs. bolt-on survey tools</span></a><a href="/#reviews"><b>Reviews</b><span>Rated 5 stars on AppExchange</span></a><a href="/#switch"><b>Switch from GetFeedback</b><span>Move your surveys into Salesforce</span></a><a href="/#choose"><b>Which edition is right for me?</b><span>Salesforce-native or standalone, compared</span></a><a href="https://app.npssurveys.com/?utm_source=npssurveys.com&amp;utm_medium=website&amp;utm_campaign=family&amp;utm_content=nav_dd"><b>CX360 Standalone ↗</b><span>Not on Salesforce? AI surveys, service desk and AI agent for any CRM</span></a></div></div></li>
-    <li class="dd"><button type="button" class="ddb" aria-expanded="false">Solutions</button><div class="ddm wide"><div><h6>Experiences</h6><a href="/#customer-experience">Customer experience</a><a href="/#employee-experience">Employee experience</a><a href="/#brand-experience">Brand experience</a><a href="/#market-research">Market research</a></div><div><h6>Industries</h6><a href="/#ind-commercial">B2B, SaaS & Technology</a><a href="/#ind-financial">Financial Services & Insurance</a><a href="/#ind-healthcare">Healthcare & Health-tech</a><a href="/#ind-manufacturing">Manufacturing & Distribution</a><a href="/#ind-consulting">Consulting & Professional Services</a><a href="/#ind-nonprofit">Nonprofit</a><a href="/#ind-education">Education</a><a class="all" href="/#industries">All industry blueprints</a></div><div><h6>Public sector</h6><a href="/#public-sector">Public sector overview</a><a href="/#ind-sled">State & Local Government</a><a href="/#ind-federal">Federal Civilian Agencies</a><a href="/defense/">Defense</a></div></div></li>
+    <li class="dd"><button type="button" class="ddb" aria-expanded="false">Product</button><div class="ddm wide"><div><h6>Suites</h6><a href="/#survey-studio">Survey Studio</a><a href="/#service">Service</a><a href="/#journeys">Customer Journey</a><a href="/#revenue">Sales: Revenue CX</a><a href="/sales-teams/">For sales teams</a><a href="/#intelligence">CX Intelligence & AI workers</a><a href="/#brand-kit">Brand Kit & Marketing</a><a class="all" href="/#platform">Platform overview →</a></div><div><h6>Choose and compare</h6><a href="/tour/"><b>Product tour</b><span>Every feature and the problem it solves</span></a><a href="/#compare"><b>Compare</b><span>Native vs. bolt-on survey tools</span></a><a href="/#reviews"><b>Reviews</b><span>Rated 5 stars on AppExchange</span></a><a href="/#switch"><b>Switch from GetFeedback</b><span>Move your surveys into Salesforce</span></a><a href="/#choose"><b>Which edition is right for me?</b><span>Salesforce-native or standalone, compared</span></a><a href="https://app.npssurveys.com/?utm_source=npssurveys.com&amp;utm_medium=website&amp;utm_campaign=family&amp;utm_content=nav_dd"><b>CX360 Standalone ↗</b><span>Not on Salesforce? AI surveys, service desk and AI agent for any CRM</span></a></div></div></li>
+    <li class="dd"><button type="button" class="ddb" aria-expanded="false">Solutions</button><div class="ddm wide"><div><h6>Experiences</h6><a href="/#customer-experience">Customer experience</a><a href="/#employee-experience">Employee experience</a><a href="/#brand-experience">Brand experience</a><a href="/#market-research">Market research</a></div><div><h6>Industries</h6><a href="/#ind-commercial">B2B, SaaS & Technology</a><a href="/#ind-financial">Financial Services & Insurance</a><a href="/#ind-healthcare">Healthcare & Health-tech</a><a href="/#ind-manufacturing">Manufacturing & Distribution</a><a href="/#ind-consulting">Consulting & Professional Services</a><a href="/#ind-nonprofit">Nonprofit</a><a href="/#ind-education">Education</a><a class="all" href="/#industries">All industry blueprints →</a></div><div><h6>Public sector</h6><a href="/#public-sector">Public sector overview</a><a href="/#ind-sled">State & Local Government</a><a href="/#ind-federal">Federal Civilian Agencies</a><a href="/defense/">Defense</a></div></div></li>
     <li class="dd"><button type="button" class="ddb" aria-expanded="false">Resources</button><div class="ddm wide"><div><h6>Help &amp; Learning</h6><a href="/help/"><b>Help Center</b><span>Search fixes, how-tos and answers</span></a><a href="/#learn"><b>Learning Center</b><span>Learning paths by role, glossary, NPS calculator</span></a><a href="/help/#guides"><b>Guides &amp; videos</b><span>Admin and user guides, 4K walkthroughs</span></a><a href="/release-notes/"><b>What&#8217;s new</b><span>Every release, newest first</span></a><a href="/help/#contact"><b>Contact support</b><span>support@saleshub.info · 1 (833) 733-2468</span></a></div><div><h6>Insights &amp; tools</h6><a href="/insights/"><b>Insights blog</b><span>Playbooks for real CX problems, every week</span></a><a href="/#roi"><b>ROI calculator</b><span>Build your business case in 60 seconds</span></a><a href="/cx-health/"><b>CX health check</b><span>Score your feedback loop in 2 minutes</span></a><a href="/close-the-loop/"><b>Free PDF: the CFO business case</b><span>Close the Loop, Issue 01</span></a><a href="/#resources"><b>Offering sheets &amp; blueprints</b><span>Industry and public-sector downloads</span></a></div></div></li>
     <li><a href="/#partners">Partners</a></li><li><a href="/#pricing">Pricing</a></li>
   </ul>
@@ -147,11 +147,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
      <div class="lf"><label for="em">Work email</label><input id="em" name="email" type="email" autocomplete="email" required><div class="err">Please use your work email (not Gmail, Yahoo, Outlook or similar).</div></div>
      <div class="lf"><label for="co">Company</label><input id="co" name="company" autocomplete="organization" required><div class="err">Please add your company.</div></div>
     </div>
-    <button class="btn yel" type="submit" style="margin-top:16px">Show my action plan</button>
+    <button class="btn yel" type="submit" style="margin-top:16px">Show my action plan →</button>
     <p class="fine">We'll use this to send your results and future issues of Close the Loop. See our <a href="https://saleshub.info/privacy-policy" target="_blank" rel="noopener">privacy policy</a>.</p>
    </form><iframe name="w2l" title="" hidden></iframe>
    <div class="after"><h3>Your plan is unlocked.</h3><p class="muted" style="margin:0">Want help closing these gaps? In 30 minutes we'll map your first surveys, routing rules and dashboard inside your Salesforce org.</p>
-    <div class="row"><a class="btn yel" id="cal" href="https://calendly.com/npssurvey/demo" target="_blank" rel="noopener">Book a 30-minute demo</a><a class="btn line" id="dl" href="/files/newsletter/close-the-loop-issue-01.pdf" target="_blank" rel="noopener">Open the CFO business case PDF</a></div></div>
+    <div class="row"><a class="btn yel" id="cal" href="https://calendly.com/npssurvey/demo" target="_blank" rel="noopener">Book a 30-minute demo →</a><a class="btn line" id="dl" href="/files/newsletter/close-the-loop-issue-01.pdf" target="_blank" rel="noopener">Open the CFO business case PDF</a></div></div>
   </div>
   <button class="back" id="redo" type="button">↺ Retake the check</button>
  </div>
