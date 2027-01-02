@@ -36,10 +36,14 @@ header.nav .btn.ghost,.sh .nav .acts .btn.ghost{color:#002FA7!important;border-c
 header.nav .menu-btn,.sh .menu-btn{color:#0F1A3D!important;border-color:#cfd6e6!important;background:#fff!important}
 .fam{background:#F3F5FA!important;color:#55617F!important}.fam a{color:#0F1A3D!important}.fam a[aria-current="true"]{background:none!important;color:#002FA7!important;font-weight:600}.fam a:hover{color:#002FA7!important;background:none!important}.fam .lbl,.fam .dot{display:none!important}
 .drawer{background:#fff!important;color:#0F1A3D!important}.drawer a{color:#0F1A3D!important}.drawer h6{color:#55617F!important}
-body>footer,footer.sf{background:#001A66!important}
+body>footer,footer.sf{background:#071338!important}
 .mcta{background:#fff!important;border-top:1px solid #DDE2EE;backdrop-filter:none!important}.mcta .btn.ghost{color:#002FA7!important;border-color:#cfd6e6!important}
 @media(prefers-reduced-motion:reduce){.pn *{transition:none!important}}
 header.nav .acts .btn.primary,.sh .nav .btn.primary,.sh .acts .btn:last-child{background:#FFD60A!important;color:#0F1A3D!important;border-color:transparent!important}
 .btn.dark{background:#002FA7!important;color:#fff!important}
 header.nav .wrap .acts .btn.ghost,.sh .nav .wrap .acts .btn.ghost{color:#002FA7!important;background:none!important}header.nav .wrap .acts .btn.ghost:hover,.sh .nav .wrap .acts .btn.ghost:hover{background:#F3F5FA!important}
 .ed.sf{background:#F3F5FA!important}h2+figure.lead-ph{margin-top:20px!important}.quote .stars{color:#0F1A3D!important}
+/* Blue depth: one light source, three shades of the brand blue. Footer is #071338. Both chosen by Rashed, Jan 1, 2027. */
+.pn-hero,.pagehero:not(.ph-photo):not(.ph-calm),.vc-hero,.thero,section.hero:not(.ph-photo),.hh.sm,.dh,.gf-hero{background-color:#002FA7!important;background-image:radial-gradient(75% 120% at 76% 42%,#2B62EA 0%,#0B40C4 36%,#002FA7 62%,#00237F 100%)!important}
+.final,.vc-ai,.nx-ai,.nx-meetiris,.joint,.pilot,.why,section.cta,section.early,section.blue.band,.xh-dark,.pn-iris{background-color:#002FA7!important;background-image:radial-gradient(90% 130% at 18% 0%,#1F52DA 0%,#002FA7 48%,#001F73 100%)!important}
+.pn-stage .pn-steps button[aria-selected=true]{background:linear-gradient(180deg,#0B40C4,#002FA7)}
