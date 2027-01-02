@@ -144,3 +144,5 @@ def build():
 
 if __name__ == "__main__":
     build()
+    import subprocess, sys as _s  # apply the site look to the pages just built
+    subprocess.run([_s.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "new_look.py")], cwd=ROOT, check=True)
