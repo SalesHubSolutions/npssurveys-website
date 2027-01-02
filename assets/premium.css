@@ -36,7 +36,7 @@ header.nav .btn.ghost,.sh .nav .acts .btn.ghost{color:#002FA7!important;border-c
 header.nav .menu-btn,.sh .menu-btn{color:#0F1A3D!important;border-color:#cfd6e6!important;background:#fff!important}
 .fam{background:#F3F5FA!important;color:#55617F!important}.fam a{color:#0F1A3D!important}.fam a[aria-current="true"]{background:none!important;color:#002FA7!important;font-weight:600}.fam a:hover{color:#002FA7!important;background:none!important}.fam .lbl,.fam .dot{display:none!important}
 .drawer{background:#fff!important;color:#0F1A3D!important}.drawer a{color:#0F1A3D!important}.drawer h6{color:#55617F!important}
-body>footer,.sf{background:#002FA7!important}
+body>footer,footer.sf{background:#001A66!important}
 .mcta{background:#fff!important;border-top:1px solid #DDE2EE;backdrop-filter:none!important}.mcta .btn.ghost{color:#002FA7!important;border-color:#cfd6e6!important}
 @media(prefers-reduced-motion:reduce){.pn *{transition:none!important}}
 header.nav .acts .btn.primary,.sh .nav .btn.primary,.sh .acts .btn:last-child{background:#FFD60A!important;color:#0F1A3D!important;border-color:transparent!important}
